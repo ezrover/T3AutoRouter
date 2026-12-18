@@ -96,6 +96,10 @@ Run `bash distill/distill.sh repository_loop --profiles` with the same capture. 
 
 The profile baseline solved 120 tasks. The first edit solved 121 by recovering one LongCLI task. The next solved 120, ending the search. The best edit tied the previous hybrid, gaining two and losing two Django issues. Embeddings alone solved 118, length 120, training majority 90, shuffled targets 91 and uniform targets 107. Keep the simpler hybrid as the reference. The reports under `evals/results/routing` include all predictions, fold coefficients, intervals and edit hashes.
 
+## Swarm gate
+
+`python3 evals/outcomes/swarm_gate.py` scores the swarm's acceptance gate with no model: for each decomposable task (g01-g06) it must accept the reference and reject every variant with one module reverted. Last run: 33 cases, 0 false accepts, 0 false rejects. It measures the gate, not whether a swarm pays; that needs coupled tasks whose parts share an interface, which this grid does not have.
+
 ## Repository check for any routing change
 
 `python3 evals/outcomes/repositories.py WORK` builds the 152 repository tasks once; `python3 evals/outcomes/repository_policy.py WORK` replays the router's decision on them against the recorded Sonnet 4.6 and Opus 4.6 grades. `python3 evals/outcomes/costs.py --shipped` does the same on the 70 grid tasks with the setting the router really picks. Read both: the grid is saturated and cannot show a repository regression. On the repository tasks the head alone solves 110, always-Opus 107 and always-Sonnet 75. The four-tier policy as the default solves 65, with 18 tasks sent to ungraded Haiku. The head's Opus-minus-Sonnet gap does not rank tasks: under grouped folds Opus's real advantage is 0.18, 0.24 and 0.22 across the gap's lower, middle and upper thirds, so a cost threshold on the gap has nothing to stand on.

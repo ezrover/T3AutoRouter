@@ -33,6 +33,23 @@ Pick the `T3 Router` provider with Haiku 5.5, low effort, in a **Full access** t
 | `!haiku`, `!sonnet`, `!opus`, `!fable`, `!gemini` | Use that model. Add `low`, `medium`, `high`, `xhigh` or `max` to set the effort. |
 | `!new` | Start another thread from the same router chat. |
 
+## Swarm several parts (opt-in)
+
+Run from a terminal, not the router chat. You name the parts, the paths each owns and the command that checks each; the router picks a model for each part, and a risk word anywhere raises every part. Each part runs in its own copy of the project, and a part may change only its own paths. The assembled result must pass every check before it counts, and it goes to a new folder, never into your project.
+
+```sh
+t3-router --router-swarm swarm.json          # the plan and its cost; starts nothing
+t3-router --router-swarm swarm.json --run
+```
+
+```json
+{"project": ".", "intent": "shared goal", "budget": 6,
+ "parts": [{"id": "money", "prompt": "write money.py", "owns": ["money.py"], "check": "python -m pytest -q test_money.py", "model": "haiku", "effort": "low"}],
+ "check": "python -m pytest -q"}
+```
+
+Do not expect it to save money. See SPECS R16 for the evidence.
+
 ## Keep the engine running
 
 The first automatic route starts the local engine. Later commands and T3 chats share it, even when several arrive at once. Closing the terminal or finishing a task leaves the model in memory. You can also start it before the first task.

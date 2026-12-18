@@ -212,6 +212,30 @@ tasks solved 110 by the head alone and 109 with the rule (1 task sent to
 Haiku, ungraded). An earlier version without the length limit sent 15 of
 152 repository tasks to Haiku (95 solved) and was withdrawn.</td>
 </tr>
+<tr>
+<td>R16</td>
+<td><code>t3-router --router-swarm swarm.json [--run]</code> (opt-in,
+from a terminal) runs parts you delimit: each part is routed on its own
+(<code>!</code> overrides honoured, a risk word anywhere floors every
+member), runs in its own project copy, may change only the paths it
+owns, and is accepted only if its check and the integration check pass
+on the assembled tree. Two parts may not own overlapping paths. Nothing
+is written to your project; the assembled tree goes to a new folder. A
+cost preview comes first and <code>budget</code> refuses an over-budget
+plan.</td>
+<td>built; <strong>not shown to pay</strong></td>
+<td><code>tests/test_swarm.py</code> (mutation-checked: scope, risk
+floor, gate, overlap and write-back each fail a test when removed);
+<code>python3 evals/outcomes/swarm_gate.py</code>: 33 cases over
+g01-g06, 0 false accepts, 0 false rejects. Not run live against T3.
+Independent studies find coordinated coding agents cost 1.4 to 7 times
+more for the same pass rate; replaying the router on the 26 parts of
+g01-g06 picks Sonnet medium for 25 and Haiku for 1, while Haiku medium
+alone passes each whole task for $0.03, so per-part routing has nothing
+to choose between on these tasks. Offline, Haiku low or medium with a
+test to pick the winner passes 59 of 60 against 57 for either alone, but
+failures follow the task, and a real swarm has no hidden test.</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="quota-and-exclusion">Quota and exclusion</h2>

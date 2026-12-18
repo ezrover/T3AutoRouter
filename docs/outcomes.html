@@ -307,6 +307,13 @@ shuffled targets 91 and uniform targets 107. Keep the simpler hybrid as
 the reference. The reports under <code>evals/results/routing</code>
 include all predictions, fold coefficients, intervals and edit
 hashes.</p>
+<h2 id="swarm-gate">Swarm gate</h2>
+<p><code>python3 evals/outcomes/swarm_gate.py</code> scores the swarm's
+acceptance gate with no model: for each decomposable task (g01-g06) it
+must accept the reference and reject every variant with one module
+reverted. Last run: 33 cases, 0 false accepts, 0 false rejects. It
+measures the gate, not whether a swarm pays; that needs coupled tasks
+whose parts share an interface, which this grid does not have.</p>
 <h2 id="repository-check-for-any-routing-change">Repository check for
 any routing change</h2>
 <p><code>python3 evals/outcomes/repositories.py WORK</code> builds the
@@ -503,7 +510,7 @@ hard.</li>
     <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="outcomes.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
   </main>
   <aside><h2>On this page</h2><a href="#what-is-here">What is here</a><a href="#result">Result</a><a href="#choose-the-model-before-effort">Choose the model before
-effort</a><a href="#real-repository-tasks">Real repository tasks</a><a href="#repository-check-for-any-routing-change">Repository check for
+effort</a><a href="#real-repository-tasks">Real repository tasks</a><a href="#swarm-gate">Swarm gate</a><a href="#repository-check-for-any-routing-change">Repository check for
 any routing change</a><a href="#packaged-default">Packaged default</a><a href="#limits">Limits</a><a href="#does-a-stronger-setting-rescue-a-failure">Does a stronger
 setting rescue a failure?</a></aside>
 </div>

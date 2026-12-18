@@ -10,6 +10,11 @@ def router_command():
     sys.dont_write_bytecode = True
     import t3route
     args = sys.argv[2:]
+    if sys.argv[1] == "--router-swarm":
+        if not args or len(args) > 2 or (len(args) == 2 and args[1] != "--run"):
+            sys.exit("Use --router-swarm swarm.json [--run]")
+        import swarm
+        sys.exit(swarm.main(args[0], args[1:] == ["--run"]))
     if sys.argv[1] == "--router-engine":
         if len(args) == 1 and args[0] in ("start", "status", "stop"):
             print(t3route.engine_command(args[0]))
@@ -33,7 +38,7 @@ def router_command():
         print(t3route.describe(t3route.decide(args[0], strict=True)))
 
 
-if sys.argv[1:2] in (["--router-check"], ["--router-engine"]):
+if sys.argv[1:2] in (["--router-check"], ["--router-engine"], ["--router-swarm"]):
     try:
         router_command()
     except Exception as exc:

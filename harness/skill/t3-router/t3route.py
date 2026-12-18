@@ -840,16 +840,24 @@ def choose(tier, *, risky=False):
     raise ValueError("no model is available: " + "; ".join(skipped))
 
 
-def launch(decision, project):
+def thread_args(decision):
+    """The provider, model and effort options of `t3 thread start` for a decision."""
     other = ROUTES["other_providers"].get(decision["model"], {})
     if decision.get("provider") == "codex":
         other = {"provider": "codex", "option": "reasoningEffort"}
-    effort = decision["effort"]
+    return ["--provider", other.get("provider", ROUTES["provider"]), "--model", decision["model"],
+            "--option", f"{other.get('option', 'effort')}={decision['effort']}"]
+
+
+def t3_command():
+    """The t3 executable. which() finds t3.cmd on Windows; an explicit PATH keeps it from also searching the current folder."""
     t3 = os.environ.get("T3_ROUTER_T3", "t3")
-    # which() finds t3.cmd on Windows; an explicit PATH keeps it from also searching the current folder.
-    command = [shutil.which(t3, path=os.environ.get("PATH", os.defpath)) or t3, "thread", "start", project, "-",
-               "--provider", other.get("provider", ROUTES["provider"]), "--model", decision["model"],
-               "--option", f"{other.get('option', 'effort')}={effort}", "--json"]
+    return shutil.which(t3, path=os.environ.get("PATH", os.defpath)) or t3
+
+
+def launch(decision, project):
+    effort = decision["effort"]
+    command = [t3_command(), "thread", "start", project, "-", *thread_args(decision), "--json"]
     if command[0].lower().endswith((".cmd", ".bat")) and any(set("&|<>^%") & set(a) for a in command[1:]):
         raise RuntimeError("the project path has a character that the Windows command shell would run")
     began = time.time()
