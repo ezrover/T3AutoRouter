@@ -1,0 +1,21 @@
+
+SWE-bench Verified (up to 60 per level), human time estimate  n=165
+  AUC router 0.55, length 0.56
+  <15 min fix        n= 60 trivial=14 standard=16 hard=29 extreme=1
+  15 min - 1 hour    n= 60 trivial=11 standard=16 hard=29 extreme=4
+  1-4 hours          n= 42 trivial=10 standard=5 hard=24 extreme=3
+  >4 hours           n=  3 trivial=0 standard=1 hard=1 extreme=1
+
+Terminal-Bench 2.1, author difficulty  n=89
+  AUC router 0.61, length 0.57
+  easy               n=  4 trivial=1 standard=0 hard=0 extreme=3
+  medium             n= 55 trivial=9 standard=8 hard=8 extreme=30
+  hard               n= 30 trivial=2 standard=2 hard=1 extreme=25
+
+CodeRouterBench, measured outcomes  n=176
+  AUC router 0.37, length 0.33
+  most solve (0-2 fail) n= 40 trivial=3 standard=3 hard=0 extreme=34
+  split (3-5 fail)   n= 67 trivial=9 standard=4 hard=39 extreme=15
+  most fail (6-8 fail) n= 69 trivial=7 standard=6 hard=38 extreme=18
+  only Opus solved it: sent to hard or extreme 39/42
+  Sonnet solved it:    sent to hard or extreme 55/76

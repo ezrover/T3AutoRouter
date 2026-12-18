@@ -1,0 +1,40 @@
+name: Router
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test routing and benchmarks
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/router-venv"
+          bin="$RUNNER_TEMP/router-venv/bin"
+          if [[ "$RUNNER_OS" == Windows ]]; then bin="$RUNNER_TEMP/router-venv/Scripts"; fi
+          "$bin/python" -m pip install numpy
+          "$bin/python" -B -m unittest discover -v -s tests
+      - name: Build the router
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            bash setup.sh "$(cygpath -u "$RUNNER_TEMP")/t3-router"
+          else
+            bash build.sh "$RUNNER_TEMP/t3-router"
+          fi
+      - name: Run the Windows executable and packaged hook
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: python tests/check_bundle.py "$env:RUNNER_TEMP\t3-router.exe"
+      - name: Run the packaged hook
+        if: runner.os != 'Windows'
+        run: python3 tests/check_bundle.py "$RUNNER_TEMP/t3-router"

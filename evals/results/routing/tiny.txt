@@ -1,0 +1,29 @@
+sentence-transformers/paraphrase-MiniLM-L3-v2 {"n": 171, "ridge_exact": 0.4444444444444444, "ridge_within_one": 0.8888888888888888, "majority_exact": 0.30409356725146197, "length_rule_exact": 0.34502923976608185, "zero": 0.32748538011695905, "shuffled": 0.21637426900584794, "uniform": 0.2222222222222222, "severe": 8, "zero_counts": [28, 76, 47, 20], "confusion": [[24, 8, 4, 2], [16, 8, 9, 5], [5, 10, 20, 17], [1, 2, 16, 24]]}
+standalone {'correct': 56, 'severe': 21, 'interval': [0.259, 0.404]}
+sentence-transformers/all-MiniLM-L6-v2 {"n": 171, "ridge_exact": 0.631578947368421, "ridge_within_one": 0.8830409356725146, "majority_exact": 0.30409356725146197, "length_rule_exact": 0.34502923976608185, "zero": 0.36257309941520466, "shuffled": 0.23976608187134502, "uniform": 0.2222222222222222, "severe": 11, "zero_counts": [44, 57, 33, 37], "confusion": [[27, 5, 4, 2], [12, 16, 7, 3], [5, 8, 33, 6], [3, 3, 5, 32]]}
+standalone {'correct': 62, 'severe': 31, 'interval': [0.292, 0.435]}
+sentence-transformers/all-MiniLM-L12-v2 {"n": 171, "ridge_exact": 0.631578947368421, "ridge_within_one": 0.8713450292397661, "majority_exact": 0.30409356725146197, "length_rule_exact": 0.34502923976608185, "zero": 0.391812865497076, "shuffled": 0.24561403508771928, "uniform": 0.2222222222222222, "severe": 9, "zero_counts": [45, 43, 45, 38], "confusion": [[29, 5, 2, 2], [5, 18, 6, 9], [2, 6, 33, 11], [2, 5, 8, 28]]}
+standalone {'correct': 67, 'severe': 23, 'interval': [0.322, 0.466]}
+BAAI/bge-small-en-v1.5 {"n": 171, "ridge_exact": 0.6666666666666666, "ridge_within_one": 0.9181286549707602, "majority_exact": 0.30409356725146197, "length_rule_exact": 0.34502923976608185, "zero": 0.30994152046783624, "shuffled": 0.29239766081871343, "uniform": 0.2222222222222222, "severe": 10, "zero_counts": [69, 86, 14, 2], "confusion": [[31, 5, 1, 1], [7, 23, 6, 2], [4, 4, 30, 14], [2, 4, 7, 30]]}
+standalone {'correct': 53, 'severe': 50, 'interval': [0.241, 0.383]}
+HuggingFaceTB/SmolLM2-135M-Instruct {'correct': 37, 'severe': 15, 'interval': [0.156, 0.286]}
+HuggingFaceTB/SmolLM2-360M-Instruct {'correct': 43, 'severe': 0, 'interval': [0.19, 0.319]}
+Qwen/Qwen2.5-0.5B-Instruct {'correct': 40, 'severe': 40, 'interval': [0.175, 0.302]}
+probe BAAI/bge-small-en-v1.5 base {'correct': 53, 'severe': 50, 'interval': [0.241, 0.383]}
+probe BAAI/bge-small-en-v1.5 contrast {'correct': 68, 'severe': 37, 'interval': [0.326, 0.474]}
+probe BAAI/bge-small-en-v1.5 standardize {'correct': 67, 'severe': 42, 'interval': [0.316, 0.467]}
+probe BAAI/bge-small-en-v1.5 ordinal {'correct': 63, 'severe': 38, 'interval': [0.298, 0.444]}
+probe BAAI/bge-small-en-v1.5 shuffle {'correct': 58, 'severe': 51, 'interval': [0.274, 0.414]}
+probe BAAI/bge-small-en-v1.5 uniform {'correct': 53, 'severe': 50, 'interval': [0.241, 0.383]}
+probe sentence-transformers/all-MiniLM-L12-v2 base {'correct': 67, 'severe': 23, 'interval': [0.322, 0.466]}
+probe sentence-transformers/all-MiniLM-L12-v2 contrast {'correct': 81, 'severe': 13, 'interval': [0.398, 0.55]}
+probe sentence-transformers/all-MiniLM-L12-v2 standardize {'correct': 80, 'severe': 18, 'interval': [0.394, 0.54]}
+probe sentence-transformers/all-MiniLM-L12-v2 ordinal {'correct': 79, 'severe': 14, 'interval': [0.387, 0.541]}
+probe sentence-transformers/all-MiniLM-L12-v2 shuffle {'correct': 58, 'severe': 25, 'interval': [0.266, 0.412]}
+probe sentence-transformers/all-MiniLM-L12-v2 uniform {'correct': 67, 'severe': 23, 'interval': [0.322, 0.466]}
+correct sentence-transformers/all-MiniLM-L12-v2 base {'correct': 67, 'severe': 23, 'interval': [0.322, 0.466]}
+correct sentence-transformers/all-MiniLM-L12-v2 decorrelate {'correct': 86, 'severe': 17, 'interval': [0.428, 0.578]}
+correct sentence-transformers/all-MiniLM-L12-v2 errors {'correct': 79, 'severe': 3, 'interval': [0.391, 0.534]}
+correct sentence-transformers/all-MiniLM-L12-v2 contrast {'correct': 81, 'severe': 13, 'interval': [0.398, 0.55]}
+correct sentence-transformers/all-MiniLM-L12-v2 shuffle_errors {'correct': 37, 'severe': 38, 'interval': [0.157, 0.278]}
+correct sentence-transformers/all-MiniLM-L12-v2 uniform {'correct': 67, 'severe': 23, 'interval': [0.322, 0.466]}

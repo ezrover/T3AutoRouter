@@ -1,0 +1,1 @@
+`format_duration(seconds)` in `fmt.py` should render a whole number of seconds as `H:MM:SS`, for example 3909 becomes `1:05:09`. Right now small minute and second values are not padded correctly. Please fix it.

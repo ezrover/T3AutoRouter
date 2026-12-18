@@ -1,0 +1,4 @@
+{"c01_pager":"trivial","c02_line_total":"trivial","c03_env_bool":"trivial",
+"c04_business_hours":"standard","c05_user_cache":"standard","c06_layered_config":"standard",
+"c07_file_store":"hard","c08_query_builder":"hard","c09_user_migration":"hard",
+"c10_coupons":"extreme","c11_recurrence":"extreme","c12_calc_split":"extreme"}

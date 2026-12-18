@@ -1,0 +1,17 @@
+# T3AutoRouter
+
+- [Overview](index.md): Picks a model and effort and starts a T3 Code thread.
+- [How it works](how-it-works.md): A visual walk through routing, models, training and how to improve the rules.
+- [Install](install.md): Build, add to T3 Code, update and remove.
+- [Using it](usage.md): Sending tasks and overriding the choice.
+- [Customize](customize.md): Tiers, risk words and examples.
+- [Technical reference](reference.md): CLI, files, hooks and environment variables.
+- [Models and hardware](models.md): Models tried, why the defaults, and what to try on a stronger machine.
+- [Accuracy](accuracy.md): What has been measured.
+- [Outcome study](outcomes.md): Twelve settings run on 54 graded tasks.
+- [Training a router](training.md): Plan, evidence and the model selection first.
+- [Specs](specs.md): What the router must do, with the evidence for each item.
+- [Run the benchmarks](benchmarks.md): Repeat the model tests and analyse the results.
+- [Design notes](design.md): How and why it works.
+- [The harness builder](harnessify.md): How the single-file build works.
+- [Troubleshooting](troubleshooting.md): Common problems.

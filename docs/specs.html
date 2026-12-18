@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specs | T3AutoRouter</title>
+<meta name="description" content="What the router must do, with the evidence for each item.">
+<meta property="og:title" content="Specs | T3AutoRouter">
+<meta property="og:description" content="What the router must do, with the evidence for each item.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3AutoRouter</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a class="cta" href="how-it-works.html">How it works</a>
+  <a href="https://github.com/ezrover/T3AutoRouter">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="customize.html">Customize</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="outcomes.html">Outcome study</a><a href="training.html">Training a router</a><a href="specs.html" aria-current="page">Specs</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="harnessify.html">The harness builder</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="specs-and-what-is-verified">Specs and what is verified</h1>
+<p>What the router must do, and what has been verified. Status words:
+<strong>verified</strong> (a check ran and passed, named in the row),
+<strong>built</strong> (code exists, no end-to-end proof yet),
+<strong>not met</strong> (a stated target that has not been
+reached).</p>
+<p>Wording rule: nobody may call the shipped router "distilled" or
+"fine-tuned" until the TR-GATE row says <strong>verified</strong>.</p>
+<h2 id="routing">Routing</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>One message becomes one Claude model plus effort, chosen on this
+machine, and starts a T3 thread.</td>
+<td>verified</td>
+<td><code>tests/test_router.py</code>; live use</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>The router chat runs no model: the hook blocks the message and
+<code>deny.py</code> denies every tool.</td>
+<td>verified</td>
+<td><code>tests/test_router.py</code> hook cases</td>
+</tr>
+<tr>
+<td>R3</td>
+<td><code>!haiku</code>, <code>!sonnet</code>, <code>!opus</code>,
+<code>!fable</code>, <code>!gemini [effort]</code> override the
+classifier.</td>
+<td>verified</td>
+<td><code>tests/test_router.py</code></td>
+</tr>
+<tr>
+<td>R4</td>
+<td>A risk word floors the tier at hard. A learned model may raise a
+tier, never lower it below the floor.</td>
+<td>verified</td>
+<td><code>tests/test_router.py</code></td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Classifier failure routes to standard.</td>
+<td>verified</td>
+<td><code>tests/test_router.py</code></td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Tier table lives in <code>routes.json</code>. Choose the model by
+task first. All four tiers default to medium effort.</td>
+<td>verified</td>
+<td><code>evals/outcomes</code> (70 valid tasks; 12 settings on the
+first 54)</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Optional four-tier classifier accuracy on the historic holdout was
+180/200 (0.6B CPU), 191/200 (4B GPU).</td>
+<td>verified</td>
+<td><code>T3_ROUTER_POLICY=tiers python3 evals/run.py</code></td>
+</tr>
+<tr>
+<td>R8</td>
+<td>The default head uses Qwen3-Embedding-0.6B plus log prompt length.
+It ranks the configured solver families and retains overrides and the
+risk floor.</td>
+<td>verified</td>
+<td><code>tests/test_hybrid.py</code>,
+<code>evals/results/routing/runtime.json</code></td>
+</tr>
+<tr>
+<td>R9</td>
+<td>The portable CLI includes a CPU engine and embedding weights. An
+external loopback API can replace them.</td>
+<td>verified on Intel macOS with llama.cpp</td>
+<td><code>evals/results/routing/portable.json</code>,
+<code>tests/check_bundle.py</code></td>
+</tr>
+<tr>
+<td>R10</td>
+<td>Concurrent requests start one local engine per cache and port. It
+stays warm across chats. Stop targets only the managed child. A killed
+helper takes its engine with it on Windows and Linux; an engine that
+stops answering is replaced.</td>
+<td>verified on Intel macOS; Windows 11 and Linux (WSL) with a stand-in
+server; <code>check_engine.py</code> on Windows 11 with llama.cpp</td>
+<td><code>tests/check_engine.py</code>,
+<code>tests/test_hybrid.py</code>,
+<code>tests/test_engine.py</code></td>
+</tr>
+<tr>
+<td>R11</td>
+<td>The router does not escalate on failure. A stronger setting is not
+reliably a rescue: Haiku low to Sonnet medium rescues 5 tasks and harms
+1 of 70; Sonnet to Opus medium rescues 1 and harms 3; Sonnet to Fable
+medium 1 and 1 of 68; raising effort rescues 0 of 54.</td>
+<td>verified</td>
+<td><code>python3 evals/outcomes/rescue.py</code> on
+<code>evals/outcomes/results.jsonl</code></td>
+</tr>
+<tr>
+<td>R12</td>
+<td>With <code>cost_aware</code> on, a tier picks the cheapest declared
+peer by expected cost (run cost plus failure rate times
+<code>failure_cost_runs</code>), divided by quota left; a peer must not
+lose more than <code>peer_max_net_harm</code> tasks net to the tier's
+own setting; risky prompts use only the tier's own models. <strong>On,
+with one peer: Sonnet at medium for the extreme tier.</strong> Hard
+stays on Opus because the default head's repository evidence favours it
+(R8: always-Opus solved 107 of 152 repository tasks, always-Sonnet 75,
+on the earlier 4.6 models). Peers are limited to models priced from real
+tokens: Gemini leaves no token counts, and Astra and Sol are priced once
+the Codex quota returns (a run is scheduled for 2026-12-19 09:30; it
+then adds them to <code>peers</code> only if they pass the same
+test).</td>
+<td>verified on the recorded grid</td>
+<td><code>python3 evals/outcomes/costs.py</code>: author tiers as a
+perfect classifier, tier map 64 of 66 passed at 2.49 sonnet-medium runs
+per task, with Sonnet competing for extreme 68 of 70 at 1.49 (about 40%
+cheaper, same pass rate). <code>tests/test_router.py</code>
+CostAware.</td>
+</tr>
+<tr>
+<td>R13</td>
+<td><code>t3route.py --outcome THREAD pass\|fail\|rework</code> logs how
+a routed thread ended next to its launch row. <code>costs.py</code>
+replaces a setting's grid failure rate with the observed rate once 30
+threads are tagged.</td>
+<td>verified</td>
+<td><code>tests/test_router.py</code> CostAware,
+<code>tests/test_usage_cost.py</code> ObservedRates</td>
+</tr>
+<tr>
+<td>R14</td>
+<td><code>!plan [effort] task</code> starts the planner model (Opus)
+with <code>plan.md</code>: split the task, write failing-capable checks
+first, hand parts to the cheapest listed worker, verify each result
+independently, fix in up to three rounds and move a part up only after
+two identical failures. <code>routes.json</code> <code>plan.tiers</code>
+stays empty: plan mode does not pay.</td>
+<td>verified (does not pay)</td>
+<td>Outcome grid, 6 decomposable tasks plus 52 small ones: plan with an
+Opus planner 58 of 58 passed at $0.48-0.57 per task, no cheaper than
+Opus alone ($0.47-0.54); with a Sonnet planner 6 of 6 at $0.23, the same
+as Sonnet alone. It delegated on 2 of 64 runs. Haiku at medium passed
+the same 6 decomposable tasks at $0.03 each.
+<code>tests/test_router.py</code> PlanMode.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="quota-and-exclusion">Quota and exclusion</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td><code>exclude</code> removes models from selection.</td>
+<td>verified</td>
+<td><code>tests/test_router.py</code> Availability</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td><code>limits.&lt;model&gt;.max_threads</code> per
+<code>per_hours</code> (default 24) skips a model that used its budget.
+Only real launches count.</td>
+<td>verified</td>
+<td>Availability tests</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td><code>limits.&lt;model&gt;.remaining_command</code> +
+<code>min_remaining_percent</code> skips a model below the floor. The
+command runs without a shell, 10 s timeout, fails open.</td>
+<td>verified</td>
+<td>Availability tests</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>A skipped tier falls to <code>fallbacks[tier]</code>, then to
+cheaper tiers high to low, respecting the risk floor. If nothing is
+available, the router says why and starts nothing.</td>
+<td>verified</td>
+<td>Availability tests</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td><code>!</code> overrides bypass exclusion and limits.</td>
+<td>verified</td>
+<td>Availability tests</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td><code>t3route.py --status</code> shows what is available and
+why.</td>
+<td>built</td>
+<td>none beyond the unit tests</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="daily-log-and-self-improvement-skill-improve-t3-router">Daily
+log and self-improvement (skill <code>improve-t3-router</code>)</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>Every router action is appended to
+<code>&lt;log dir&gt;/YYYY-MM-DD.jsonl</code> (default
+<code>&lt;cache&gt;/logs</code>, outside the repository): the hook call,
+the prompt, the decision with its reasoning trace (classifier scores or
+examples, risk word, tier raised or lowered, skipped models, override,
+classifier error), each <code>t3</code> call with return code, output
+and seconds, the launched thread, the hook reply and each outcome. A
+failing log never fails a launch.</td>
+<td>verified</td>
+<td><code>tests/test_routerlog.py</code> Writing, Router</td>
+</tr>
+<tr>
+<td>L2</td>
+<td><code>t3route.py --collect</code> logs the final state and messages
+of finished routed threads once, retries running ones, survives an
+unreachable <code>t3</code>, and prunes logs past
+<code>T3_ROUTER_LOG_DAYS</code>.</td>
+<td>verified with a stand-in <code>t3</code></td>
+<td><code>tests/test_routerlog.py</code> Collecting</td>
+</tr>
+<tr>
+<td>L3</td>
+<td><code>skills/improve-t3-router/scripts/review.py</code> digests a
+day, appends <code>review</code>, <code>change</code> and
+<code>verdict</code> entries to the journal, and lists changes whose
+verification date has come with no verdict.</td>
+<td>verified</td>
+<td><code>tests/test_routerlog.py</code> Review</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>A scheduled agent runs the skill each day: confirms or reverts
+earlier changes against the days since, fixes defects, records each
+change with a metric and a verification date, and never commits.</td>
+<td>scheduled; first run pending</td>
+<td>see Open</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>The log holds the routed thread's messages, not its tool calls or
+reasoning.</td>
+<td>known limit</td>
+<td>skill section Limits</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="own-decision-model">Own decision model</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td><code>T3_ROUTER_MODEL_FILE</code> (and
+<code>T3_ROUTER_POOLING</code>) swaps in a GGUF embedding model, with
+its own port and ridge-head cache.</td>
+<td>verified</td>
+<td>Availability test; served a trained GGUF through the router</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>A converted GGUF must match its source model before it is measured
+(mean cosine ≥ 0.98).</td>
+<td>verified</td>
+<td><code>distill.sh parity</code>: mean 0.9995, min 0.9976 on a
+smoke-trained model</td>
+</tr>
+</tbody>
+</table></div>
+<h2
+id="training-toolkit-distill-skill-specialize-open-weight-model">Training
+toolkit (<code>distill/</code>, skill
+<code>specialize-open-weight-model</code>)</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Dataset builder: grouped folds, sealed set kept apart, overlap with
+the sealed set dropped, SHA-256 manifest.</td>
+<td>verified</td>
+<td><code>tests/test_distill.py</code>; run on real data (171 pool, 200
+sealed)</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Head fitting with controls (majority class, prompt length, shuffled
+labels) and grouped cross-validation.</td>
+<td>verified</td>
+<td>real run: ridge 0.731 exact grouped CV vs majority 0.304 and length
+0.345; sealed 0.930</td>
+</tr>
+<tr>
+<td>T2b</td>
+<td>The head's score gap is a usable confidence signal. Grouped
+cross-validation, 186 pool prompts, split into thirds by the gap between
+the top two scores: exact tier 53%, 71%, 90%; hard or extreme prompts
+sent too low 9, 7, 2.</td>
+<td>verified (pool only)</td>
+<td><code>python3 distill/build_dataset.py --out DIR</code>, then
+<code>python3 distill/fit_heads.py --data DIR</code>,
+<code>reliability_by_margin</code>. The gap rule itself was tried and
+rejected (T2c).</td>
+</tr>
+<tr>
+<td>T2c</td>
+<td>Sending prompts with a small score gap up one tier (gap below 0.139,
+the lower-third edge from T2b, fixed before testing) was tried on the
+four-tier policy and <strong>not adopted</strong>. Holdout, one run
+each: exact 178 to 171 of 200, hard or extreme sent too low 7 to 5 of
+100, too high 13 to 23 of 200. It buys two fewer under-routes for ten
+more over-routes.</td>
+<td>verified (rejected)</td>
+<td><code>T3_ROUTER_MARGIN_UP=0.139 T3_ROUTER_POLICY=tiers python3 evals/run.py</code>
+against the same without the variable, on the code as of 2026-12-18; the
+knob was removed.</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>LoRA fine-tune on a Colab GPU, merge, export Q8_0 GGUF, parity,
+reference embeddings.</td>
+<td>built</td>
+<td>smoke run (one epoch, 8 s) completed on a T4 and passed parity. It
+is <strong>not</strong> a trained model. A full run with controls has
+not been done.</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Weight-space edit arena: no gradients, forward-pass budget, locked
+tensors, sparse hashed diff, base check, rollback.</td>
+<td>verified</td>
+<td><code>distill.sh wsp-selftest</code>;
+<code>tests/test_distill.py</code></td>
+</tr>
+<tr>
+<td>T5</td>
+<td>A weight-space edit run on a GPU, scored on the sealed set.</td>
+<td>built</td>
+<td>one rank-1 edit ran end to end. Sealed exact 0.930 before, 0.925
+after: no effect. Report as a null result, not a finding.</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Every Colab machine started by a stage is released, including on
+failure.</td>
+<td>verified</td>
+<td>trap in <code>distill.sh</code>; <code>colab sessions</code> empty
+after each run, including three failed runs</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>Training labels that discriminate: the cheapest setting must fail
+some tasks.</td>
+<td>built, thin</td>
+<td>After adding 16 harder and decomposable tasks
+(<code>f01</code>-<code>f10</code>, <code>g01</code>-<code>g06</code>),
+haiku-low fails 5 of 68 graded tasks. A head trained on that label does
+not beat its controls: AUC 0.21 against length 0.58 and shuffled-label
+95th percentile 0.47 (<code>fit_heads.py</code>, <code>cheap_ok</code>).
+Five negatives are too few to learn from.</td>
+</tr>
+</tbody>
+</table></div>
+<h3
+id="tr-gate-may-the-router-be-called-distilled-or-fine-tuned">TR-GATE:
+may the router be called distilled or fine-tuned?</h3>
+<p>All of these must hold, each next to its controls:</p>
+<ol type="1">
+<li>A teacher signal (outcome labels or teacher output) is the training
+target.</li>
+<li>Base weights were trained (LoRA or full), on grouped folds, with
+shuffled-label and uniform-target controls run.</li>
+<li>The trained model beats the shipped router on the sealed set, and
+beats its controls.</li>
+<li>The GGUF passed parity.</li>
+<li>Tests, build and the outcome study pass with it installed.</li>
+</ol>
+<p>Status: <strong>not met</strong>. Today's router is Qwen3-Embedding
+0.6B (4B on a Vulkan GPU) used as downloaded, plus a ridge head fitted
+on 120 examples. Nothing is distilled or fine-tuned.</p>
+<h2 id="documentation">Documentation</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Site, README and docs describe the shipped router as embedding model
+plus fitted head, and name the distilled/fine-tuned model as a
+target.</td>
+<td>built</td>
+<td><code>docs/_src/how-it-works.md</code></td>
+</tr>
+<tr>
+<td>D2</td>
+<td><code>python3 docs/_src/build.py</code> succeeds after doc edits;
+<code>bash build.sh</code> after <code>harness/</code> edits.</td>
+<td>verified</td>
+<td>last run</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>The privacy gate passes before any commit.</td>
+<td>verified per commit</td>
+<td><code>node scripts/privacy/privacy-gate.mjs --staged</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open">Open</h2>
+<ul>
+<li>L4: the daily review agent has not run yet; its first run is the
+test of the loop. It needs a live <code>t3</code> server for
+<code>--collect</code>.</li>
+<li>T3, T5, TR-GATE: T7 now has labels where the cheapest setting fails
+(5 of 68), but too few to train on. A full trained run with controls
+needs many more such tasks, from SWE-bench-style work or your own T3
+thread history.</li>
+<li>Astra and Sol token costs: a run is scheduled for 2026-12-19 09:30,
+after the Codex quota returns. Gemini cannot be priced from tokens.</li>
+</ul>
+</article>
+    <div class="pager"><a href="training.html"><small>Previous</small>Training a router</a><a class="next" href="benchmarks.html"><small>Next</small>Run the benchmarks</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="specs.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#routing">Routing</a><a href="#quota-and-exclusion">Quota and exclusion</a><a href="#daily-log-and-self-improvement-skill-improve-t3-router">Daily
+log and self-improvement (skill improve-t3-router)</a><a href="#own-decision-model">Own decision model</a><a href="#documentation">Documentation</a><a href="#open">Open</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

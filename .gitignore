@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.archive/
+.agents/
+*.gguf
+bench/empty/
+bench/hf/
+bench/venv*/
+bench/log-*.txt
+bench/vec-*.npz
+evals/external/

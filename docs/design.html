@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design notes | T3AutoRouter</title>
+<meta name="description" content="How and why it works.">
+<meta property="og:title" content="Design notes | T3AutoRouter">
+<meta property="og:description" content="How and why it works.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3AutoRouter</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a class="cta" href="how-it-works.html">How it works</a>
+  <a href="https://github.com/ezrover/T3AutoRouter">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="customize.html">Customize</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="outcomes.html">Outcome study</a><a href="training.html">Training a router</a><a href="specs.html">Specs</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html" aria-current="page">Design notes</a><a href="harnessify.html">The harness builder</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="design-and-measurements">Design and measurements</h1>
+<p>Status: built on 2026-12-12 in <code>harness/</code>.</p>
+<h2 id="1-what-it-does">1. What it does</h2>
+<p>You send one message to the router. It picks a Claude model and
+effort, starts a new T3 Code thread with your message, and replies with
+the thread id and the reason.</p>
+<h2 id="2-how-it-works">2. How it works</h2>
+<p>The first automatic route starts one persistent engine per cache and
+port. Concurrent callers wait for startup. Use
+<code>t3-router --router-engine start</code> to warm it up,
+<code>status</code> to inspect it and <code>stop</code> to free memory.
+A new automatic request starts it again. The router leaves external
+servers alone.</p>
+<p><code>t3-router</code> is a single file made with
+<code>harnessify-skill</code>. It runs your installed
+<code>claude</code> with the router's instructions, one skill and two
+hooks. T3 runs it as a Claude provider instance through the instance's
+binary path setting.</p>
+<ol type="1">
+<li>Your message reaches the <code>UserPromptSubmit</code> hook.</li>
+<li>An override such as <code>!opus</code> is used if present.</li>
+<li>Otherwise the embedding classifier picks a tier.</li>
+<li>Risk words raise it to at least <code>hard</code>.</li>
+<li>The hook runs <code>t3 thread start</code>.</li>
+<li>It blocks the message and shows the result.</li>
+</ol>
+<ul>
+<li>Routing and launching happen in code, in the
+<code>UserPromptSubmit</code> hook. It then blocks the message, so no
+model runs in the router chat; the report appears as a system notice. An
+earlier version asked Haiku to repeat the report, and it sometimes
+answered the message itself.</li>
+<li>A <code>PreToolUse</code> hook denies every tool as a second
+guard.</li>
+<li>It starts threads only from a Full access thread, because
+<code>t3 thread start</code> has no permission option and uses the
+project's default mode.</li>
+<li>One router chat starts one thread. A message beginning
+<code>!new</code> starts another.</li>
+</ul>
+<h2 id="3-choosing-the-model-and-effort">3. Choosing the model and
+effort</h2>
+<p>The default uses unmodified Qwen3-Embedding-0.6B plus log prompt
+length. The packaged ridge head ranks Sonnet and Opus. Set
+<code>T3_ROUTER_CODEX_MODEL</code> to enable the GPT slot with an
+available Codex model. Medium is the default effort. The four-tier
+classifier is optional with <code>T3_ROUTER_POLICY=tiers</code>.</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Choose it when</th>
+<th>Model, effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trivial</td>
+<td>One obvious step; a mistake is seen at once</td>
+<td>Haiku 5.5, medium</td>
+</tr>
+<tr>
+<td>standard</td>
+<td>Clear goal and method; a test or a look confirms it</td>
+<td>Sonnet 5.5, medium</td>
+</tr>
+<tr>
+<td>hard</td>
+<td>Cause unknown, parts interact, or a silent mistake costs money, data
+or security</td>
+<td>Opus 5.5, medium</td>
+</tr>
+<tr>
+<td>extreme</td>
+<td>A whole system, proof or research with many dependent decisions</td>
+<td>Fable 5.2, medium</td>
+</tr>
+</tbody>
+</table></div>
+<p>Overrides win. The risk floor still applies on automatic choices,
+including when the classifier is unavailable.</p>
+<p>Use an override for higher effort. The saved study measured Fable at
+high only.</p>
+<p>Choose the model first. Medium is the default for every tier. In the
+<a href="outcomes.html">outcome study</a>, Opus at medium matched high
+on 53 of 54 tasks and averaged 50 seconds against 89.</p>
+<p><code>!gemini</code> sends a message to Gemini 4 Neon. Automatic
+routing uses Claude only.</p>
+<p>The table is in <code>harness/skill/t3-router/routes.json</code> and
+the examples in <code>examples.json</code>. The embedding model reads no
+instructions; the examples are what teach it.</p>
+<h2 id="4-measurements">4. Measurements</h2>
+<p>80 held-out prompts, 30 written per tier by Claude with 10 per tier
+used as examples. "Low" counts <code>hard</code> and
+<code>extreme</code> prompts sent to a lower tier; "high" counts prompts
+sent higher than needed. The range is the 95% interval.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Exact</th>
+<th>Low (of 40)</th>
+<th>High</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3-Embedding 0.6B, 40 examples</td>
+<td>84% (74-90%)</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Same, with the risk floor (what is built)</td>
+<td>82%</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Haiku 5.5, same 40 examples</td>
+<td>86% (77-92%)</td>
+<td>5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Haiku 5.5, tier descriptions only</td>
+<td>90% (81-95%)</td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>d1-3B</code>, tier descriptions only</td>
+<td>86% (77-92%)</td>
+<td>7</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Prompt length alone</td>
+<td>66% (55-76%)</td>
+<td>7</td>
+<td>18</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>These results do not separate the embedding model from Haiku or
+<code>d1-3B</code>. It was kept for being local, fast (about 0.6 s) and
+competitive.</li>
+<li>Prompt length alone gets 66%, so the test set is easier than real
+use.</li>
+<li>Other models scored lower in the first round. Several were not
+tested fairly (failed endpoints, adapter warnings, or only three
+levels), and the <code>embeddinggemma-2</code> figure of 85% used a
+setting picked on the test prompts.</li>
+<li>Not tested: Jev (no key), Gemini 4 Hydrogen (out of quota).</li>
+</ul>
+<h2 id="41-tuning-sweep-2026-12-12">4.1 Tuning sweep, 2026-12-12</h2>
+<p>504 settings (8 instruction wordings, 21 scoring methods, 3 risk-word
+rules), chosen by leave-one-out on the 120 old prompts. The winner was
+then scored once on 200 new prompts written by Claude Opus without
+seeing the old ones, with lengths balanced across tiers
+(<code>evals/holdout.json</code>). These replace the figures in section
+4 as the measure of the router.</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setup, 200 new prompts</th>
+<th>Exact</th>
+<th>Within one tier</th>
+<th>Too low (of hard and extreme)</th>
+<th>Too high</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before tuning</td>
+<td>78%</td>
+<td>92%</td>
+<td>9%</td>
+<td>16%</td>
+</tr>
+<tr>
+<td>Tuned, as built</td>
+<td>90%</td>
+<td>99%</td>
+<td>6%</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>Prompt length alone</td>
+<td>26%</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>What changed: all 120 prompts are examples (was 40), regression
+replaces the nearest tier average, and the broad risk words became a
+narrow list. The instruction wording stayed.</li>
+<li>Correct by tier: trivial 47/50, standard 43/50, hard 45/50, extreme
+45/50.</li>
+<li>A second model labelled the new prompts blind and agreed with the
+writer on only 56%. It labelled 200 items in 9 seconds, so this is not a
+usable ceiling, and it does mean the tier labels have not been confirmed
+by a second judge.</li>
+<li>Both prompt sets were written by Claude models. Real prompts may
+score lower.</li>
+</ul>
+<h2 id="5-verified">5. Verified</h2>
+<ul>
+<li>Run <code>python3 -B tests/test_router.py</code> to check routing,
+cache recovery and the one-thread rule.</li>
+<li>Every Claude model (Haiku, Sonnet, Opus, Fable) at every effort (low
+to max) started a thread from the command line and answered a short task
+correctly: 20 of 20. All levels passed, so these tasks do not show which
+effort is enough.</li>
+<li>Inside T3 Code, the router provider started the expected thread for
+a classified prompt and for an override.</li>
+<li>On December 15, 2026, the packaged hook launched a live thread for
+each of the five overrides at low effort. Haiku, Sonnet, Opus, Fable and
+Gemini 4 Neon each returned the requested test string.</li>
+</ul>
+<h2 id="6-not-yet-done">6. Not yet done</h2>
+<ol type="1">
+<li>Score the router on your own prompts and add your corrections to the
+examples.</li>
+<li>Then consider making it the default model. Per-project default
+models override the global one.</li>
+</ol>
+<p>Limits: attachments are not passed on; automatic routing picks Claude
+models only; the router chat and the new thread both appear in the
+sidebar; only Full access threads can use it.</p>
+<p>Undo the T3 setup: remove the "T3 Router" provider in Settings,
+Providers.</p>
+</article>
+    <div class="pager"><a href="benchmarks.html"><small>Previous</small>Run the benchmarks</a><a class="next" href="harnessify.html"><small>Next</small>The harness builder</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="design.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#1-what-it-does">1. What it does</a><a href="#2-how-it-works">2. How it works</a><a href="#3-choosing-the-model-and-effort">3. Choosing the model and
+effort</a><a href="#4-measurements">4. Measurements</a><a href="#41-tuning-sweep-2026-12-12">4.1 Tuning sweep, 2026-12-12</a><a href="#5-verified">5. Verified</a><a href="#6-not-yet-done">6. Not yet done</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

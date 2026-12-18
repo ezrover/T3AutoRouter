@@ -1,0 +1,56 @@
+{
+  "source": "evals/outcomes/costs.py",
+  "failure_cost": 5.0,
+  "results_sha256": "6442f15813c93454b925b3948ddc1e79e44eeffb6f17eeab0aff0bc546f11850",
+  "prices_sha256": "9d6cf3adcdbc462130cf2a3b43a2deda6d9756c0425cff7c3d40a9c9c5e2530e",
+  "tiers": {
+    "trivial": [
+      {
+        "model": "claude-haiku-5-5",
+        "effort": "medium",
+        "expected": 0.35,
+        "pass": "57/60",
+        "net_lost": 0,
+        "evidence": "haiku-medium"
+      }
+    ],
+    "standard": [
+      {
+        "model": "claude-sonnet-5-5",
+        "effort": "medium",
+        "expected": 1.071,
+        "pass": "69/70",
+        "net_lost": 0,
+        "evidence": "sonnet-medium"
+      }
+    ],
+    "hard": [
+      {
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "expected": 2.61,
+        "pass": "67/70",
+        "net_lost": 0,
+        "evidence": "opus-medium"
+      }
+    ],
+    "extreme": [
+      {
+        "model": "claude-sonnet-5-5",
+        "effort": "medium",
+        "expected": 1.071,
+        "pass": "69/70",
+        "net_lost": 0,
+        "evidence": "sonnet-medium"
+      },
+      {
+        "model": "claude-fable-5-2",
+        "effort": "medium",
+        "expected": 4.829,
+        "pass": "61/62",
+        "net_lost": 0,
+        "evidence": "fable-medium"
+      }
+    ]
+  }
+}

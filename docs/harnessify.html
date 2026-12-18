@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The harness builder | T3AutoRouter</title>
+<meta name="description" content="How the single-file build works.">
+<meta property="og:title" content="The harness builder | T3AutoRouter">
+<meta property="og:description" content="How the single-file build works.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3AutoRouter</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a class="cta" href="how-it-works.html">How it works</a>
+  <a href="https://github.com/ezrover/T3AutoRouter">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="customize.html">Customize</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="outcomes.html">Outcome study</a><a href="training.html">Training a router</a><a href="specs.html">Specs</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="harnessify.html" aria-current="page">The harness builder</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="the-harness-builder">The harness builder</h1>
+<p>Part of this repository and covered by its MIT License. Run the
+<code>scripts/</code> commands below from
+<code>vendor/harnessify/</code>.</p>
+<p>Package a setup into one executable that runs an agent CLI already
+installed on the machine.</p>
+<pre class="bash"><code>python3 scripts/build.py --agent claude|codex|pi --name NAME --out FILE \
+  [--agents-md FILE] [--rules FILE_OR_DIR]... [--skill DIR]... [--hooks DIR] [--subagent FILE]... \
+  [--lib DIR] [--model ID] [--effort LEVEL] [--agent-arg=VALUE]...</code></pre>
+<ul>
+<li><code>--skill</code>: a folder holding <code>SKILL.md</code>. Select
+only the skills the harness needs.</li>
+<li><code>--hooks</code>: a folder holding <code>hooks.json</code> in
+the target agent's own format, plus its scripts; for pi, extension
+<code>.ts</code> or <code>.js</code> files. Commands reach the scripts
+through <code>$HARNESS_HOOKS</code>. Hook formats are not translated
+between agents; write one folder per agent.</li>
+<li><code>--subagent</code>: an agent definition file, Claude only. A
+skill or subagent that pins <code>model</code> or <code>effort</code>
+overrides the session flags; strip those lines from a copy to test one
+setting.</li>
+<li><code>--model</code>, <code>--effort</code>: the harness's default
+session settings. A flag given at run time wins. Take them from the
+project's own model rules and measured results.</li>
+<li><code>--lib</code>: code that hooks and skills share, reached at
+<code>$HARNESS_ROOT/lib</code>.</li>
+<li><code>--agent-arg</code>: a default argument for the agent, one
+value per flag (<code>--agent-arg=--tools --agent-arg=Read</code>).
+Never a secret: the file is readable by anyone holding it.</li>
+<li><code>--agents-md</code> and <code>--rules</code> are joined, in
+that order, into the agent's instructions.</li>
+</ul>
+<p><code>FILE</code> needs Python 3 and the agent CLI on the target
+machine. Arguments pass through to the agent. It unpacks to
+<code>~/.agent-harness/NAME/</code> (override:
+<code>AGENT_HARNESS_HOME</code>); builds that no session is using and
+nobody launched for seven days are removed. A running session keeps its
+build, so restart it after a rebuild.</p>
+<h2 id="behaviour-that-must-happen-goes-in-a-hook">Behaviour that must
+happen goes in a hook</h2>
+<p>Instructions are a request; a hook is the guarantee. A small model
+told to relay a hook's report answered the user's question instead, even
+with the rule repeated on each message.</p>
+<ul>
+<li>Do the action in the hook and block the prompt
+(<code>{"decision": "block", "reason": ...}</code>); deny a forbidden
+tool in <code>PreToolUse</code>.</li>
+<li>Gate an action that raises privilege on the hook input's
+<code>permission_mode</code>.</li>
+<li>Keep a one-off action's state in a file keyed by session, so a
+follow-up does not repeat it.</li>
+<li>Test with a prompt that tempts the model to break the rule, and
+check the side effect, not the reply text.</li>
+</ul>
+<h2 id="before-handing-over">Before handing over</h2>
+<ol type="1">
+<li><p>Ask which skills, hooks and rules to include if the user has not
+said. Never bundle credentials: the build copies the folders it is
+given.</p></li>
+<li><p>Verify the built file until it prints <code>PASS</code>:</p>
+<pre class="bash"><code>python3 scripts/verify.py FILE [--prompt TEXT] [--require HOOK_EVENT]... \
+  [--expect-block HOOK_EVENT]... [-- HARNESS_ARGS]</code></pre>
+<p>Run it in the project the harness works on. Its default prompt
+exercises hooks that match Bash, Read, Edit or Write. For a hook on
+another tool, or with an <code>if</code> filter it cannot meet, give a
+<code>--prompt</code> that calls the tool and <code>--require</code> the
+event. Name a hook that blocks by exit code 2 in
+<code>--expect-block</code>: a missing script exits 2 as well. For pi
+there is no automatic check: run one prompt with
+<code>--mode json</code> and confirm an extension's side
+effect.</p></li>
+<li><p>Run one real task end to end, including any subagent, browser or
+MCP route it needs.</p></li>
+<li><p>To claim the harness is better, run the same task with and
+without it, or against the current process, and compare. Fix model and
+effort on both sides.</p></li>
+</ol>
+<h2 id="comparing-runs-fairly">Comparing runs fairly</h2>
+<ul>
+<li>Test on a copy with no earlier output: results, caches, evidence
+folders, scratch notes.</li>
+<li>Point hardcoded scratch paths at the run's own folder, and search
+the run's tool calls afterwards for paths outside it.</li>
+<li>Have a fresh session review the work, and name a same-family review
+a self-review.</li>
+</ul>
+<h2 id="model-and-effort">Model and effort</h2>
+<p>Take them from the project's own rules first. A skill or subagent pin
+overrides the session default, so check each. Higher effort costs
+several times more: measure both on your task before choosing.</p>
+<h2 id="running-inside-t3-code">Running inside T3 Code</h2>
+<ul>
+<li>Set a <code>claudeAgent</code> provider instance's
+<code>config.binaryPath</code> in
+<code>~/.t3/userdata/settings.json</code> to the built file. T3 adds its
+own flags after the launcher's.</li>
+<li>Messages sent through T3's tools start with a
+<code>[T3 Code: ...]</code> notice; strip it before a hook reads the
+start of a prompt.</li>
+<li>A blocked prompt appears as a system notice and returns no
+reply.</li>
+<li>Pass <code>--provider</code> and <code>--model</code> when the
+harness starts threads.</li>
+<li>T3's own tools, the harness's rules and its skills work there. T3
+replaces <code>--append-system-prompt</code>, so the launcher delivers
+Claude rules as a <code>CLAUDE.md</code> folder instead.</li>
+</ul>
+<h2 id="isolation-limits">Isolation limits</h2>
+<ul>
+<li><code>claude</code>: user, project and local settings, configured
+MCP servers, inherited plugin folders, auto memory and bundled skills
+are not loaded; the login is kept. A few skills from built-in plugins
+and organisation policy still apply. Set
+<code>CLAUDE_CODE_DISABLE_AUTO_MEMORY=0</code> or
+<code>CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=0</code> to get those back. A
+<code>CLAUDE.md</code> in a folder passed with <code>--add-dir</code> is
+loaded. For a task that needs an MCP server, pass
+<code>--mcp-config FILE</code>.</li>
+<li>Permissions are not preset: a one-shot run needs
+<code>--permission-mode</code> and <code>--allowedTools</code> for the
+tools its task uses.</li>
+<li><code>codex</code>: uses its own <code>CODEX_HOME</code> with a link
+to <code>~/.codex/auth.json</code>. Skills in
+<code>~/.agents/skills</code> still load. A new or changed hook runs
+only after it is trusted in <code>/hooks</code>. For unattended runs,
+and only if the user agrees, build with
+<code>--agent-arg=--dangerously-bypass-hook-trust</code>; it also runs
+untrusted hooks of the project the harness is started in.</li>
+<li><code>pi</code>: uses its own agent folder with links to the user's
+<code>auth.json</code> and <code>models.json</code>. Only the bundled
+skills and extensions load.</li>
+<li>To add another agent, write a function in
+<code>scripts/launcher.py</code> after checking that CLI's own isolation
+options.</li>
+</ul>
+</article>
+    <div class="pager"><a href="design.html"><small>Previous</small>Design notes</a><a class="next" href="troubleshooting.html"><small>Next</small>Troubleshooting</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="harnessify.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#behaviour-that-must-happen-goes-in-a-hook">Behaviour that must
+happen goes in a hook</a><a href="#before-handing-over">Before handing over</a><a href="#comparing-runs-fairly">Comparing runs fairly</a><a href="#model-and-effort">Model and effort</a><a href="#running-inside-t3-code">Running inside T3 Code</a><a href="#isolation-limits">Isolation limits</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

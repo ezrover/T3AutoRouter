@@ -1,0 +1,9 @@
+Implement `evaluate(expr, variables=None)` in `calc.py`, a calculator for arithmetic expression strings, and an exception class `CalcError(ValueError)` in the same module. Every kind of invalid input must raise `CalcError`.
+
+Grammar and semantics:
+- Numbers are digits with an optional fraction, like `3`, `2.5`, `.5`, `7.`. Without a decimal point the number is an int, otherwise a float. Whitespace between tokens is ignored; there is no implicit multiplication.
+- Binary operators, from lowest to highest precedence: `+ -`, then `* / // %`, then `^`. `+ - * // %` and `^` use Python's semantics for ints and floats (`^` is Python `**`, `//` floors, `%` takes the sign of the divisor). `/` is true division and always returns a float (`6/3` is `2.0`). `+ - * / // %` are left-associative; `^` is right-associative, so `2^3^2` is 512.
+- Unary `+` and `-` bind looser than `^` on their left: `-2^2` is `-4`; but an exponent may itself be signed: `2^-1` is `0.5`, and `2^-2^2` is `2^(-(2^2))`. Unary operators may be stacked (`--3` is 3, `3 - -3` is 6).
+- Parentheses group. Functions `min(a, b, ...)` and `max(a, b, ...)` (at least one argument), `abs(x)` and `sqrt(x)` (exactly one argument; `sqrt` returns a float and rejects negatives) take comma-separated expressions. Names are case-sensitive.
+- An identifier that is not a function call is looked up in the `variables` dict (default empty); unknown variables, unknown functions, calling a variable, or using a function name without a call are errors.
+- Division, floor-division or modulo by zero, a syntax error, an empty expression, unbalanced parentheses, a trailing or leading comma, an unexpected character, or leftover tokens after a complete expression are all `CalcError`. An exponentiation that would raise or overflow in Python (e.g. `0^-1`, `(-8)^0.5` giving a complex result) is also a `CalcError`.

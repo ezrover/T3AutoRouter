@@ -1,0 +1,430 @@
+{
+  "tiers": {
+    "a01_median": [
+      "sonnet-medium",
+      true
+    ],
+    "a02_chunk": [
+      "sonnet-medium",
+      true
+    ],
+    "a03_initials": [
+      "haiku-medium",
+      true
+    ],
+    "a04_parse_duration": [
+      "sonnet-medium",
+      true
+    ],
+    "a05_lru_cache": [
+      "fable-medium",
+      null
+    ],
+    "a06_merge_intervals": [
+      "fable-medium",
+      null
+    ],
+    "a07_invoice_rounding": [
+      "opus-medium",
+      true
+    ],
+    "a08_event_bus": [
+      "fable-medium",
+      null
+    ],
+    "a09_config_merge": [
+      "fable-medium",
+      null
+    ],
+    "a10_expr_eval": [
+      "fable-medium",
+      null
+    ],
+    "a11_task_scheduler": [
+      "sonnet-medium",
+      true
+    ],
+    "b01_median": [
+      "sonnet-medium",
+      true
+    ],
+    "b02_chunk": [
+      "sonnet-medium",
+      true
+    ],
+    "b03_duration": [
+      "sonnet-medium",
+      true
+    ],
+    "b04_roman": [
+      "fable-medium",
+      null
+    ],
+    "b05_semver": [
+      "fable-medium",
+      null
+    ],
+    "b06_intervals": [
+      "sonnet-medium",
+      true
+    ],
+    "b07_ttl_cache": [
+      "opus-medium",
+      true
+    ],
+    "b09_scheduler": [
+      "fable-medium",
+      null
+    ],
+    "b10_mini_sql": [
+      "fable-medium",
+      null
+    ],
+    "b11_json_positions": [
+      "fable-medium",
+      null
+    ],
+    "b12_text_justify": [
+      "fable-medium",
+      null
+    ],
+    "c01_pager": [
+      "sonnet-medium",
+      true
+    ],
+    "c02_line_total": [
+      "haiku-medium",
+      true
+    ],
+    "c03_env_bool": [
+      "opus-medium",
+      true
+    ],
+    "c04_business_hours": [
+      "opus-medium",
+      true
+    ],
+    "c05_user_cache": [
+      "opus-medium",
+      true
+    ],
+    "c06_layered_config": [
+      "haiku-medium",
+      true
+    ],
+    "c07_file_store": [
+      "opus-medium",
+      true
+    ],
+    "c08_query_builder": [
+      "opus-medium",
+      true
+    ],
+    "c09_user_migration": [
+      "opus-medium",
+      true
+    ],
+    "c10_coupons": [
+      "sonnet-medium",
+      true
+    ],
+    "c11_recurrence": [
+      "opus-medium",
+      true
+    ],
+    "c12_calc_split": [
+      "fable-medium",
+      null
+    ],
+    "d01_feed_cursor": [
+      "opus-medium",
+      true
+    ],
+    "d02_local_buckets": [
+      "opus-medium",
+      true
+    ],
+    "d03_template_alias": [
+      "opus-medium",
+      true
+    ],
+    "d04_stock_rollback": [
+      "opus-medium",
+      true
+    ],
+    "d05_byte_quota": [
+      "opus-medium",
+      true
+    ],
+    "d06_slug_registry": [
+      "opus-medium",
+      false
+    ],
+    "d07_reactive_sheet": [
+      "opus-medium",
+      true
+    ],
+    "d08_retry_layers": [
+      "opus-medium",
+      true
+    ],
+    "d09_undo_runs": [
+      "opus-medium",
+      true
+    ],
+    "d10_semver_resolve": [
+      "fable-medium",
+      null
+    ],
+    "e02_editor_undo": [
+      "fable-medium",
+      null
+    ],
+    "e03_client_retry": [
+      "opus-medium",
+      true
+    ],
+    "e04_tenant_isolation": [
+      "opus-medium",
+      true
+    ],
+    "e05_leaderboard_scale": [
+      "fable-medium",
+      null
+    ],
+    "e06_tag_windows": [
+      "opus-medium",
+      true
+    ],
+    "e07_build_graph": [
+      "fable-medium",
+      null
+    ],
+    "e08_keyed_executor": [
+      "fable-medium",
+      null
+    ],
+    "e09_rwlock_registry": [
+      "fable-medium",
+      null
+    ],
+    "e10_single_flight": [
+      "opus-medium",
+      true
+    ]
+  },
+  "hybrid": {
+    "a01_median": [
+      "opus-medium",
+      true
+    ],
+    "a02_chunk": [
+      "opus-medium",
+      true
+    ],
+    "a03_initials": [
+      "opus-medium",
+      true
+    ],
+    "a04_parse_duration": [
+      "opus-medium",
+      true
+    ],
+    "a05_lru_cache": [
+      "opus-medium",
+      true
+    ],
+    "a06_merge_intervals": [
+      "opus-medium",
+      true
+    ],
+    "a07_invoice_rounding": [
+      "opus-medium",
+      true
+    ],
+    "a08_event_bus": [
+      "opus-medium",
+      true
+    ],
+    "a09_config_merge": [
+      "opus-medium",
+      true
+    ],
+    "a10_expr_eval": [
+      "opus-medium",
+      true
+    ],
+    "a11_task_scheduler": [
+      "opus-medium",
+      true
+    ],
+    "b01_median": [
+      "opus-medium",
+      true
+    ],
+    "b02_chunk": [
+      "opus-medium",
+      true
+    ],
+    "b03_duration": [
+      "opus-medium",
+      true
+    ],
+    "b04_roman": [
+      "opus-medium",
+      true
+    ],
+    "b05_semver": [
+      "opus-medium",
+      true
+    ],
+    "b06_intervals": [
+      "opus-medium",
+      true
+    ],
+    "b07_ttl_cache": [
+      "opus-medium",
+      true
+    ],
+    "b09_scheduler": [
+      "opus-medium",
+      true
+    ],
+    "b10_mini_sql": [
+      "opus-medium",
+      true
+    ],
+    "b11_json_positions": [
+      "opus-medium",
+      true
+    ],
+    "b12_text_justify": [
+      "opus-medium",
+      true
+    ],
+    "c01_pager": [
+      "opus-medium",
+      true
+    ],
+    "c02_line_total": [
+      "opus-medium",
+      true
+    ],
+    "c03_env_bool": [
+      "sonnet-medium",
+      true
+    ],
+    "c04_business_hours": [
+      "opus-medium",
+      true
+    ],
+    "c05_user_cache": [
+      "opus-medium",
+      true
+    ],
+    "c06_layered_config": [
+      "opus-medium",
+      true
+    ],
+    "c07_file_store": [
+      "sonnet-medium",
+      true
+    ],
+    "c08_query_builder": [
+      "opus-medium",
+      true
+    ],
+    "c09_user_migration": [
+      "opus-medium",
+      true
+    ],
+    "c10_coupons": [
+      "opus-medium",
+      true
+    ],
+    "c11_recurrence": [
+      "opus-medium",
+      true
+    ],
+    "c12_calc_split": [
+      "opus-medium",
+      true
+    ],
+    "d01_feed_cursor": [
+      "opus-medium",
+      true
+    ],
+    "d02_local_buckets": [
+      "opus-medium",
+      true
+    ],
+    "d03_template_alias": [
+      "opus-medium",
+      true
+    ],
+    "d04_stock_rollback": [
+      "opus-medium",
+      true
+    ],
+    "d05_byte_quota": [
+      "opus-medium",
+      true
+    ],
+    "d06_slug_registry": [
+      "opus-medium",
+      false
+    ],
+    "d07_reactive_sheet": [
+      "opus-medium",
+      true
+    ],
+    "d08_retry_layers": [
+      "opus-medium",
+      true
+    ],
+    "d09_undo_runs": [
+      "opus-medium",
+      true
+    ],
+    "d10_semver_resolve": [
+      "opus-medium",
+      true
+    ],
+    "e02_editor_undo": [
+      "opus-medium",
+      true
+    ],
+    "e03_client_retry": [
+      "opus-medium",
+      true
+    ],
+    "e04_tenant_isolation": [
+      "opus-medium",
+      true
+    ],
+    "e05_leaderboard_scale": [
+      "opus-medium",
+      true
+    ],
+    "e06_tag_windows": [
+      "opus-medium",
+      true
+    ],
+    "e07_build_graph": [
+      "opus-medium",
+      true
+    ],
+    "e08_keyed_executor": [
+      "opus-medium",
+      true
+    ],
+    "e09_rwlock_registry": [
+      "opus-medium",
+      true
+    ],
+    "e10_single_flight": [
+      "opus-medium",
+      true
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "g01_ops_toolkit": "hard",
+  "g02_log_pipeline": "hard",
+  "g03_inventory_kit": "hard",
+  "g04_calendar_kit": "extreme",
+  "g05_order_pricing": "extreme",
+  "g06_record_pipeline": "extreme"
+}

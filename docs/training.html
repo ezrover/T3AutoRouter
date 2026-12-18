@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training a router | T3AutoRouter</title>
+<meta name="description" content="Plan, evidence and the model selection first.">
+<meta property="og:title" content="Training a router | T3AutoRouter">
+<meta property="og:description" content="Plan, evidence and the model selection first.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3AutoRouter</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a class="cta" href="how-it-works.html">How it works</a>
+  <a href="https://github.com/ezrover/T3AutoRouter">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="customize.html">Customize</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="outcomes.html">Outcome study</a><a href="training.html" aria-current="page">Training a router</a><a href="specs.html">Specs</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="harnessify.html">The harness builder</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="fine-tuning-and-distilling-a-router">Fine-tuning and distilling
+a router</h1>
+<p>Research plan, 2026-12-16; pilot results added 2026-12-17. Nothing
+here was trained. The only measurement is the oracle check in section 2.
+Literature numbers come from the papers' own reports; some pages were
+read through a model-extracted summary, so check the figures before
+quoting them.</p>
+<h2
+id="1-what-an-earlier-fine-tuning-project-taught-and-how-it-applies">1.
+What an earlier fine-tuning project taught (and how it applies)</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Lesson from the thread</th>
+<th>Router consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distilled blend equalled plain label smoothing; replacing both
+teachers with uniform targets gave the same metrics.</td>
+<td>Every distillation run needs a uniform-teacher control and a
+no-teacher control. A gain over them is the only evidence the teacher
+mattered.</td>
+</tr>
+<tr>
+<td>Detector scored high because duration reproduced the labels.</td>
+<td>The router's equivalent shortcut is prompt length. Router AUC on
+real coding tasks is 0.55 / 0.61 / 0.37 against length 0.56 / 0.57 /
+0.33. Beat length, or the work is not done.</td>
+</tr>
+<tr>
+<td>A shared ID leaked across splits; SigLIP scored 0.844 from neutral
+halves.</td>
+<td>Group splits by repo, task family and near-duplicate prompt before
+training. Hash and check the manifest first.</td>
+</tr>
+<tr>
+<td>Teacher agreement says nothing about truth.</td>
+<td>The tier labels are Claude opinions. A second labeller agreed only
+56%. 90% on the holdout is agreement with one labeller. Replace opinion
+labels with outcome labels.</td>
+</tr>
+<tr>
+<td>Weight-Space Programming edit of Qwen3 rejected: 2 of 80
+schema-valid, ARC and perplexity unchanged.</td>
+<td>WSP is not the route for the router. The analytic equivalent already
+exists: the ridge head on frozen embeddings. Keep WSP as a low-priority
+arena entry only.</td>
+</tr>
+<tr>
+<td>Deterministic safety stays outside weights.</td>
+<td>Keep the risk-word floor and the <code>!override</code> prefixes in
+code. A learned model may raise a tier, never lower it below the
+floor.</td>
+</tr>
+<tr>
+<td>Intermittent failures under load, runs not pooled, failures kept
+visible.</td>
+<td>Report every run, with intervals over independent units, not
+prompts.</td>
+</tr>
+<tr>
+<td>Release Colab machines, pin revisions and hashes, verify reload
+parity.</td>
+<td>Same rules for every training job here
+(<code>colab-weight-finetune</code>, <code>colab-operator</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-what-perfect-can-mean">2. What "perfect" can mean</h2>
+<p>No router is perfect: the routing oracle is bounded by what the task
+needs, and the router sees only the first message.</p>
+<p>Define the target as outcome regret. For each prompt and each
+candidate (provider, model, effort), the label is pass or fail on a
+verifiable check, plus tokens and wall time. The router picks the
+cheapest candidate whose predicted pass probability clears a threshold.
+Metrics:</p>
+<ul>
+<li>Pass rate at a fixed budget, against always-Opus and
+always-Haiku.</li>
+<li>Under-route rate (a cheaper config failed where a dearer one
+passed), the costly error.</li>
+<li>Cost regret against the oracle.</li>
+<li>Calibration of the pass probabilities.</li>
+</ul>
+<p>Measured here, on the <code>crb-results.csv</code> already in
+<code>evals/external</code> (176 tasks, eight models, resolved flag and
+dollar cost per pair; these are other vendors' and older Claude
+versions, not T3's current models):</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best single model solves</td>
+<td>113 of 176 (claude-opus-4-6 and gpt-5.4 each)</td>
+</tr>
+<tr>
+<td>Oracle (any model) solves</td>
+<td>139 of 176</td>
+</tr>
+<tr>
+<td>No model solves</td>
+<td>37</td>
+</tr>
+<tr>
+<td>All eight solve</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Solve rate range</td>
+<td>0.20 (kimi-k2.5) to 0.64</td>
+</tr>
+</tbody>
+</table></div>
+<p>The oracle beats the best single model by 26 tasks. The headroom is
+in choosing <em>which model</em>, not only effort. The current router
+can only choose among four Claude models. The T3 catalog now also offers
+<code>gpt-6.3-astra</code> and <code>gpt-6.2-sol</code> (Codex, seven
+effort levels) and <code>gemini-4-neon</code> (four).</p>
+<h2 id="3-what-the-literature-says">3. What the literature says</h2>
+<ul>
+<li>Routing is usually trained on a per-query matrix of success and cost
+per model. RouterBench and LLMRouterBench (ACL Findings 2026) supply
+cached matrices. <a
+href="https://github.com/lm-sys/RouteLLM">RouteLLM</a> trains BERT,
+matrix-factorisation and small-causal-LM routers on preference
+data.</li>
+<li><a href="https://arxiv.org/html/2611.09028v1">Scout Before You
+Route</a>: a frozen Qwen3-4B reads the prompt once; linear probes on its
+activations predict per-candidate success and log output length. Savings
+of 9.4 to 33.0% on eight of nine datasets, 0.4% on BigCodeBench. That
+dataset is code, which is our domain. Savings depended on one cheap
+candidate; removing it cut one dataset's savings from 27.8% to
+6.5%.</li>
+<li><a href="https://arxiv.org/html/2602.03478v2">When LLM Routers
+Overpay</a>: about 94.7% of RouterBench queries have equal-quality
+options at different prices. Learned routers keep a premium-model bias.
+Training must handle ties explicitly.</li>
+<li><a href="https://arxiv.org/html/2609.37362v1">Pretrain Once, Route
+Anywhere</a> (RouteFM): 12.78M-parameter head over frozen embeddings;
+the advantage shrinks to 0.07 points when plenty of observations exist.
+A small head on good embeddings is competitive.</li>
+<li><a href="https://arxiv.org/html/2611.20417v1">When the Cheapest
+Feasible Router Fails</a>: the cheapest router that passes an audit set
+failed in 32.22% of deployments. Zero observed failures is a sample
+result. Hold out an audit split separate from the test split.</li>
+<li><a href="https://arxiv.org/html/2610.19292v1">Whose turn is it?</a>:
+zero-shot per-turn routing between models of different size, effort or
+provider gave 28.3% against 27.7% expensive-only on 112 tasks. Small
+samples, no variance. Per-turn escalation is plausible but
+unproven.</li>
+<li>The Arch-Router paper could not be read in this pass, so its claims
+are not used.</li>
+</ul>
+<h2 id="4-design">4. Design</h2>
+<h3 id="targets-and-features">Targets and features</h3>
+<ul>
+<li>Label vector per prompt: pass (0/1) and tokens for each candidate
+config, from real runs with a grader. Where a grader is impossible, use
+a blind two-judge rubric and mark the label as weak.</li>
+<li>Add cheap non-prompt features the router can know at launch: project
+language, repository size, whether the prompt names files, and thread
+history length. Prompt text alone is a documented weak signal.</li>
+<li>Keep tiers as a derived output: tier = cheapest config above
+threshold.</li>
+</ul>
+<h3 id="model-ladder-stop-at-the-first-rung-that-clears-the-gates">Model
+ladder (stop at the first rung that clears the gates)</h3>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rung</th>
+<th>Model</th>
+<th>Trains on</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Current Qwen3-Embedding-0.6B or 4B, ridge on 120 examples</td>
+<td>laptop</td>
+<td>Baseline. Add length, TF-IDF + logistic and kNN baselines.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Same frozen embeddings, per-config pass-probability and cost
+heads</td>
+<td>laptop</td>
+<td>Cheapest honest upgrade. Needs outcome labels.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Scout-style probes on hidden states of a frozen 1.7B to 4B
+decoder</td>
+<td>Colab T4 or L4</td>
+<td>Tests whether a bigger reader beats the embedding.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>LoRA fine-tune of Qwen3-Embedding-0.6B or a ModernBERT-size encoder,
+multi-head output</td>
+<td>Colab T4 or L4</td>
+<td>Check for overfit against rung 1 on grouped folds.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Generative SLM (Qwen3.5 0.8B to 1.7B) emitting constrained JSON,
+distilled from a teacher</td>
+<td>Colab L4</td>
+<td>Slow on the i9 CPU (seconds per prompt in earlier tests). Only if
+rungs 1 to 3 fail and a GPU host is available.</td>
+</tr>
+<tr>
+<td>WSP</td>
+<td>Gradient-free edit</td>
+<td>Colab</td>
+<td>Not recommended; one failed trial in an earlier fine-tuning
+project.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Distillation done correctly: the teacher supplies rationale features
+or soft labels only on top of outcome labels. Teachers are run at a
+pinned revision, each logged, and every student is compared with uniform
+and no-teacher controls.</p>
+<h3 id="deployment">Deployment</h3>
+<ul>
+<li>Rungs 0 and 1 are a JSON weight file next to
+<code>examples.json</code>; no export step.</li>
+<li>Rungs 3 and 4 convert to GGUF for <code>llama-server</code> (pooling
+<code>last</code> for embedding models). After export, reload and
+compare predictions with the in-memory model, then rerun the baseline on
+the exported runtime.</li>
+<li>Budget: cold start under 120 s (the T3 provider limit), median
+latency under 1 s on the 2019 i9 without GPU, memory under 2 GB.</li>
+</ul>
+<h2 id="5-data-plan">5. Data plan</h2>
+<ol type="1">
+<li><strong>Public outcome matrices:</strong> CodeRouterBench (in repo,
+176 tasks, 8 models), RouterBench, LLMRouterBench, SWE-bench Verified
+and Terminal-Bench 2.1 tasks (already sampled in
+<code>evals/external</code>). Check each licence and revision before
+use.</li>
+<li><strong>Own outcome runs:</strong> run each T3 candidate headlessly
+(<code>t3 thread start --provider --model --option effort=... --wait --json</code>,
+or <code>claude -p</code>) on a pinned task set with a deterministic
+grader. These consume subscription usage. Estimate the count before
+starting: tasks x configs x repeats. Not measured.</li>
+<li><strong>Real prompts:</strong> the user's own first messages from T3
+threads (<code>t3 thread list</code>). Private. Keep them local, never
+in the repository, and never upload to Colab or an external service
+without explicit approval. Treat later overrides (<code>!opus</code>)
+and rerouted threads as weak labels.</li>
+<li><strong>Synthetic prompts:</strong> teacher-written, used for
+coverage only and never for the sealed test. Group by generator and
+seed.</li>
+<li><strong>Sealed set:</strong> at least 150 tasks from repos absent
+from training, outcome-labelled, held by the evaluator. No tuning on
+it.</li>
+</ol>
+<h2 id="6-experiment-queue">6. Experiment queue</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>Exit criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R0</td>
+<td>What is the current router's real accuracy with intervals, and how
+does it compare with length, TF-IDF + logistic and kNN?</td>
+<td>Table with grouped bootstrap intervals. Router must beat length by a
+stated margin or rung 1 starts immediately.</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>Label audit: two blind judges plus human adjudication on 100
+prompts.</td>
+<td>Inter-labeller agreement above 56%, or tiers are retired as the
+target.</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Pass and cost heads on frozen embeddings, trained on CodeRouterBench
+with task-grouped folds.</td>
+<td>AUC for "cheap model passes" above length baseline, and cost saving
+above the cheapest-sufficient oracle floor.</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Scout-style probes (Qwen3-4B hidden states) vs R2.</td>
+<td>Gain over R2 larger than the fold-to-fold interval.</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>LoRA multi-head fine-tune vs R2 and R3, Colab T4 or L4.</td>
+<td>Same, plus parity after GGUF export.</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>SLM generative router with teacher distillation, uniform-teacher and
+no-teacher controls.</td>
+<td>Teacher run beats both controls, or the rung is dropped.</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Calibration, abstain and escalate rule (low confidence goes up one
+tier, risk floor intact).</td>
+<td>Under-route rate below a threshold the owner sets, at a stated
+saving.</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Add Codex and Gemini candidates once outcome data exist.</td>
+<td>Oracle headroom from cross-provider choice is shown on T3's own
+models.</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Shadow mode: log router choice and the override, outcome, cost for
+two weeks without acting.</td>
+<td>Online agreement and regret against the offline estimate.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every Colab job: pinned model revision and dataset hash, checkpoint
+saved before teardown, SHA-256 of artifacts, machine released and
+<code>colab sessions</code> checked afterwards.</p>
+<h2 id="7-risks">7. Risks</h2>
+<ul>
+<li>Outcome labels cost subscription usage and are noisy: one run per
+config is a single sample. Plan repeats for borderline tasks.</li>
+<li>37 of 176 tasks are solved by no model; these carry no routing
+signal and distort accuracy. Report them separately.</li>
+<li>Router under-routes silently. Keep the risk floor and the override
+prefixes.</li>
+<li>Model versions change. A router trained on outcome labels from one
+model release degrades when the model updates; schedule refits and keep
+the label-generation harness.</li>
+<li>The first message is not the whole task. Mid-thread escalation
+(start cheap, move up on failure signals) may beat any single-shot
+router. Test it in R8.</li>
+</ul>
+<h2 id="8-open-decisions-for-the-owner">8. Open decisions for the
+owner</h2>
+<ol type="1">
+<li>Whether outcome runs may spend subscription usage, and how
+much.</li>
+<li>Whether real T3 prompts may be used for training, and where they may
+be processed.</li>
+<li>Whether to add Codex and Gemini candidates to automatic
+routing.</li>
+</ol>
+<h2 id="9-pilot-grid-results-2026-12-17">9. Pilot grid results
+(2026-12-17)</h2>
+<p>36 self-contained Python tasks (9 each trivial, standard, hard,
+extreme; written by three agents, each checked: starter fails, reference
+passes) run on 12 settings through <code>t3 thread start</code>, graded
+by hidden tests. 431 of 432 cells valid. Files:
+`<code>evals/outcomes/</code>.</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Pass</th>
+<th>Mean time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gemini-medium</td>
+<td>36/36</td>
+<td>114 s</td>
+</tr>
+<tr>
+<td>astra-high, astra-medium, opus-high, opus-medium, sonnet-medium,
+gemini-high</td>
+<td>35/36</td>
+<td>59–189 s</td>
+</tr>
+<tr>
+<td>fable-high</td>
+<td>34/35 (a12 timed out twice at 25 min)</td>
+<td>111 s</td>
+</tr>
+<tr>
+<td>sol-medium, sonnet-high</td>
+<td>34/36</td>
+<td>75 s, 50 s</td>
+</tr>
+<tr>
+<td>haiku-low</td>
+<td>33/36</td>
+<td>41 s</td>
+</tr>
+<tr>
+<td>haiku-medium</td>
+<td>32/36</td>
+<td>72 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Findings:</p>
+<ul>
+<li>Difficulty tiers written by Claude did not predict need. Haiku low
+solved 9/9 extreme tasks. The only tasks that separated settings were
+c08 and c09 (hard) and b08.</li>
+<li>b08_invoice_money failed on 10 of 12 settings on one
+<code>ValueError</code> case the prompt does not define; treat it as a
+defective test and exclude it. c09 failures by Sonnet and Sol look like
+ambiguity too (assertion on record contents); inspect before use.</li>
+<li>On fully specified, self-contained tasks the cheapest setting is
+almost always sufficient. Routing them to Opus or Fable high costs time
+(Fable high timed out on a12) without a pass-rate gain. This does not
+carry over to vague, repository-scale tasks; those need the SWE-style
+tasks.</li>
+<li>Per-run token usage is not exposed by the CLI; only wall time is
+recorded.</li>
+<li>The set is too easy to train a router on. It can fit a
+cheapest-sufficient label, but with 2 informative tasks there is no
+signal. Next data needed: tasks where Haiku low fails about half the
+time.</li>
+</ul>
+<h3
+id="9b-harder-set-20-tasks-d-and-e-206-of-240-cells-run-hit-the-2-h-limit-not-resumed">9b.
+Harder set (20 tasks, d and e), 206 of 240 cells (run hit the 2 h limit;
+not resumed)</h3>
+<p>Haiku low 17/18, haiku medium 17/18, sonnet medium 18/18, sonnet high
+17/17, gemini 17/17 both, opus medium 16/18, opus high 15/17, fable high
+15/16, astra 14/16 and 15/17, sol 15/17. Multi-file bug and feature
+tasks with hidden tests still do not separate the settings, and the
+largest model settings fail slightly more often, which is within noise
+at this sample size. Pass rates are uninformative for routing here; time
+is the only visible cost (Haiku low 41 s average on the first set vs
+Gemini high 189 s).</p>
+<p>Task audit after the d/e grid: e01_item_paging is defective (prompt
+says <code>list_items(store, {})</code> returns all items and also says
+<code>limit</code> defaults to 20; the test expects 20), so it is
+excluded with b08. d06_slug_registry is valid: the
+<code>registry.py</code> docstring fixes the expected value, and five
+stronger settings missed it while Haiku passed. c09 remains borderline
+(None-valued email is not in its spec). Exclusions are applied in
+analysis, not by editing results.jsonl.</p>
+<h2 id="10-choose-the-model-first">10. Choose the model first</h2>
+<p>Choose the model most likely to solve the task. Default to medium
+effort unless the user overrides it or paired outcomes justify a
+change.</p>
+<p>Applied to the routing table
+(<code>harness/skill/t3-router/routes.json</code>):</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Before</th>
+<th>Now</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trivial</td>
+<td>Haiku 5.5, low</td>
+<td>Haiku 5.5, medium</td>
+<td>Policy default. Medium passed 51/54 against 52/54 at low.</td>
+</tr>
+<tr>
+<td>standard</td>
+<td>Sonnet 5.5, medium</td>
+<td>unchanged</td>
+<td>Fastest setting measured (42 s), 53/54.</td>
+</tr>
+<tr>
+<td>hard</td>
+<td>Opus 5.5, high</td>
+<td><strong>Opus 5.5, medium</strong></td>
+<td>Same score as high (53/54) in 50 s against 89 s.</td>
+</tr>
+<tr>
+<td>extreme</td>
+<td>Fable 5.2, high</td>
+<td>Fable 5.2, medium</td>
+<td>Policy default. The original grid measured only high.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>!</code> overrides still reach every model and effort,
+including <code>xhigh</code> and <code>max</code>.</p>
+<p>Not changed, and why: no classifier was retrained. The study shows
+the labels the classifier learns from (author-judged tiers) do not
+predict which setting passes, so retraining on them would not help.
+Section 8 lists what is needed first.</p>
+<h2 id="11-toolkit-and-status-updated">11. Toolkit and status
+(updated)</h2>
+<p>The plan above now has code: <code>distill/</code> (stages in
+<code>distill/distill.sh</code>) and the agent skill
+<code>skills/specialize-open-weight-model</code>. <code>SPECS.md</code>
+holds the verified status of each piece and the TR-GATE that must pass
+before anyone writes "distilled" or "fine-tuned".</p>
+<p>Run so far, on real data (171 pooled examples in 157 theme groups,
+200 sealed):</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Item</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ridge head, grouped 5-fold</td>
+<td>0.731 exact, 0.947 within one. Majority 0.304, length rule
+0.345.</td>
+</tr>
+<tr>
+<td>Ridge head, sealed set</td>
+<td>0.930 exact, 0.990 within one. Majority 0.250.</td>
+</tr>
+<tr>
+<td>"Is the cheapest setting enough" head</td>
+<td>Not fitted: Sonnet medium passes 52 of 53 outcome rows.</td>
+</tr>
+<tr>
+<td>LoRA smoke job on a T4 (1 epoch)</td>
+<td>Ran, merged, exported to Q8 GGUF; parity mean cosine 0.9995. This
+only proves the pipeline; it is not a trained model.</td>
+</tr>
+<tr>
+<td>Weight-space edit (rank 1, layer 27, strength 0.5)</td>
+<td>Sealed exact 0.930 before, 0.925 after. No effect. Not a
+finding.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Issues the smoke run exposed and fixed: a 16 GB T4 ran out of memory
+at batch 8 without gradient checkpointing; a re-saved tokenizer config
+broke llama.cpp's converter, so the base tokenizer files are copied
+unchanged; an empty argument list was an unbound variable in the macOS
+shell.</p>
+<p>Overlap check: two training examples were also in the holdout and
+were dropped by <code>build_dataset.py</code>.</p>
+</article>
+    <div class="pager"><a href="outcomes.html"><small>Previous</small>Outcome study</a><a class="next" href="specs.html"><small>Next</small>Specs</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="training.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#2-what-perfect-can-mean">2. What "perfect" can mean</a><a href="#3-what-the-literature-says">3. What the literature says</a><a href="#4-design">4. Design</a><a href="#5-data-plan">5. Data plan</a><a href="#6-experiment-queue">6. Experiment queue</a><a href="#7-risks">7. Risks</a><a href="#8-open-decisions-for-the-owner">8. Open decisions for the
+owner</a><a href="#9-pilot-grid-results-2026-12-17">9. Pilot grid results
+(2026-12-17)</a><a href="#10-choose-the-model-first">10. Choose the model first</a><a href="#11-toolkit-and-status-updated">11. Toolkit and status
+(updated)</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

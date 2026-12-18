@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install | T3AutoRouter</title>
+<meta name="description" content="Build, add to T3 Code, update and remove.">
+<meta property="og:title" content="Install | T3AutoRouter">
+<meta property="og:description" content="Build, add to T3 Code, update and remove.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3AutoRouter</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a class="cta" href="how-it-works.html">How it works</a>
+  <a href="https://github.com/ezrover/T3AutoRouter">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="install.html" aria-current="page">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="customize.html">Customize</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="outcomes.html">Outcome study</a><a href="training.html">Training a router</a><a href="specs.html">Specs</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="harnessify.html">The harness builder</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="install-and-set-up">Install and set up</h1>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>macOS, Linux or Windows with Python 3.9 or newer. Windows needs <a
+href="#windows">one more step</a>.</li>
+<li><a href="https://claude.com/claude-code">Claude Code</a>
+(<code>claude</code>), signed in.</li>
+<li>The <code>t3</code> command from T3 Code v0.1.14 or newer on your
+PATH. Check that <code>t3 thread start --help</code> shows
+<code>--option</code>, which passes the selected reasoning effort. Set
+<code>T3_ROUTER_T3</code> to the full CLI path if an older version takes
+precedence.</li>
+<li>For a portable build on macOS or Linux, install CMake, Ninja, curl
+and a C++ compiler. The resulting file includes a native CPU engine and
+Qwen3-Embedding-0.6B Q8.</li>
+<li>The small build needs either <code>llama-server</code> on PATH or an
+existing local OpenAI-compatible embedding endpoint.</li>
+<li>A Claude provider with ID <code>claudeAgent</code> or a matching
+<code>provider</code> entry in <code>routes.json</code>.</li>
+</ul>
+<h2 id="1-build">1. Build</h2>
+<pre class="sh"><code>git clone https://github.com/ezrover/T3AutoRouter
+cd T3AutoRouter
+bash setup.sh</code></pre>
+<p>The portable build writes <code>~/.local/bin/t3-router</code> for the
+build machine’s operating system and CPU. Allow about 1.3 GB for the CLI
+and extracted files, plus temporary compiler output. To use a separate
+engine, <code>bash build.sh</code> creates a small launcher. Both
+commands accept a destination path.</p>
+<h3 id="windows">Windows</h3>
+<p>Run <code>bash setup.sh</code> in Git Bash with Python available as
+<code>python3</code>. The launcher always runs that same Python by its
+full path, so run setup again after you move or reinstall Python. Setup
+uses the .NET Framework 4 compiler to install the Windows launcher
+beside the small Python package. The Windows version uses a separate
+engine.</p>
+<p>Use the full path of <code>t3-router.exe</code> as the binary path
+below. Put <code>llama-server.exe</code> from a llama.cpp
+<code>vulkan</code> release in
+<code>%LOCALAPPDATA%\Programs\llama.cpp</code> and add that folder to
+your PATH.</p>
+<h2 id="2-choose-an-embedding-engine">2. Choose an embedding engine</h2>
+<p>The portable CLI extracts the model on first use. The small CLI
+downloads it if you use a local <code>llama-server</code>. Configure an
+external endpoint first to skip both the download and server
+startup.</p>
+<pre class="sh"><code># Optional, using your server&#39;s actual Qwen3-Embedding-0.6B ID
+# ~/.local/bin/t3-router --router-engine http://127.0.0.1:1234/v1/embeddings MODEL_ID
+# ~/.local/bin/t3-router --router-engine http://127.0.0.1:11434/v1/embeddings qwen3-embedding:0.6b
+~/.local/bin/t3-router --router-check &quot;rename the variable usr to user&quot;</code></pre>
+<p>The portable default uses port 8770. The small launcher uses 8767.
+Use <code>--router-engine local</code> to switch back. Only loopback
+endpoints are accepted. Use 1,024-dimensional Qwen3-Embedding-0.6B with
+last-token pooling. Matching vector size alone does not establish
+equivalence. For authenticated endpoints set
+<code>T3_ROUTER_EMBED_KEY</code> in the environment. Restart the router
+chat after changing providers.</p>
+<p>The check leaves the engine ready for T3 Code. Later commands reuse
+it. You can warm it up with <code>t3-router --router-engine start</code>
+and inspect it with <code>t3-router --router-engine status</code>. See
+<a href="usage.html#keep-one-engine-running">engine controls</a>.</p>
+<h2 id="3-add-it-to-t3-code">3. Add it to T3 Code</h2>
+<ol type="1">
+<li>In T3 Code, open Settings, then Providers, and add a Claude provider
+instance named <code>T3 Router</code>.</li>
+<li>Set its binary path to the full path of
+<code>~/.local/bin/t3-router</code>.</li>
+</ol>
+<h2 id="4-send-a-first-task">4. Send a first task</h2>
+<p>Start a thread in your project with the <code>T3 Router</code>
+provider, Haiku 5.5 at low effort, in <strong>Full access</strong>, and
+type your task. The reply names the new thread, its model and the
+reason.</p>
+<h2 id="update">Update</h2>
+<p>To load a replacement engine binary or model, run
+<code>t3-router --router-engine stop</code> before updating. Otherwise
+the existing compatible server keeps running.</p>
+<pre class="sh"><code>bash setup.sh  # or bash build.sh for a small Unix launcher</code></pre>
+<p>Restart any open router chat. A running session keeps the build it
+started with.</p>
+<h2 id="remove">Remove</h2>
+<ol type="1">
+<li><p>Remove the <code>T3 Router</code> provider in Settings,
+Providers.</p></li>
+<li><p>Run <code>t3-router --router-engine stop</code> for each local
+port and cache you used. Independently launched servers stay
+running.</p></li>
+<li><p>To remove the launcher, downloaded models and chat records from
+the default locations, run the following in Bash or Git Bash.</p>
+<pre class="sh"><code>rm -f ~/.local/bin/t3-router ~/.local/bin/t3-router.exe
+rm -rf ~/.cache/t3-router ~/.agent-harness/t3-router</code></pre></li>
+</ol>
+</article>
+    <div class="pager"><a href="how-it-works.html"><small>Previous</small>How it works</a><a class="next" href="usage.html"><small>Next</small>Using it</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="install.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#requirements">Requirements</a><a href="#1-build">1. Build</a><a href="#2-choose-an-embedding-engine">2. Choose an embedding engine</a><a href="#3-add-it-to-t3-code">3. Add it to T3 Code</a><a href="#4-send-a-first-task">4. Send a first task</a><a href="#update">Update</a><a href="#remove">Remove</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

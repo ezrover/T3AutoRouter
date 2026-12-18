@@ -1,0 +1,12 @@
+{
+ "e01_item_paging": "hard",
+ "e02_editor_undo": "extreme",
+ "e03_client_retry": "hard",
+ "e04_tenant_isolation": "hard",
+ "e05_leaderboard_scale": "hard",
+ "e06_tag_windows": "hard",
+ "e07_build_graph": "hard",
+ "e08_keyed_executor": "extreme",
+ "e09_rwlock_registry": "extreme",
+ "e10_single_flight": "hard"
+}

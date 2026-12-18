@@ -1,0 +1,69 @@
+{
+  "provider": "claudeAgent",
+  "tiers": {
+    "trivial": [
+      "claude-haiku-5-5",
+      "medium"
+    ],
+    "standard": [
+      "claude-sonnet-5-5",
+      "medium"
+    ],
+    "hard": [
+      "claude-opus-5-5",
+      "medium"
+    ],
+    "extreme": [
+      "claude-fable-5-2",
+      "medium"
+    ]
+  },
+  "aliases": {
+    "haiku": "claude-haiku-5-5",
+    "sonnet": "claude-sonnet-5-5",
+    "opus": "claude-opus-5-5",
+    "fable": "claude-fable-5-2",
+    "gemini": "gemini-4-neon"
+  },
+  "risk": "\\b(double charge\\w*|leak(?:ed|s|ing)?|breach\\w*|data loss|corrupt\\w*|race condition|vulnerab\\w+|take ?over|production database)\\b",
+  "other_providers": {
+    "gemini-4-neon": {
+      "provider": "antigravity",
+      "option": "thought_level",
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    },
+    "gpt-6.3-astra": {
+      "provider": "codex",
+      "option": "reasoningEffort",
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    }
+  },
+  "peers": {
+    "extreme": [
+      [
+        "claude-sonnet-5-5",
+        "medium"
+      ]
+    ]
+  },
+  "peer_max_net_harm": 1,
+  "cost_aware": true,
+  "plan": {
+    "planner": [
+      "claude-opus-5-5",
+      "medium"
+    ],
+    "tiers": []
+  },
+  "failure_cost_runs": 5
+}

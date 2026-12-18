@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models and hardware | T3AutoRouter</title>
+<meta name="description" content="Models tried, why the defaults, and what to try on a stronger machine.">
+<meta property="og:title" content="Models and hardware | T3AutoRouter">
+<meta property="og:description" content="Models tried, why the defaults, and what to try on a stronger machine.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3AutoRouter</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a class="cta" href="how-it-works.html">How it works</a>
+  <a href="https://github.com/ezrover/T3AutoRouter">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="customize.html">Customize</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="models.html" aria-current="page">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="outcomes.html">Outcome study</a><a href="training.html">Training a router</a><a href="specs.html">Specs</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="harnessify.html">The harness builder</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="models-and-hardware">Models and hardware</h1>
+<h2 id="the-short-answer">The short answer</h2>
+<p>The default uses unmodified Qwen3-Embedding-0.6B plus log prompt
+length. The packaged ridge head ranks Sonnet and Opus. Set
+<code>T3_ROUTER_CODEX_MODEL</code> to enable the GPT slot with an
+available Codex model. Medium is the default effort. The four-tier
+classifier is optional with <code>T3_ROUTER_POLICY=tiers</code>. The
+earlier comparisons below measure the example classifier.</p>
+<h2 id="the-machine-we-had">The machine we had</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it was</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Computer</td>
+<td>2019 MacBook Pro</td>
+</tr>
+<tr>
+<td>Processor</td>
+<td>Intel Core i9-9980HK, x86_64, 8 cores (16 threads), AVX2 but no
+AVX-512</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>32 GB</td>
+</tr>
+<tr>
+<td>Model server</td>
+<td>llama.cpp <code>llama-server</code> 0.9.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>That processor shaped the choice. Several engines support only Apple
+silicon, Linux or NVIDIA on new releases, and generating even a few
+tokens with a 1 to 3 billion parameter model took seconds per
+prompt.</p>
+<h2 id="what-we-tried">What we tried</h2>
+<p>First round: 80 test prompts, four tiers. "Too low" counts
+<code>hard</code> and <code>extreme</code> prompts sent to a smaller
+model, the costly mistake. Times are the median per prompt on the
+machine above.</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Exact tier</th>
+<th>Too low (of 40)</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Haiku 5.5, low effort, tier descriptions only (cloud)</td>
+<td>90%</td>
+<td>7</td>
+<td>2.5 s</td>
+</tr>
+<tr>
+<td>Claude Haiku 5.5 with 40 examples (cloud)</td>
+<td>86%</td>
+<td>5</td>
+<td>not timed</td>
+</tr>
+<tr>
+<td>d1-3B (Q4)</td>
+<td>86%</td>
+<td>7 to 8</td>
+<td>3.0 to 3.4 s</td>
+</tr>
+<tr>
+<td><strong>Qwen3-Embedding 0.6B (Q8) with 40 examples</strong></td>
+<td><strong>84%</strong></td>
+<td><strong>4</strong></td>
+<td>about 0.6 s</td>
+</tr>
+<tr>
+<td>gliclass-v4-edge</td>
+<td>80%</td>
+<td>11</td>
+<td>0.6 s</td>
+</tr>
+<tr>
+<td>Arch-Router 1.5B (Q4)</td>
+<td>71%</td>
+<td>16</td>
+<td>3.3 s</td>
+</tr>
+<tr>
+<td>d1-2B (Q4 and Q8)</td>
+<td>68 to 71%</td>
+<td>14 to 17</td>
+<td>1.9 to 2.2 s</td>
+</tr>
+<tr>
+<td>d1-omni-600M (Q8)</td>
+<td>51 to 61%</td>
+<td>9 to 16</td>
+<td>0.5 to 0.6 s</td>
+</tr>
+<tr>
+<td>Qwen3.5 0.8B (Q4)</td>
+<td>57%</td>
+<td>11</td>
+<td>2.1 s</td>
+</tr>
+<tr>
+<td>Qwen3.5 2B (Q4)</td>
+<td>56%</td>
+<td>24</td>
+<td>4.7 s</td>
+</tr>
+<tr>
+<td>LFM2.5 encoder 350M</td>
+<td>54%</td>
+<td>9</td>
+<td>0.3 s</td>
+</tr>
+<tr>
+<td>LFM3 1.7B (Q4)</td>
+<td>48%</td>
+<td>31</td>
+<td>6.0 s</td>
+</tr>
+<tr>
+<td>LFM2.5 1.2B Instruct (Q4)</td>
+<td>28%</td>
+<td>38</td>
+<td>2.3 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <code>brick</code> complexity model scored 30%, but it has only
+three levels, so it was not a fair test. EmbeddingGemma 2 reached 85%
+with a setting picked on the test prompts, which flatters it. Its result
+and the 0.6 s timing were noted during the work and have no saved result
+file.</p>
+<p><strong>Could not be tested here:</strong> StartLux (0.8B and 2B),
+Nexus and OpenThai returned "not implemented" from our
+<code>llama-server</code>; T-Decision and Dune did not start. These
+results say nothing about their quality. Jev (no key) and Gemini 4
+Hydrogen (out of quota) were not scored.</p>
+<h2 id="why-the-current-setup">Why the current setup</h2>
+<p>After the first round the embedding setup was tuned: all 120 labelled
+prompts became examples, and a ridge regression replaced "nearest tier
+average". On 200 new prompts it went from 78% to 90% exact. See <a
+href="accuracy.html">accuracy</a> for the limits of that number.</p>
+<p>The model and effort behind each tier follow Anthropic's published
+guidance: more judgment calls for a bigger model, and more checking
+calls for more effort.</p>
+<h2 id="on-a-stronger-machine">On a stronger machine</h2>
+<p>Measured on a Ryzen 9 7940HS with a Radeon 780M and 64 GB, using
+llama.cpp b13023 on 200 prompts:</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Qwen3-Embedding (Q8)</th>
+<th>Runs on</th>
+<th>Exact tier</th>
+<th>Too low (of 100)</th>
+<th>Median time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.6B (default)</td>
+<td>CPU</td>
+<td>180</td>
+<td>6</td>
+<td>0.16 s</td>
+</tr>
+<tr>
+<td><strong>4B</strong></td>
+<td>GPU (Vulkan)</td>
+<td><strong>191</strong></td>
+<td>4</td>
+<td>0.31 s</td>
+</tr>
+<tr>
+<td>8B</td>
+<td>GPU (Vulkan)</td>
+<td>187</td>
+<td>3</td>
+<td>0.46 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 4B model also did better on a public strong-or-small dataset (279
+of 285, against 266). It was picked from three by looking at the
+200-prompt score, which flatters it a little. It holds about 8.6 GB of
+memory.</p>
+<p><a href="benchmarks.html">Run the same benchmarks on your
+computer</a>.</p>
+<p>Still untested:</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>You have</th>
+<th>Try</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple silicon, or a GPU that llama.cpp supports</td>
+<td>d1-3B as the classifier</td>
+<td>It scored 86% with no examples; its weakness on the old laptop was
+speed.</td>
+</tr>
+<tr>
+<td>A newer llama.cpp</td>
+<td>StartLux, Nexus, OpenThai, T-Decision, Dune</td>
+<td>They failed to run on the old laptop, so they are unmeasured.</td>
+</tr>
+<tr>
+<td>No local capacity at all</td>
+<td>A small cloud model such as Haiku</td>
+<td>It scored well, but your prompt leaves your machine twice and each
+route costs usage.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="choose-the-model">Choose the model</h3>
+<p>Set <code>T3_ROUTER_MODEL</code> to <code>0.6B</code> or
+<code>4B</code>. Each model has its own port and fitted weights, so
+switching needs no cleanup.</p>
+<p>For another model, edit <code>model_file()</code> and the download
+address in <code>harness/skill/t3-router/t3route.py</code>, check the
+pooling setting (<code>--pooling last</code>) on its model card, score
+it with <code>python3 evals/run.py</code>, then run
+<code>bash build.sh</code>. A chat or generation model such as d1-3B
+needs new classification code. <code>bench/</code> shows how each one
+was called.</p>
+<h3 id="engines-on-that-machine">Engines on that machine</h3>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>llama.cpp, Vulkan</td>
+<td>Works on the Radeon 780M</td>
+</tr>
+<tr>
+<td>llama.cpp, ROCm</td>
+<td>Lists no GPU; cause not diagnosed</td>
+</tr>
+<tr>
+<td>RustingStrata 1.8.6</td>
+<td>Ran both Qwen3.6 models on Windows 11 with Vulkan</td>
+</tr>
+<tr>
+<td>NPU (XDNA1)</td>
+<td>Unused: the language-model engines checked need XDNA2</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="qwen36-generation-on-the-radeon-780m">Qwen3.6 generation on the
+Radeon 780M</h3>
+<p>On Windows 11 with a Ryzen 9 7940HS and 48 GB of RAM, Vulkan gave the
+fastest RustingStrata results for both models. If you need to run on the
+CPU, use <code>--fast-cpu</code> without <code>--gpu</code>. It
+increased decode speed about 7.6 times on 27B and 4.2 times on
+35B-A3B.</p>
+<p>Each cell shows mean decode speed in tokens per second over two
+64-token runs with the same counting prompt and temperature zero. Both
+engines read the same GGUF files.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Engine and mode</th>
+<th style="text-align: right;">Qwen3.6 27B Q4_K_S</th>
+<th style="text-align: right;">Qwen3.6 35B-A3B UD-Q4_K_S</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LM Studio 0.4.14, llama.cpp Vulkan AVX2 2.87.1</td>
+<td style="text-align: right;">3.94</td>
+<td style="text-align: right;">19.78</td>
+</tr>
+<tr>
+<td>RustingStrata 1.8.6, Vulkan</td>
+<td style="text-align: right;">3.55</td>
+<td style="text-align: right;">19.23</td>
+</tr>
+<tr>
+<td>RustingStrata 1.8.6, <code>--fast-cpu</code></td>
+<td style="text-align: right;">2.52</td>
+<td style="text-align: right;">10.96</td>
+</tr>
+<tr>
+<td>RustingStrata 1.8.6, default CPU</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">2.60</td>
+</tr>
+</tbody>
+</table></div>
+<p>LM Studio spent all 64 tokens on reasoning in each timed run.
+RustingStrata returned the requested numbers. LM Studio also counted
+correctly when we explicitly ended the reasoning section, but that
+endpoint reported only streamed chunks, so we excluded those runs. The
+small difference between Vulkan results tells us little about how
+quickly each engine delivers a useful answer. These tests measured text
+generation, not the router's embedding speed or classification
+accuracy.</p>
+</article>
+    <div class="pager"><a href="reference.html"><small>Previous</small>Technical reference</a><a class="next" href="accuracy.html"><small>Next</small>Accuracy</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="models.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#the-short-answer">The short answer</a><a href="#the-machine-we-had">The machine we had</a><a href="#what-we-tried">What we tried</a><a href="#why-the-current-setup">Why the current setup</a><a href="#on-a-stronger-machine">On a stronger machine</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

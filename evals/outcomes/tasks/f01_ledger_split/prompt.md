@@ -1,0 +1,1 @@
+Finance reports that our invoice totals are sometimes a cent off, yen invoices print with decimals, and when we split a payment across cost centres the parts don't always add up to what was paid. Please sort out the money code (money.py, allocate.py, invoice.py and the currency lookup) so it follows what the docstrings say. Keep the public function and class names as they are.

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview | T3AutoRouter</title>
+<meta name="description" content="Picks a model and effort and starts a T3 Code thread.">
+<meta property="og:title" content="Overview | T3AutoRouter">
+<meta property="og:description" content="Picks a model and effort and starts a T3 Code thread.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3AutoRouter</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a class="cta" href="how-it-works.html">How it works</a>
+  <a href="https://github.com/ezrover/T3AutoRouter">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html" aria-current="page">Overview</a><a href="how-it-works.html">How it works</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="customize.html">Customize</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="outcomes.html">Outcome study</a><a href="training.html">Training a router</a><a href="specs.html">Specs</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="harnessify.html">The harness builder</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="t3autorouter">T3AutoRouter</h1>
+<p>Send one message. The router picks a Claude model and effort for it,
+starts a new T3 Code thread with your message, and replies with the
+thread id and the reason.</p>
+<p><a href="how-it-works.html" class="button">How it works</a> <a
+href="install.html" class="button secondary">Install</a> <a
+href="https://github.com/ezrover/T3AutoRouter"
+class="button secondary">View on GitHub</a></p>
+<p>The default uses unmodified Qwen3-Embedding-0.6B plus log prompt
+length. The packaged ridge head ranks Sonnet and Opus. Set
+<code>T3_ROUTER_CODEX_MODEL</code> to enable the GPT slot with an
+available Codex model. Medium is the default effort. The four-tier
+classifier is optional with <code>T3_ROUTER_POLICY=tiers</code>.</p>
+<h2 id="one-engine-for-all-your-chats">One engine for all your
+chats</h2>
+<p>The first automatic task loads Qwen. Later tasks reuse it. Run
+<code>t3-router --router-engine status</code> to check it or
+<code>t3-router --router-engine stop</code> to release the memory. <a
+href="usage.html#keep-one-engine-running">See all engine
+controls</a>.</p>
+<h2 id="available-routes-and-overrides">Available routes and
+overrides</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Choose it when</th>
+<th>Model, effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trivial</td>
+<td>One obvious step; a mistake is seen at once</td>
+<td>Haiku 5.5, medium</td>
+</tr>
+<tr>
+<td>standard</td>
+<td>Clear goal and method; a test or a look confirms it</td>
+<td>Sonnet 5.5, medium</td>
+</tr>
+<tr>
+<td>hard</td>
+<td>Cause unknown, parts interact, or a silent mistake costs money, data
+or security</td>
+<td>Opus 5.5, medium</td>
+</tr>
+<tr>
+<td>extreme</td>
+<td>A whole system, proof or research with many dependent decisions</td>
+<td>Fable 5.2, medium</td>
+</tr>
+</tbody>
+</table></div>
+<p>An override wins. Risk words set a minimum of hard for automatic
+choices. See <a href="outcomes.html">measured outcomes</a>.</p>
+<h2 id="where-does-my-prompt-go">Where does my prompt go?</h2>
+<p>The local embedding engine receives the prompt. An external endpoint
+you configure also receives the embedding input. T3 sends the task to
+the selected provider.</p>
+</article>
+    <div class="pager"><a class="next" href="how-it-works.html"><small>Next</small>How it works</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="index.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#one-engine-for-all-your-chats">One engine for all your
+chats</a><a href="#available-routes-and-overrides">Available routes and
+overrides</a><a href="#where-does-my-prompt-go">Where does my prompt go?</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

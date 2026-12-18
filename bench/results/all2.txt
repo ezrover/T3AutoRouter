@@ -1,0 +1,20 @@
+qwen3.5-2b             dev  exact=57% within1=100% big_underrouted=10/20 med=5.18s p95=7.98s load=3.6s
+qwen3.5-2b             test exact=56% within1=100% big_underrouted=24/40 med=4.71s p95=6.03s load=3.6s
+arch-router-1.5b       dev  exact=72% within1=98% big_underrouted=5/20 med=3.21s p95=3.76s load=2.5s
+arch-router-1.5b       test exact=71% within1=99% big_underrouted=16/40 med=3.32s p95=4.32s load=2.5s
+d1-3b-choice           dev  exact=88% within1=100% big_underrouted=2/20 med=3.47s p95=10.31s load=8.2s
+d1-3b-choice           test exact=86% within1=100% big_underrouted=8/40 med=3.38s p95=10.23s load=8.2s
+d1-3b-score            dev  exact=82% within1=100% big_underrouted=3/20 med=2.97s p95=3.31s load=8.2s
+d1-3b-score            test exact=86% within1=100% big_underrouted=7/40 med=2.95s p95=3.22s load=8.2s
+d1-omni-600m-choice    dev  exact=55% within1=95% big_underrouted=10/20 med=0.58s p95=0.71s load=1.0s
+d1-omni-600m-choice    test exact=51% within1=88% big_underrouted=16/40 med=0.54s p95=0.70s load=1.0s
+d1-omni-600m-score     dev  exact=62% within1=98% big_underrouted=3/20 med=0.59s p95=0.65s load=1.0s
+d1-omni-600m-score     test exact=61% within1=90% big_underrouted=9/40 med=0.58s p95=0.67s load=1.0s
+startlux-0.8b-choice all invalid: HTTP Error 501: Not Implemented
+startlux-2b-choice all invalid: HTTP Error 501: Not Implemented
+nexus-1.7b-choice all invalid: HTTP Error 501: Not Implemented
+tdec SERVER FAILED
+openthai-0.8b-choice all invalid: HTTP Error 501: Not Implemented
+dune SERVER FAILED
+lfm2.5-1.2b            dev  exact=30% within1=95% big_underrouted=17/20 med=2.32s p95=2.60s load=1.5s
+lfm2.5-1.2b            test exact=28% within1=92% big_underrouted=38/40 med=2.29s p95=2.52s load=1.5s

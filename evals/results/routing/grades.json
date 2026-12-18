@@ -1,0 +1,1370 @@
+{
+  "old112::astropy__astropy-13033": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::astropy__astropy-13236": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::astropy__astropy-13579": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::astropy__astropy-13977": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::astropy__astropy-14096": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::astropy__astropy-14309": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::astropy__astropy-14508": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::astropy__astropy-14539": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::astropy__astropy-14598": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::astropy__astropy-14995": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::astropy__astropy-7166": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::astropy__astropy-7336": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::astropy__astropy-7671": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::astropy__astropy-8872": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-10097": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-10914": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-10973": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-10999": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-11087": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-11095": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-11099": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-11119": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-11133": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-11206": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-11239": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-11276": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-11292": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-11333": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-11477": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-11490": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-11603": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-11728": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-11749": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-11815": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-11820": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-11848": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-11951": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-11999": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-12039": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-12050": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-12143": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-12155": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-12193": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-12304": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-12406": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-12419": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-13012": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-13028": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-13089": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-13128": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-13195": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-13212": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-13315": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-13343": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-13344": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-13346": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-13401": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-13406": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-13512": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-13516": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-13551": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-13590": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-13670": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-13786": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-13794": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-13809": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-13810": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-13820": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-13821": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-14007": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-14017": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-14053": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-14122": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-14140": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-14155": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-14170": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-14311": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-14349": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-14373": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-14376": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-14404": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-14434": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-14493": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-14500": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-14539": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-14559": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "old112::django__django-14608": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "old112::django__django-14765": {
+    "fold": 0,
+    "group": "django__django",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::Lightning-AI__pytorch-lightning.126fa6f1.test_connector.825ef3b1.lv1": {
+    "fold": 3,
+    "group": "lightning-ai__pytorch-lightning",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::Lightning-AI__pytorch-lightning.126fa6f1.test_data.c8b292af.lv1": {
+    "fold": 3,
+    "group": "lightning-ai__pytorch-lightning",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::Lightning-AI__pytorch-lightning.126fa6f1.test_fsdp_integration.61c07610.lv2": {
+    "fold": 3,
+    "group": "lightning-ai__pytorch-lightning",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::Lightning-AI__pytorch-lightning.126fa6f1.test_hooks.34620588.lv1": {
+    "fold": 3,
+    "group": "lightning-ai__pytorch-lightning",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::Lightning-AI__pytorch-lightning.126fa6f1.test_xla.7c94e7d2.lv1": {
+    "fold": 3,
+    "group": "lightning-ai__pytorch-lightning",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::astropy__astropy.b0db0daa.test_compressed.8daeb7d6.lv1": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::astropy__astropy.b0db0daa.test_compression_failures.48dc420b.lv1": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::astropy__astropy.b0db0daa.test_converter.2ef0539f.lv1": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::astropy__astropy.b0db0daa.test_table.48eef659.lv1": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::astropy__astropy.b0db0daa.test_tree.261bac3c.lv2": {
+    "fold": 1,
+    "group": "astropy__astropy",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::fastapi__fastapi.02e108d1.test_compat.71e8518f.lv2": {
+    "fold": 4,
+    "group": "fastapi__fastapi",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::huggingface__transformers.e2e8dbed.test_modeling_speech_to_text.e53c8eb4.lv2": {
+    "fold": 4,
+    "group": "huggingface__transformers",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::huggingface__transformers.e2e8dbed.test_modeling_swin2sr.f5cba486.lv2": {
+    "fold": 4,
+    "group": "huggingface__transformers",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::huggingface__transformers.e2e8dbed.test_modeling_vitpose.30ffd86e.lv2": {
+    "fold": 4,
+    "group": "huggingface__transformers",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::huggingface__transformers.e2e8dbed.test_modeling_vits.6379a2ba.lv2": {
+    "fold": 4,
+    "group": "huggingface__transformers",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::huggingface__trl.02a34777.test_data_utils.827a9d15.lv2": {
+    "fold": 4,
+    "group": "huggingface__trl",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::linkedin__Liger-Kernel.c856fbab.test_fused_add_rms_norm.fecadbdf.lv1": {
+    "fold": 4,
+    "group": "linkedin__liger-kernel",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::linkedin__Liger-Kernel.c856fbab.test_fused_linear_jsd.4bd46945.lv1": {
+    "fold": 4,
+    "group": "linkedin__liger-kernel",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::linkedin__Liger-Kernel.c856fbab.test_fused_neighborhood_attention.78217be4.lv2": {
+    "fold": 4,
+    "group": "linkedin__liger-kernel",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::linkedin__Liger-Kernel.c856fbab.test_mini_models.96209d55.lv1": {
+    "fold": 4,
+    "group": "linkedin__liger-kernel",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::linkedin__Liger-Kernel.c856fbab.test_multi_token_attention.4c06a35b.lv1": {
+    "fold": 4,
+    "group": "linkedin__liger-kernel",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::matplotlib__matplotlib.86a476d2.test_angle_helper.48e96b5a.lv2": {
+    "fold": 2,
+    "group": "matplotlib__matplotlib",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::matplotlib__matplotlib.86a476d2.test_backend_registry.872ba384.lv1": {
+    "fold": 2,
+    "group": "matplotlib__matplotlib",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::mesonbuild__meson.f5d81d07.cargotests.8e49c2d0.lv2": {
+    "fold": 2,
+    "group": "mesonbuild__meson",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::mlflow__mlflow.93dab383.test_client_webhooks.75e39b52.lv2": {
+    "fold": 3,
+    "group": "mlflow__mlflow",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::mlflow__mlflow.93dab383.test_file_store_logged_model.a9596c54.lv2": {
+    "fold": 3,
+    "group": "mlflow__mlflow",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::mlflow__mlflow.93dab383.test_numpy_dataset.1beaad57.lv2": {
+    "fold": 3,
+    "group": "mlflow__mlflow",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::mlflow__mlflow.93dab383.test_trace_manager.bb95fbcd.lv2": {
+    "fold": 3,
+    "group": "mlflow__mlflow",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::mlflow__mlflow.93dab383.test_tracing.0dc1e3a3.lv2": {
+    "fold": 3,
+    "group": "mlflow__mlflow",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::mwaskom__seaborn.7001ebe7.test_algorithms.1f0181c2.lv2": {
+    "fold": 3,
+    "group": "mwaskom__seaborn",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::mwaskom__seaborn.7001ebe7.test_scales.d9dcdef6.lv1": {
+    "fold": 3,
+    "group": "mwaskom__seaborn",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::optuna__optuna.e7c6f1dd.test_heartbeat.5ad4d08f.lv1": {
+    "fold": 3,
+    "group": "optuna__optuna",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::pandas-dev__pandas.82fa2715.test_http_headers.aafb551e.lv1": {
+    "fold": 2,
+    "group": "pandas-dev__pandas",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::pandas-dev__pandas.82fa2715.test_iceberg.85771c70.lv2": {
+    "fold": 2,
+    "group": "pandas-dev__pandas",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::pandas-dev__pandas.82fa2715.test_info.d8a64ebf.lv1": {
+    "fold": 2,
+    "group": "pandas-dev__pandas",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::pydantic__pydantic.e1dcaf9e.test_deprecated_fields.40a2ec54.lv1": {
+    "fold": 3,
+    "group": "pydantic__pydantic",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::pydantic__pydantic.e1dcaf9e.test_experimental_arguments_schema.00dc2dd4.lv1": {
+    "fold": 3,
+    "group": "pydantic__pydantic",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::pydantic__pydantic.e1dcaf9e.test_titles.e806bda8.lv1": {
+    "fold": 3,
+    "group": "pydantic__pydantic",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::pydata__xarray.97f3a746.test_coordinate_transform.6cacb660.lv2": {
+    "fold": 4,
+    "group": "pydata__xarray",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::pypa__hatch.ff4b4040.test_fmt.782c88a8.lv1": {
+    "fold": 2,
+    "group": "pypa__hatch",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::pytest-dev__pytest.68016f0e.raises_group.c28bf36a.lv1": {
+    "fold": 3,
+    "group": "pytest-dev__pytest",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::python__mypy.8e2ce962.testconstraints.db380fe7.lv2": {
+    "fold": 4,
+    "group": "python__mypy",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::scikit-learn__scikit-learn.5741bac9.test_arff_parser.ecde431a.lv1": {
+    "fold": 4,
+    "group": "scikit-learn__scikit-learn",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::scikit-learn__scikit-learn.5741bac9.test_public_functions.28421aef.lv1": {
+    "fold": 4,
+    "group": "scikit-learn__scikit-learn",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::sphinx-doc__sphinx.e347e59c.test_build_gettext.2721e644.lv1": {
+    "fold": 4,
+    "group": "sphinx-doc__sphinx",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::sphinx-doc__sphinx.e347e59c.test_build_linkcheck.20428c8f.lv1": {
+    "fold": 4,
+    "group": "sphinx-doc__sphinx",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::sphinx-doc__sphinx.e347e59c.test_domain_c.4068b9e8.lv1": {
+    "fold": 4,
+    "group": "sphinx-doc__sphinx",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::sphinx-doc__sphinx.e347e59c.test_util_nodes.08cdc62d.lv1": {
+    "fold": 4,
+    "group": "sphinx-doc__sphinx",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  },
+  "new64::featurebench::sympy__sympy.c1097516.test_nullspace.f14fc970.lv1": {
+    "fold": 1,
+    "group": "sympy__sympy",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::longcli::61810_cow": {
+    "fold": 2,
+    "group": "61810",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "new64::longcli::61810_fs": {
+    "fold": 2,
+    "group": "61810",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "new64::longcli::61810_lock": {
+    "fold": 2,
+    "group": "61810",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "new64::longcli::61810_mmap": {
+    "fold": 2,
+    "group": "61810",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "new64::longcli::61810_net": {
+    "fold": 2,
+    "group": "61810",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "new64::longcli::61810_pgtbl": {
+    "fold": 2,
+    "group": "61810",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "new64::longcli::61810_syscall": {
+    "fold": 2,
+    "group": "61810",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::longcli::61810_thread": {
+    "fold": 2,
+    "group": "61810",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "new64::longcli::61810_traps": {
+    "fold": 2,
+    "group": "61810",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "new64::longcli::61810_util": {
+    "fold": 2,
+    "group": "61810",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "new64::longcli::ap1400_2_hw26": {
+    "fold": 2,
+    "group": "ap1400",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::longcli::ap1400_2_hw35": {
+    "fold": 2,
+    "group": "ap1400",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": true
+    }
+  },
+  "new64::longcli::cs61_fa24_ants": {
+    "fold": 3,
+    "group": "cs61",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "new64::longcli::cs61_fa24_hw08": {
+    "fold": 3,
+    "group": "cs61",
+    "passes": {
+      "claude-opus-4-6": false,
+      "claude-sonnet-4-6": false,
+      "gpt-5.4": false
+    }
+  },
+  "new64::swe_ci::anthropics__claude-agent-sdk-python__91315e__22fa9f": {
+    "fold": 2,
+    "group": "anthropics__claude-agent-sdk-python",
+    "passes": {
+      "claude-opus-4-6": true,
+      "claude-sonnet-4-6": true,
+      "gpt-5.4": true
+    }
+  }
+}

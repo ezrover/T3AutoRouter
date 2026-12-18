@@ -1,0 +1,1 @@
+{"a01_median":"trivial","a02_chunk":"trivial","a03_initials":"trivial","a04_parse_duration":"standard","a05_lru_cache":"standard","a06_merge_intervals":"standard","a07_invoice_rounding":"hard","a08_event_bus":"hard","a09_config_merge":"hard","a10_expr_eval":"extreme","a11_task_scheduler":"extreme","a12_mini_regex":"extreme"}

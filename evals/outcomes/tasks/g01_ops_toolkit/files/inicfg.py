@@ -1,0 +1,42 @@
+"""Tiny INI reader.
+
+Format
+  * Blank lines are skipped. A line whose first non-blank character is ";" or "#"
+    is a comment.
+  * "[name]" starts a section (name is stripped). Keys before any section belong to
+    the section "".
+  * "key = value": split at the first "=", key and value are stripped. Lines
+    without "=" are ignored. A repeated key in a section: the last one wins.
+  * Values. If the value starts with a double quote and has a closing quote, the
+    value is the text between the quotes, verbatim (";" and "#" included), and
+    anything after the closing quote is ignored. Otherwise (after the value is
+    stripped) an inline comment starts at the first ";" or "#" that follows
+    whitespace and is removed with the whitespace before it: "a ; b" -> "a",
+    "x = 1 # note" -> "1". A marker not preceded by whitespace is part of the
+    value: "color = #fff" -> "#fff", "a;b" -> "a;b". An unterminated quote is
+    kept literally.
+
+parse_sections(text) -> {section: {key: value}}, in file order. A declared section
+  with no keys appears as {}. Section "" appears only if it has keys.
+parse(text) -> flat dict: keys of section "" under their own name, others as
+  "section.key". Must equal the flattened parse_sections result.
+"""
+
+
+def parse(text):
+    out = {}
+    section = ""
+    for raw in text.splitlines():
+        line = raw.split(";")[0].strip()
+        if not line:
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            section = line[1:-1].strip()
+            continue
+        if "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k = k.strip()
+        v = v.strip()
+        out[f"{section}.{k}" if section else k] = v
+    return out
