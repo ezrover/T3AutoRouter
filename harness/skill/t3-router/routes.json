@@ -49,6 +49,12 @@
     }
   },
   "peers": {
+    "hard": [
+      [
+        "claude-sonnet-5-5",
+        "medium"
+      ]
+    ],
     "extreme": [
       [
         "claude-sonnet-5-5",

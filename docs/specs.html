@@ -143,19 +143,28 @@ peer by expected cost (run cost plus failure rate times
 <code>failure_cost_runs</code>), divided by quota left; a peer must not
 lose more than <code>peer_max_net_harm</code> tasks net to the tier's
 own setting; risky prompts use only the tier's own models. <strong>On,
-with one peer: Sonnet at medium for the extreme tier.</strong> Hard
-stays on Opus because the default head's repository evidence favours it
-(R8: always-Opus solved 107 of 152 repository tasks, always-Sonnet 75,
-on the earlier 4.6 models). Peers are limited to models priced from real
-tokens: Gemini leaves no token counts, and Astra and Sol are priced once
-the Codex quota returns (a run is scheduled for 2026-12-19 09:30; it
-then adds them to <code>peers</code> only if they pass the same
-test).</td>
+with Sonnet at medium as the peer for the hard and extreme
+tiers.</strong> On the 33 hard-tier grid tasks Sonnet medium passed 32
+and Opus medium 29, at about 0.4 of the cost; Opus high passed the same
+29. Opus remains for risky prompts, <code>!opus</code> and the plan
+mode. The repository evidence that kept hard on Opus (R8: always-Opus
+solved 107 of 152 repository tasks, always-Sonnet 75) is for the 4.6
+models and cannot rank the 5.5 models; it does show a cost: with the
+head routing hard prompts to Sonnet, <code>repository_policy.py</code>
+solves 76 of 152 where it solved 110. At the failure cost of 5 runs that
+is still cheaper in expectation (3.53 against 3.88 per task on those
+grades), so the choice rests on <code>failure_cost_runs</code>: raise it
+above about 7 (on those grades, (2.40 - 1.00) / 0.21 = 6.7) and Opus
+returns. Peers are limited to models priced from real tokens: Gemini
+leaves no token counts, and Astra and Sol are priced once the Codex
+quota returns (a run is scheduled for 2026-12-19 09:30; it then adds
+them to <code>peers</code> only if they pass the same test).</td>
 <td>verified on the recorded grid</td>
-<td><code>python3 evals/outcomes/costs.py</code>: author tiers as a
-perfect classifier, tier map 64 of 66 passed at 2.49 sonnet-medium runs
-per task, with Sonnet competing for extreme 68 of 70 at 1.49 (about 40%
-cheaper, same pass rate). <code>tests/test_router.py</code>
+<td><code>python3 evals/outcomes/costs.py --shipped</code>: the real
+decision path on the 70 grid tasks, before 67 passed at 2.36
+sonnet-medium runs per task, after 69 passed at 1.04. With author tiers
+as a perfect classifier the tier map passed 64 of 66 at 2.49 and the
+peers 68 of 70 at 1.49. <code>tests/test_router.py</code>
 CostAware.</td>
 </tr>
 <tr>
