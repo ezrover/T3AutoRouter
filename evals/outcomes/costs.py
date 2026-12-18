@@ -3,6 +3,7 @@
 
   python3 costs.py            print the overpay check and compare policies
   python3 costs.py --write    also write harness/skill/t3-router/costs.json
+  python3 costs.py --shipped  also replay the installed router's decisions on the task prompts
 
 Run cost is a proxy: output price x mean seconds, in units of one sonnet-medium run. The grid
 stores no token counts, so models that generate faster or slower than their price suggests are
@@ -148,6 +149,18 @@ def policy(name):
     return pick
 
 
+def shipped():
+    """What the installed router picks for each task prompt: its whole decision path, quota state pinned."""
+    sys.path.insert(0, str(ROUTER))
+    import t3route
+    t3route.model_available = lambda model: (True, "")
+    pick = {}
+    for t in TASKS:
+        d = t3route._decide((HERE / "tasks" / t / "prompt.md").read_text(encoding="utf-8").strip(), False, {})
+        pick[t] = SETTING.get(f"{d['model']}|{d['effort']}")
+    return pick
+
+
 def score(pick):
     done = [(t, s) for t, s in pick.items() if (t, s) in ok]
     return len(done), sum(ok[x] for x in done), sum(unit(s, t) for t, s in done)
@@ -176,6 +189,12 @@ def main():
     for name in ("tier-map", "cost-aware", "always-sonnet", "always-haiku"):
         n, p, c = score(policy(name))
         print(f"  {name:14} pass {p}/{n}  cost {c:6.1f}  per task {c/n:5.2f}")
+    if "--shipped" in sys.argv:
+        pick = shipped()
+        n, p, c = score(pick)
+        print(f"  {'shipped-router':14} pass {p}/{n}  cost {c:6.1f}  per task {c/n:5.2f}  (policy {os.environ.get('T3_ROUTER_POLICY', 'hybrid')}; "
+              f"{len(TASKS) - n} tasks picked an unmeasured setting)")
+        print("   picks:", dict(sorted(__import__('collections').Counter(pick.values()).items(), key=str)))
     print("\nCost-aware candidates per tier (setting, net tasks lost to the tier's own setting):")
     for tier in TIERS:
         print(f"  {tier:9}", ", ".join(f"{s} {expected(s):.2f} (lost {h})" for s, h in candidates(tier)))

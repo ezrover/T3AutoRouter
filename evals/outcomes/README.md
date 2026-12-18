@@ -96,6 +96,10 @@ Run `bash distill/distill.sh repository_loop --profiles` with the same capture. 
 
 The profile baseline solved 120 tasks. The first edit solved 121 by recovering one LongCLI task. The next solved 120, ending the search. The best edit tied the previous hybrid, gaining two and losing two Django issues. Embeddings alone solved 118, length 120, training majority 90, shuffled targets 91 and uniform targets 107. Keep the simpler hybrid as the reference. The reports under `evals/results/routing` include all predictions, fold coefficients, intervals and edit hashes.
 
+## Repository check for any routing change
+
+`python3 evals/outcomes/repositories.py WORK` builds the 152 repository tasks once; `python3 evals/outcomes/repository_policy.py WORK` replays the router's decision on them against the recorded Sonnet 4.6 and Opus 4.6 grades. `python3 evals/outcomes/costs.py --shipped` does the same on the 70 grid tasks with the setting the router really picks. Read both: the grid is saturated and cannot show a repository regression. On the repository tasks the head alone solves 110, always-Opus 107 and always-Sonnet 75. The four-tier policy as the default solves 65, with 18 tasks sent to ungraded Haiku. The head's Opus-minus-Sonnet gap does not rank tasks: under grouped folds Opus's real advantage is 0.18, 0.24 and 0.22 across the gap's lower, middle and upper thirds, so a cost threshold on the gap has nothing to stand on.
+
 ## Packaged default
 
 The selected run is `history[0]` in `evals/results/routing/hybrid.json`. The first edit in `profiles.json` tied it, with five different fold-specific patches. The simpler model needs no patches. After the repository capture, `bash distill/distill.sh export-router` checks every fold choice against the tracked report and writes `hybrid.json` in the experiment workspace. The packaged copy in `harness/skill/t3-router` is a full-data refit. It uses the original 1,024 Qwen values plus log character count and a ridge penalty of 0.3.

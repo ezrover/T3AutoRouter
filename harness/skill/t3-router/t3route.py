@@ -563,8 +563,11 @@ def hybrid_choice(head, vector, prompt):
 
 def small_edit(prompt):
     """True when the four-tier ridge model on the example prompts calls this prompt trivial.
-    The default head only ranks Sonnet against Opus, so it cannot reach the trivial tier by itself."""
+    The default head only ranks Sonnet against Opus, so it cannot reach the trivial tier by itself.
+    The model saw only short prompts: a longer one is outside what it can judge, so it gets no vote."""
     model = trained_model()
+    if len(prompt) > max(len(text) for text, _ in model["examples"]):
+        return False
     query = embed(prompt[:4000] + prompt[-2000:] if len(prompt) > 6000 else prompt)
     if len(query) != len(model["mean"]):
         return False

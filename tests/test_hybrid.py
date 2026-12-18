@@ -85,6 +85,12 @@ class Hybrid(unittest.TestCase):
                 self.assertEqual(t3route._decide("Fix a typo in the README", False, trace)["tier"], "hard")
                 self.assertIn("small_edit_error", trace)
 
+    def test_small_edit_gives_no_vote_on_a_prompt_longer_than_anything_it_was_fitted_on(self):
+        model = {"mean": [0.0], "weights": [[0.0], [0.0], [0.0], [1.0]], "examples": [["fix typo", [0.0]], ["rename x", [0.0]]]}
+        with patch.object(t3route, "trained_model", return_value=model), patch.object(t3route, "embed", return_value=[-1.0]):
+            self.assertFalse(t3route.small_edit("x" * 9))  # longer than the longest example
+            self.assertTrue(t3route.small_edit("x" * 8))
+
     def test_codex_slot_requires_opt_in_and_obeys_risk(self):
         scores = {"hybrid":"claude-sonnet-4-6", "scores":{"gpt-5.4":1, "claude-sonnet-4-6":0}}
         with patch.object(t3route, "classify", return_value=("standard", scores)), \

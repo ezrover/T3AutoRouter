@@ -184,6 +184,25 @@ as Sonnet alone. It delegated on 2 of 64 runs. Haiku at medium passed
 the same 6 decomposable tasks at $0.03 each.
 <code>tests/test_router.py</code> PlanMode.</td>
 </tr>
+<tr>
+<td>R15</td>
+<td>A short, fully specified edit with no risk word goes to Haiku. The
+default head only ranks Sonnet against Opus, so it could not reach the
+trivial tier: a typo fix went to Opus. The four-tier ridge model on
+<code>examples.json</code> now lowers a prompt to trivial when it says
+so, but only for a prompt no longer than its longest training example
+(it never saw longer ones). It never raises a tier; the risk floor and
+<code>!</code> overrides come first, and a failure leaves the head's
+answer.</td>
+<td>verified</td>
+<td><code>tests/test_hybrid.py</code>; <code>python3 evals/run.py</code>
+trivial 0/50 to 32/50, too-high 93 to 59 of 200, hard or extreme too low
+unchanged at 55 of 100;
+<code>python3 evals/outcomes/repository_policy.py</code>: 152 repository
+tasks solved 110 by the head alone and 109 with the rule (1 task sent to
+Haiku, ungraded). An earlier version without the length limit sent 15 of
+152 repository tasks to Haiku (95 solved) and was withdrawn.</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="quota-and-exclusion">Quota and exclusion</h2>

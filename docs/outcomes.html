@@ -307,6 +307,22 @@ shuffled targets 91 and uniform targets 107. Keep the simpler hybrid as
 the reference. The reports under <code>evals/results/routing</code>
 include all predictions, fold coefficients, intervals and edit
 hashes.</p>
+<h2 id="repository-check-for-any-routing-change">Repository check for
+any routing change</h2>
+<p><code>python3 evals/outcomes/repositories.py WORK</code> builds the
+152 repository tasks once;
+<code>python3 evals/outcomes/repository_policy.py WORK</code> replays
+the router's decision on them against the recorded Sonnet 4.6 and Opus
+4.6 grades. <code>python3 evals/outcomes/costs.py --shipped</code> does
+the same on the 70 grid tasks with the setting the router really picks.
+Read both: the grid is saturated and cannot show a repository
+regression. On the repository tasks the head alone solves 110,
+always-Opus 107 and always-Sonnet 75. The four-tier policy as the
+default solves 65, with 18 tasks sent to ungraded Haiku. The head's
+Opus-minus-Sonnet gap does not rank tasks: under grouped folds Opus's
+real advantage is 0.18, 0.24 and 0.22 across the gap's lower, middle and
+upper thirds, so a cost threshold on the gap has nothing to stand
+on.</p>
 <h2 id="packaged-default">Packaged default</h2>
 <p>The selected run is <code>history[0]</code> in
 <code>evals/results/routing/hybrid.json</code>. The first edit in
@@ -487,7 +503,8 @@ hard.</li>
     <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="outcomes.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
   </main>
   <aside><h2>On this page</h2><a href="#what-is-here">What is here</a><a href="#result">Result</a><a href="#choose-the-model-before-effort">Choose the model before
-effort</a><a href="#real-repository-tasks">Real repository tasks</a><a href="#packaged-default">Packaged default</a><a href="#limits">Limits</a><a href="#does-a-stronger-setting-rescue-a-failure">Does a stronger
+effort</a><a href="#real-repository-tasks">Real repository tasks</a><a href="#repository-check-for-any-routing-change">Repository check for
+any routing change</a><a href="#packaged-default">Packaged default</a><a href="#limits">Limits</a><a href="#does-a-stronger-setting-rescue-a-failure">Does a stronger
 setting rescue a failure?</a></aside>
 </div>
 <script src="search.js"></script>
