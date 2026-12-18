@@ -70,6 +70,21 @@ class Hybrid(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "loopback"):
                 t3route.decide("check this", strict=True)
 
+    def test_small_edit_reaches_haiku_but_never_past_the_risk_floor_or_a_failure(self):
+        head = {"hybrid": "claude-opus-4-6", "scores": {}}
+        with patch.object(t3route, "classify", return_value=("hard", head)):
+            with patch.object(t3route, "small_edit", return_value=True):
+                route = t3route._decide("Fix a typo in the README", False, {})
+                self.assertEqual((route["tier"], route["model"]), ("trivial", "claude-haiku-5-5"))
+                self.assertEqual(t3route._decide("Fix data loss in the README", False, {})["tier"], "hard")
+                self.assertEqual(t3route._decide("!opus Fix a typo", False, {})["model"], "claude-opus-5-5")
+            with patch.object(t3route, "small_edit", return_value=False):
+                self.assertEqual(t3route._decide("Fix a typo in the README", False, {})["tier"], "hard")
+            with patch.object(t3route, "small_edit", side_effect=OSError("no engine")):
+                trace = {}
+                self.assertEqual(t3route._decide("Fix a typo in the README", False, trace)["tier"], "hard")
+                self.assertIn("small_edit_error", trace)
+
     def test_codex_slot_requires_opt_in_and_obeys_risk(self):
         scores = {"hybrid":"claude-sonnet-4-6", "scores":{"gpt-5.4":1, "claude-sonnet-4-6":0}}
         with patch.object(t3route, "classify", return_value=("standard", scores)), \

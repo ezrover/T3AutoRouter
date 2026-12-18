@@ -561,6 +561,18 @@ def hybrid_choice(head, vector, prompt):
     return tiers[winner], {"hybrid": winner, "scores": scores}
 
 
+def small_edit(prompt):
+    """True when the four-tier ridge model on the example prompts calls this prompt trivial.
+    The default head only ranks Sonnet against Opus, so it cannot reach the trivial tier by itself."""
+    model = trained_model()
+    query = embed(prompt[:4000] + prompt[-2000:] if len(prompt) > 6000 else prompt)
+    if len(query) != len(model["mean"]):
+        return False
+    centred = [x - m for x, m in zip(query, model["mean"])]
+    scores = [sum(map(operator.mul, centred, w)) for w in model["weights"]]
+    return TIERS[scores.index(max(scores))] == "trivial"
+
+
 def strip_notice(prompt):
     """Drop the notice line T3 puts before messages that arrive through its tools."""
     return re.sub(r"^\s*\[T3 Code:[^\]]*\]\s*", "", prompt).strip()
@@ -684,6 +696,15 @@ def _decide(prompt, strict, trace):
             and model_available(codex)[0]):
         return {"tier": tier, "model": codex, "effort": "medium", "prompt": prompt,
                 "provider": "codex", "reason": "Qwen + prompt length, Codex preference"}
+    if not risk and isinstance(closest, dict) and tier != "trivial":
+        try:
+            small = small_edit(prompt)
+        except Exception as error:  # the default head's answer stands
+            small = False
+            trace["small_edit_error"] = f"{type(error).__name__}: {error}"
+        if small:
+            trace["lowered_from"] = tier
+            tier, reason = "trivial", "small, fully specified edit (four-tier model); no risk word"
     if not risk and tier in ("hard", "extreme") and bounded_question(prompt):
         trace["lowered_from"] = tier
         tier, reason = "standard", "one explanation or lookup with limited scope"
