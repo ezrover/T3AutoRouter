@@ -227,14 +227,16 @@ plan.</td>
 <td><code>tests/test_swarm.py</code> (mutation-checked: scope, risk
 floor, gate, overlap and write-back each fail a test when removed);
 <code>python3 evals/outcomes/swarm_gate.py</code>: 33 cases over
-g01-g06, 0 false accepts, 0 false rejects. Not run live against T3.
-Independent studies find coordinated coding agents cost 1.4 to 7 times
-more for the same pass rate; replaying the router on the 26 parts of
-g01-g06 picks Sonnet medium for 25 and Haiku for 1, while Haiku medium
-alone passes each whole task for $0.03, so per-part routing has nothing
-to choose between on these tasks. Offline, Haiku low or medium with a
-test to pick the winner passes 59 of 60 against 57 for either alone, but
-failures follow the task, and a real swarm has no hidden test.</td>
+g01-g06, 0 false accepts, 0 false rejects. Run live once on 2 Haiku-low
+parts (both checks and the integration check passed, project unchanged);
+no larger live run. Independent studies find coordinated coding agents
+cost 1.4 to 7 times more for the same pass rate; replaying the router on
+g01-g06 (27 parts; an earlier replay of 26 of them picked Sonnet medium
+for 25 and Haiku for 1), while Haiku medium alone passes each whole task
+for $0.03, so per-part routing has nothing to choose between on these
+tasks. Offline, Haiku low or medium with a test to pick the winner
+passes 59 of 60 against 57 for either alone, but failures follow the
+task, and a real swarm has no hidden test.</td>
 </tr>
 </tbody>
 </table></div>

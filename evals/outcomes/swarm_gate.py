@@ -8,7 +8,7 @@ For each task the starter files plus the hidden test form the project, each modu
 `ref/`, so this measures the gate alone. Known-bad cases are free: revert one module to its starter.
 A false accept (a broken tree passed) or a false reject (the reference refused) is a gate defect.
 """
-import re, shutil, subprocess, sys, tempfile
+import re, shutil, sys, tempfile
 from pathlib import Path
 from unittest.mock import patch
 

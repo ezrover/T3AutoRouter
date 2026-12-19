@@ -35,7 +35,7 @@ Pick the `T3 Router` provider with Haiku 5.5, low effort, in a **Full access** t
 
 ## Swarm several parts (opt-in)
 
-Run from a terminal, not the router chat. You name the parts, the paths each owns and the command that checks each; the router picks a model for each part, and a risk word anywhere raises every part. Each part runs in its own copy of the project, and a part may change only its own paths. The assembled result must pass every check before it counts, and it goes to a new folder, never into your project.
+Run from a terminal, not the router chat. You name the parts, the paths each owns and the command that checks each; the router picks a model for each part, and a risk word anywhere raises every part that has no model of its own. Each part runs in its own copy of the project, and a part may change only its own paths. The assembled result must pass every check before it counts, and it goes to a new folder, never into your project.
 
 ```sh
 t3-router --router-swarm swarm.json          # the plan and its cost; starts nothing

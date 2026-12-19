@@ -115,6 +115,51 @@ class Swarm(unittest.TestCase):
         self.assertTrue(all("--wait" in c and "--worktree" not in c for c in seen))
 
 
+    def test_unsafe_ids_models_and_unpriced_budget_are_refused(self):
+        for bad in ("out", "Out", "nul", "COM1", "aux.txt", "a/b", "../x", "..", ".", "a.", "a&b", "a b"):
+            manifest = json.loads(json.dumps(self.manifest)); manifest["parts"][0]["id"] = bad
+            with self.assertRaises(ValueError, msg=bad):
+                swarm.plan(manifest)
+        for extra in ({"model": "nosuchmodel"}, {"model": "haiku", "effort": "turbo"}, {"effort": "low"},
+                      {"model": ["haiku"]}, {"model": "haiku", "effort": {}}):
+            manifest = json.loads(json.dumps(self.manifest)); manifest["parts"][0].update(extra)
+            with self.assertRaises(ValueError, msg=str(extra)):
+                swarm.plan(manifest)
+        manifest = json.loads(json.dumps(self.manifest)); manifest["parts"][0]["owns"] = "a.py"
+        with self.assertRaises(ValueError):
+            swarm.plan(manifest)
+        for first, second in (("a", "A"), ("A", "a")):
+            manifest = json.loads(json.dumps(self.manifest))
+            manifest["parts"][0]["id"], manifest["parts"][1]["id"] = first, second
+            with self.assertRaises(ValueError, msg=first + second):
+                swarm.plan(manifest)
+        manifest = json.loads(json.dumps(self.manifest)); manifest["budget"] = 100
+        launcher = self.writer()
+        with patch.object(swarm, "estimate", return_value={"threads": 2, "expected_runs": 0, "unpriced": 2}):
+            with self.assertRaises(ValueError):
+                swarm.run(manifest, launcher, Path(tempfile.mkdtemp()))
+        self.assertEqual(launcher.calls, [])
+
+    def test_a_run_that_changes_the_project_fails(self):
+        def launcher(member, folder, timeout):
+            (Path(folder) / member["owns"][0]).write_text("ok")
+            (self.project / "stray.txt").write_text("leak")
+            return {"exit": 0}
+        report = swarm.run(self.manifest, launcher, Path(tempfile.mkdtemp()))
+        self.assertEqual((report["status"], report["project_untouched"]), ("fail", False))
+
+    def test_owns_are_normalised_and_parallel_zero_still_runs(self):
+        manifest = json.loads(json.dumps(self.manifest)); manifest["max_parallel"] = 0
+        manifest["parts"][0]["owns"] = ["./a.py"]
+        launcher = self.writer()
+        self.assertEqual(swarm.run(manifest, launcher, Path(tempfile.mkdtemp()))["status"], "pass")
+
+    def test_main_without_run_starts_nothing(self):
+        path = Path(tempfile.mkdtemp()) / "m.json"; path.write_text(json.dumps(self.manifest))
+        with patch.object(swarm, "run", side_effect=AssertionError("started")):
+            self.assertEqual(swarm.main(str(path), False), 0)
+
+
 @unittest.skipUnless(subprocess.run([sys.executable, "-m", "pytest", "--version"], capture_output=True).returncode == 0, "needs pytest")
 class GateKnownBad(unittest.TestCase):
     """The gate accepts a real task's reference solution and rejects it with any one module reverted (evals/outcomes/swarm_gate.py)."""

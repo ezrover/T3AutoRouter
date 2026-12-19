@@ -15,13 +15,14 @@ that checks each. Nothing is written to your project: the assembled tree goes to
 Opt-in and unproven: independent studies find multi-agent coding costs 1.4 to 7 times more for the same pass rate (SPECS R16).
 """
 import concurrent.futures, hashlib, json, os, re, shlex, shutil, subprocess, sys, tempfile, time
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import t3route
 
 MAX_MEMBERS = 6
 MAX_PARALLEL = 3
 TIMEOUT_S = 1500
+DEVICES = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)), *(f"lpt{i}" for i in range(1, 10))}
 IGNORE = (".git", "__pycache__", ".pytest_cache", "node_modules", ".venv")
 
 
@@ -40,13 +41,26 @@ def plan(manifest):
         for key in ("id", "prompt", "check"):
             if not isinstance(part.get(key), str) or not part[key].strip():
                 raise ValueError(f"every part needs a non-empty {key}")
+        if not re.fullmatch(r"[\w.-]*\w", part["id"]) or part["id"].lower() == "out" \
+                or part["id"].lower().split(".")[0] in DEVICES:
+            raise ValueError(f"part id {part['id']!r} must be a plain name of letters, digits, _ . - and not 'out'")
+        for key in ("model", "effort"):
+            if key in part and not isinstance(part[key], str):
+                raise ValueError(f"part {part['id']} {key} must be text")
+        if part.get("effort") and not part.get("model"):
+            raise ValueError(f"part {part['id']} sets an effort without a model")
+        if part.get("model") and part["model"] not in t3route.ROUTES["aliases"]:
+            raise ValueError(f"part {part['id']} names unknown model {part['model']!r}")
+        if part.get("effort") and part["effort"] not in t3route.EFFORTS:
+            raise ValueError(f"part {part['id']} names unknown effort {part['effort']!r}")
         owns = part.get("owns")
-        if not owns or not all(isinstance(p, str) and p.strip() for p in owns):
+        if not isinstance(owns, list) or not owns or not all(isinstance(p, str) and p.strip() for p in owns):
             raise ValueError(f"part {part['id']} must own at least one path")
+        owns = part["owns"] = [PurePosixPath(o.replace("\\", "/")).as_posix() for o in owns]
         for path in owns:
             if Path(path).is_absolute() or ".." in Path(path).parts:
                 raise ValueError(f"part {part['id']} owns {path!r}: owned paths are relative and stay inside the project")
-        if part["id"] in [p["id"] for p in seen]:
+        if part["id"].lower() in [p["id"].lower() for p in seen]:
             raise ValueError(f"duplicate part id {part['id']}")
         for other in seen:
             if any(clash(a, b) for a in owns for b in other["owns"]):
@@ -121,11 +135,13 @@ def command_ok(command, folder, timeout=300):
 def run(manifest, launcher=launch_member, work=None):
     members = plan(manifest)
     cost = estimate(members)
+    if manifest.get("budget") is not None and cost["unpriced"]:
+        raise ValueError(f"{cost['unpriced']} member(s) have no price, so the budget cannot be checked")
     if manifest.get("budget") is not None and cost["expected_runs"] > manifest["budget"]:
         raise ValueError(f"expected cost {cost['expected_runs']} sonnet-medium runs is over the budget {manifest['budget']}")
     project = Path(manifest["project"]).resolve()
     work = Path(work or tempfile.mkdtemp(prefix="swarm-", dir=_cache()))
-    parallel = min(manifest.get("max_parallel", MAX_PARALLEL), len(members))
+    parallel = max(1, min(manifest.get("max_parallel", MAX_PARALLEL), len(members)))
     base, deadline = snapshot(project), time.time() + manifest.get("timeout_s", TIMEOUT_S) * -(-len(members) // parallel)
     report = {"cost": cost, "members": [], "gate": [], "status": "fail", "out": str(work / "out")}
 
@@ -163,6 +179,8 @@ def run(manifest, launcher=launch_member, work=None):
     for m in members:
         shutil.rmtree(work / m["id"], ignore_errors=True)  # keep only the assembled tree
     report["project_untouched"] = snapshot(project) == base
+    if not report["project_untouched"]:
+        report["status"] = "fail"
     t3route.event("swarm", status=report["status"], members=[{k: r.get(k) for k in ("id", "model", "effort", "status")}
                                                              for r in report["members"]], gate=[g["pass"] for g in report["gate"]])
     return report
