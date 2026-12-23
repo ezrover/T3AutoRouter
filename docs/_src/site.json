@@ -1,0 +1,156 @@
+{
+ "name": "T3AutoRouter",
+ "repo": "https://github.com/ezrover/T3AutoRouter",
+ "pages": [
+  {
+   "group": "Start here",
+   "slug": "index",
+   "nav": "Overview",
+   "title": "T3AutoRouter",
+   "desc": "Picks a model and effort and starts a T3 Code thread.",
+   "parts": [
+    "overview.md"
+   ]
+  },
+  {
+   "group": "Start here",
+   "slug": "how-it-works",
+   "nav": "How it works",
+   "title": "How it works",
+   "desc": "A visual walk through routing, models, training and how to improve the rules.",
+   "parts": [
+    "how-it-works.md"
+   ]
+  },
+  {
+   "group": "Start here",
+   "slug": "install",
+   "nav": "Install",
+   "title": "Install and set up",
+   "desc": "Build, add to T3 Code, update and remove.",
+   "parts": [
+    "install.md"
+   ]
+  },
+  {
+   "group": "Using it",
+   "slug": "usage",
+   "nav": "Using it",
+   "title": "Using the router",
+   "desc": "Sending tasks and overriding the choice.",
+   "parts": [
+    "usage.md"
+   ]
+  },
+  {
+   "group": "Using it",
+   "slug": "customize",
+   "nav": "Customize",
+   "title": "Change the routing",
+   "desc": "Tiers, risk words and examples.",
+   "parts": [
+    "customize.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "reference",
+   "nav": "Technical reference",
+   "title": "Technical reference",
+   "desc": "CLI, files, hooks and environment variables.",
+   "parts": [
+    "reference.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "models",
+   "nav": "Models and hardware",
+   "title": "Models and hardware",
+   "desc": "Models tried, why the defaults, and what to try on a stronger machine.",
+   "parts": [
+    "models.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "accuracy",
+   "nav": "Accuracy",
+   "title": "Accuracy",
+   "desc": "What has been measured.",
+   "parts": [
+    "evals/README.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "outcomes",
+   "nav": "Outcome study",
+   "title": "Which model and effort is enough?",
+   "desc": "Twelve settings run on 54 graded tasks.",
+   "parts": [
+    "evals/outcomes/README.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "training",
+   "nav": "Training a router",
+   "title": "Fine-tuning and distilling a router",
+   "desc": "Plan, evidence and the model selection first.",
+   "parts": [
+    "docs/router-training.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "specs",
+   "nav": "Specs",
+   "title": "Specs and what is verified",
+   "desc": "What the router must do, with the evidence for each item.",
+   "parts": [
+    "SPECS.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "benchmarks",
+   "nav": "Run the benchmarks",
+   "title": "Run the benchmarks on your computer",
+   "desc": "Repeat the model tests and analyse the results.",
+   "parts": [
+    "evals/local/README.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "design",
+   "nav": "Design notes",
+   "title": "Design and measurements",
+   "desc": "How and why it works.",
+   "parts": [
+    "docs/T3AutoRouter.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "harnessify",
+   "nav": "The harness builder",
+   "title": "The harness builder",
+   "desc": "How the single-file build works.",
+   "parts": [
+    "vendor/harnessify/SKILL.md"
+   ]
+  },
+  {
+   "group": "Help",
+   "slug": "troubleshooting",
+   "nav": "Troubleshooting",
+   "title": "Troubleshooting",
+   "desc": "Common problems.",
+   "parts": [
+    "trouble.md"
+   ]
+  }
+ ]
+}

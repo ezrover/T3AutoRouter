@@ -1,0 +1,12 @@
+[
+  ["one edit", "Rename the button", "trivial", [], "haiku", "medium"],
+  ["writing", "Summarize the changelog.", "hard", [], "sonnet", "medium"],
+  ["debug", "Trace intermittent retries across workers", "hard", [], "opus", "medium"],
+  ["architecture", "Redesign the whole scheduler", "extreme", [], "fable", "medium"],
+  ["research", "Compare three protocols and prove convergence", "extreme", ["fable"], "opus", "medium"],
+  ["quota", "Fix a test", "standard", ["sonnet"], "haiku", "medium"],
+  ["risk", "Explain production database corruption.", "trivial", [], "opus", "medium"],
+  ["risk blocked", "Stop data loss", "hard", ["opus"], null, null],
+  ["provider pin", "!gemini Review a diagram", "hard", [], "gemini", "medium"],
+  ["effort pin", "!opus high Trace a race condition", "standard", ["opus"], "opus", "high"]
+]

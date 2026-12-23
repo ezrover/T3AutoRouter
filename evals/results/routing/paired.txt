@@ -1,0 +1,20 @@
+sonnet-medium sonnet-high {'n': 54, 'both': 53, 'rescued': 0, 'lost': 0, 'neither': 1}
+sonnet-medium astra-medium {'n': 54, 'both': 52, 'rescued': 1, 'lost': 1, 'neither': 0}
+sonnet-medium gemini-medium {'n': 54, 'both': 53, 'rescued': 1, 'lost': 0, 'neither': 0}
+astra-medium astra-high {'n': 54, 'both': 53, 'rescued': 0, 'lost': 0, 'neither': 1}
+astra-medium sonnet-medium {'n': 54, 'both': 52, 'rescued': 1, 'lost': 1, 'neither': 0}
+astra-medium gemini-medium {'n': 54, 'both': 53, 'rescued': 1, 'lost': 0, 'neither': 0}
+opus-medium opus-high {'n': 54, 'both': 53, 'rescued': 0, 'lost': 0, 'neither': 1}
+opus-medium sonnet-medium {'n': 54, 'both': 52, 'rescued': 1, 'lost': 1, 'neither': 0}
+opus-medium astra-medium {'n': 54, 'both': 53, 'rescued': 0, 'lost': 0, 'neither': 1}
+opus-medium gemini-medium {'n': 54, 'both': 53, 'rescued': 1, 'lost': 0, 'neither': 0}
+gemini-medium gemini-high {'n': 54, 'both': 54, 'rescued': 0, 'lost': 0, 'neither': 0}
+gemini-medium sonnet-medium {'n': 54, 'both': 53, 'rescued': 0, 'lost': 1, 'neither': 0}
+gemini-medium astra-medium {'n': 54, 'both': 53, 'rescued': 0, 'lost': 1, 'neither': 0}
+fable-medium fable-high {'n': 0, 'both': 0, 'rescued': 0, 'lost': 0, 'neither': 0}
+fable-medium sonnet-medium {'n': 0, 'both': 0, 'rescued': 0, 'lost': 0, 'neither': 0}
+fable-medium astra-medium {'n': 0, 'both': 0, 'rescued': 0, 'lost': 0, 'neither': 0}
+fable-medium gemini-medium {'n': 0, 'both': 0, 'rescued': 0, 'lost': 0, 'neither': 0}
+mistralai/Mixtral-8x7B-Instruct-v0.1 gpt-4-1106-preview {'n': 1319, 'both': 747, 'rescued': 383, 'lost': 95, 'neither': 94}
+Composite CF0/EF0.4 240 / 339 tasks with priced usage 339
+GPT-6 Astra baseline 243 / 339 tasks with priced usage 331

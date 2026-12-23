@@ -1,0 +1,14 @@
+{
+ "b01_median": "trivial",
+ "b02_chunk": "trivial",
+ "b03_duration": "trivial",
+ "b04_roman": "standard",
+ "b05_semver": "standard",
+ "b06_intervals": "standard",
+ "b07_ttl_cache": "hard",
+ "b08_invoice_money": "hard",
+ "b09_scheduler": "hard",
+ "b10_mini_sql": "extreme",
+ "b11_json_positions": "extreme",
+ "b12_text_justify": "extreme"
+}

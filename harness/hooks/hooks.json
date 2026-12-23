@@ -1,0 +1,6 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python3 \"$HARNESS_HOOKS/route.py\"", "timeout": 120}]}],
+    "PreToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "python3 \"$HARNESS_HOOKS/deny.py\""}]}]
+  }
+}

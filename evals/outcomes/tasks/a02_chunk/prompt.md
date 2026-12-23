@@ -1,0 +1,1 @@
+`chunk(items, size)` in `batching.py` is supposed to split a list into consecutive groups of `size`, with a shorter final group if needed. Right now the last short group is silently dropped, so `chunk([1,2,3,4,5], 2)` loses the `5`. Please fix it.

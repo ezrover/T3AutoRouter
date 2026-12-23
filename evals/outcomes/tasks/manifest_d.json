@@ -1,0 +1,12 @@
+{
+  "d01_feed_cursor": "hard",
+  "d02_local_buckets": "hard",
+  "d03_template_alias": "hard",
+  "d04_stock_rollback": "hard",
+  "d05_byte_quota": "hard",
+  "d06_slug_registry": "hard",
+  "d07_reactive_sheet": "hard",
+  "d08_retry_layers": "extreme",
+  "d09_undo_runs": "hard",
+  "d10_semver_resolve": "extreme"
+}

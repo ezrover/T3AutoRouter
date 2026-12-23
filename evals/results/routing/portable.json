@@ -1,0 +1,12 @@
+{
+  "platform": "macOS x86_64",
+  "engine": "llama.cpp b13435 CPU",
+  "model": "Qwen3-Embedding-0.6B-Q8_0.gguf",
+  "gguf_sha256": "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+  "head_sha256": "fcf100c51ee17f837bc349a664a2b6fd96dad4610b696719a27ba9a714c67a80",
+  "cli_sha256": "94d3734495966617a08267ddb20328f29c162e164799882c8382707a89dc1f9a",
+  "lifecycle": "4 concurrent starts, 1 engine, warm check, 2 stops, override and automatic restart passed",
+  "parity": {"sample": "eight shortest paired repository prompts", "mean_cosine": 0.99962, "min_cosine": 0.99943},
+  "external_server": "llama.cpp OpenAI-compatible loopback",
+  "provider_smoke": "real hook with Claude and T3 stand-ins"
+}

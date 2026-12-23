@@ -1,0 +1,1 @@
+Implement `chunk(items, size)` in `listutil.py`. It should split a list into consecutive sublists of at most `size` items (the last one may be shorter) and return them as a list of lists. Raise `ValueError` if `size` is less than 1.

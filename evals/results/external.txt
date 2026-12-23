@@ -1,0 +1,15 @@
+tamarillo fields: ['char_len', 'domain', 'generator', 'label', 'label_name', 'language', 'length_bucket', 'soft_target', 'source', 'split', 'stratum', 'text']
+  needs a strong model: 149/156 agree
+  small model is enough: 116/129 agree
+  overall 265/285
+autobench columns: ['prompt_id', 'source_run', 'source_iteration', 'question', 'ddc_domain', 'ddc_category', 'difficulty', 'has_context', 'register', 'intended_skill', 'topic']
+  a          n= 50 trivial=3 standard=3 hard=7 extreme=37
+  a difficult n= 49 trivial=1 standard=1 hard=9 extreme=38
+  a simple   n= 56 trivial=13 standard=4 hard=6 extreme=33
+  a very difficult n= 47 trivial=0 standard=0 hard=5 extreme=42
+  a very simple n= 50 trivial=34 standard=1 hard=4 extreme=11
+agentlans sample=300 rank correlation 0.41
+  trivial   n=203 mean difficulty 0.42
+  standard  n= 15 mean difficulty 0.39
+  hard      n= 14 mean difficulty 0.69
+  extreme   n= 68 mean difficulty 0.73

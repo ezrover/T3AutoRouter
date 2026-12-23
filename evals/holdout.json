@@ -1,0 +1,802 @@
+[
+ {
+  "prompt": "the migration file name has a typo, migraton -> migration, just rename it",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "convert 72F to celsius",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "what is the keyboard shortcut in chrome devtools to open the command menu? i used to know it and i keep forgetting, and googling it every time is getting annoying. i'm on a windows laptop at work if that matters, but i also use a mac at home sometimes",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "build a static type checker for our in house scripting language including generics and inference",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "add a loading skeleton to the dashboard cards while data fetches",
+  "tier": "standard"
+ },
+ {
+  "prompt": "why does p99 latency double every afternoon",
+  "tier": "hard"
+ },
+ {
+  "prompt": "we need to change the primary key of the events table from int to bigint without downtime, 4 billion rows",
+  "tier": "hard"
+ },
+ {
+  "prompt": "formally verify our crypto library",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "delete the empty file tmp.txt",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "add zod validation to the form",
+  "tier": "standard"
+ },
+ {
+  "prompt": "our oauth login works for google but sometimes loops back to the login page for microsoft accounts",
+  "tier": "hard"
+ },
+ {
+  "prompt": "we want a GitHub Action that on every push to main builds the docker image, tags it with the short commit sha and pushes it to ghcr.io. the Dockerfile is already in the root and works locally. we use the default GITHUB_TOKEN for auth. nothing fancy, just the standard build and push workflow please, thanks",
+  "tier": "standard"
+ },
+ {
+  "prompt": "add .DS_Store to gitignore",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "refactor this 300 line function into smaller ones, behaviour should stay identical, tests exist",
+  "tier": "standard"
+ },
+ {
+  "prompt": "write a SQL query that gives monthly revenue per customer for 2025 from the orders table",
+  "tier": "standard"
+ },
+ {
+  "prompt": "what port does postgres use",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "our docs site is built with mkdocs and currently gets deployed by me manually running mkdocs gh-deploy from my laptop. I'd like that to happen automatically whenever someone merges into main. Can you add the workflow file for it and tell me which repo settings I need to change for pages to serve from the gh-pages branch",
+  "tier": "standard"
+ },
+ {
+  "prompt": "users occasionally see other users' data",
+  "tier": "hard"
+ },
+ {
+  "prompt": "whats the npm command to list globally installed packages",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "We maintain a large open source numerical library in Fortran and C that dozens of scientific projects depend on. We want to rewrite it in Rust with identical numerical results to the last bit where possible, a C ABI for backwards compatibility, GPU backends, and a migration path for downstream users. Plan the multi year effort and start on the core.",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "kafka consumer lag keeps growing overnight",
+  "tier": "hard"
+ },
+ {
+  "prompt": "what's the shortcut to comment out a line in vscode on mac",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "figure out why our GPU training run diverges after ~40k steps, loss goes NaN, lr schedule looks normal",
+  "tier": "hard"
+ },
+ {
+  "prompt": "fix typo in README title",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "add a newline at the end of main.go, the linter keeps complaining about it",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "can you add a /health endpoint to the express server that returns 200 and the git sha",
+  "tier": "standard"
+ },
+ {
+  "prompt": "print hello world in rust, i want to see the syntax",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "our react app re-renders like crazy after the state refactor and typing in inputs lags, profiler shows nothing obvious",
+  "tier": "hard"
+ },
+ {
+  "prompt": "Design a formally verified file system for our embedded medical device: crash consistency guaranteed for every power loss point, wear leveling for the flash, a proof that metadata can never be corrupted, and documentation that would satisfy an FDA software review. Then implement it in C with the proofs checked in CI.",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "build a full figma clone",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "some webhooks get processed twice",
+  "tier": "hard"
+ },
+ {
+  "prompt": "design and implement a new storage engine for our database optimized for time series compression",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "after switching to http/2 some uploads hang at 99% forever, only through the corporate proxy",
+  "tier": "hard"
+ },
+ {
+  "prompt": "create an FPGA based trading system with sub microsecond tick to trade latency",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "We're a small studio and we want to write our own game engine for our next title instead of using Unity: ECS architecture, a renderer on top of Vulkan and Metal, physics integration, an editor with hot reload, asset pipeline, and console ports later. Can you help plan the whole thing and start building the core systems with me?",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "Our pricing service occasionally returns a stale price for a few seconds after an update, and some customers have been charged the old price. We have a redis cache in front, a postgres primary with two read replicas, and a CDN in front of the API. I don't know which layer is responsible. Help me find it and fix it properly.",
+  "tier": "hard"
+ },
+ {
+  "prompt": "write a complete operating system for our custom RISC-V board including drivers, filesystem and networking",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "Our university wants an online exam proctoring and grading system built in-house: question banks, randomized exams, auto grading for code submissions in sandboxes, plagiarism detection across years of submissions, accessibility accommodations, and integration with the student information system. It needs to scale to 30k students during finals week.",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "implement the forgot password flow: email a reset link with a token that expires in 1 hour",
+  "tier": "standard"
+ },
+ {
+  "prompt": "can you write me a one line shell command that counts how many lines are in the file data.csv? i know wc exists but i always forget the flag to only show lines and not the words and characters too. i'm on ubuntu if that makes any difference for the answer",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "so in our .env.example file theres a line DB_PASSWORD=changeme and our security guy says example files shouldnt suggest a real looking value, can you just replace it with DB_PASSWORD= (empty) and leave everything else in the file the way it is, thanks a lot",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "migrate 300 microservices from python 2 era frameworks to a modern stack over the next year, plan and execute",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "rename foo to bar in utils.py",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "I suspect our JWT validation has a hole. We accept tokens from two identity providers, and the code picks the verification key based on the 'kid' header, falling back to a default. I have a feeling someone could forge a token by playing with the header but I can't articulate exactly how. Can you review the auth middleware and tell me if it's exploitable?",
+  "tier": "hard"
+ },
+ {
+  "prompt": "in our package.json the 'description' field still says 'TODO add description' which looks really unprofessional on npm. can you change it to 'Tiny utility for formatting currency amounts' and not touch any of the other fields, the version or the scripts or anything like that. thank you",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "set up eslint + prettier for this TS project with the usual recommended configs",
+  "tier": "standard"
+ },
+ {
+  "prompt": "TypeError: Cannot read properties of undefined (reading 'map') at ProductList.jsx:23 -- products comes from an api call, fix pls",
+  "tier": "standard"
+ },
+ {
+  "prompt": "build a distributed kv store with raft",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "intermittent 502s from the load balancer",
+  "tier": "hard"
+ },
+ {
+  "prompt": "invoice totals drift by a cent",
+  "tier": "hard"
+ },
+ {
+  "prompt": "audit our refund endpoint, I think someone could refund more than they paid",
+  "tier": "hard"
+ },
+ {
+  "prompt": "write a full replacement for our payment processing system that supports 30 currencies and passes PCI audit",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "race condition somewhere in the job queue",
+  "tier": "hard"
+ },
+ {
+  "prompt": "We'd like to prove that our distributed transaction protocol preserves serializability under network partitions and node crashes. We have a rough spec in prose and an implementation in Go. I want a TLA+ model, model checking results, then a mechanized proof of the key invariants, and finally a way to check the implementation conforms to the model.",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "prove the scheduler is deadlock free",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "translate our 40 UI strings in en.json into german and french, keep the keys",
+  "tier": "standard"
+ },
+ {
+  "prompt": "Build a full EHR integration platform for hospitals: HL7 and FHIR ingestion, patient matching, consent management, audit trails, and HIPAA compliance across three cloud regions",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "add input validation to the signup form: email format, password min 12 chars, show inline errors",
+  "tier": "standard"
+ },
+ {
+  "prompt": "swap requests for httpx here",
+  "tier": "standard"
+ },
+ {
+  "prompt": "We store uploaded files on local disk right now and want to switch to S3. Write an upload helper using the AWS SDK v3 that puts the file in our bucket under a uuid key, returns a presigned GET url valid for 15 minutes, and update the two places in routes/files.js that currently write to disk. Credentials come from the usual env vars.",
+  "tier": "standard"
+ },
+ {
+  "prompt": "train a code model from scratch",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "I'm preparing a 20 minute talk for a local meetup about why our team moved from REST to GraphQL. Can you draft an outline with maybe 8 sections, some talking points under each, and a couple of slides worth of concrete before/after code examples? Audience is mid-level web developers, casual tone, a bit of humor is welcome.",
+  "tier": "standard"
+ },
+ {
+  "prompt": "port linux to our new ISA",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "ok so this is probably dumb but my manager asked me to change the wording on the checkout page. the button currently says 'Submit Payment' and she wants it to say 'Pay Now' instead. it's in src/components/Checkout.tsx i think, just the label text, nothing else needs to change at all",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "write unit tests for parseDate",
+  "tier": "standard"
+ },
+ {
+  "prompt": "the unit tests for our date utility are failing since daylight saving changed, error is: expected '2026-03-29T02:30' got '2026-03-29T03:30'. the function is addHours in utils/date.ts and it uses local time. we want it to work in UTC instead. please fix it and update the tests so they don't depend on the machine timezone",
+  "tier": "standard"
+ },
+ {
+  "prompt": "build an os kernel from scratch",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "deploy command for vercel again?",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "memory leak in prod, no idea why",
+  "tier": "hard"
+ },
+ {
+  "prompt": "write a python script that reads all the csvs in /data and merges them into one parquet file",
+  "tier": "standard"
+ },
+ {
+  "prompt": "add pagination to the /users endpoint",
+  "tier": "standard"
+ },
+ {
+  "prompt": "implement a real time collaborative code editor like google docs but for code, with LSP support",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "There's something odd with our A/B testing results: variant B shows a 12% lift in conversion but the revenue numbers for the same period don't move at all. The experiment ran for three weeks with what we think was proper randomization by user id. I want to find out if the test is broken, the metric is wrong, or the effect is real.",
+  "tier": "hard"
+ },
+ {
+  "prompt": "add a rate limiter to the login route, 5 attempts per minute per IP",
+  "tier": "standard"
+ },
+ {
+  "prompt": "remove the console.log on line 42 of app.js, forgot it there",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "Our nightly backup to S3 reports success every night, but when I tried a test restore last week the archive was truncated. I don't know how long this has been happening or whether any of the older backups are usable. Can you help me figure out what's going on with the pipeline and how to verify which backups are actually good?",
+  "tier": "hard"
+ },
+ {
+  "prompt": "my landing page scores 54 on lighthouse mobile performance, mostly because of a 2MB hero image and render blocking google fonts. can you fix those two things, serve responsive images with srcset and preload the font or self host it, and tell me roughly what score I should expect after these changes are in",
+  "tier": "standard"
+ },
+ {
+  "prompt": "Our goal this year is to build an internal data platform from scratch: ingestion from ~80 sources, a lakehouse on object storage, a transformation layer, data quality checks, lineage, a semantic metrics layer, and self-serve BI. There is no existing platform; currently everyone just queries production replicas. Please help design, sequence and build it.",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "can you figure out why our docker image works on intel macs but crashes on the arm build servers",
+  "tier": "hard"
+ },
+ {
+  "prompt": "hey can you tell me what the difference is between == and === in javascript, i always mix them up and my code review keeps getting comments about it. just a short explanation and maybe one example of each would be great, i dont need a big essay or anything like that",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "add retry with backoff to fetchJson",
+  "tier": "standard"
+ },
+ {
+  "prompt": "delete the unused import on line 3",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "cache hit rate fell off a cliff",
+  "tier": "hard"
+ },
+ {
+  "prompt": "there's a commented out block of old code at the bottom of utils/math.js, like 15 lines, starting with // OLD IMPLEMENTATION. it's dead, nobody needs it, git history has it anyway. can you delete that commented block and leave the rest of the file exactly how it is right now",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "the ios app crashes on launch for about 2% of users after the last release, crashlytics stack is all system frames",
+  "tier": "hard"
+ },
+ {
+  "prompt": "the search results ranking got noticeably worse after we upgraded elasticsearch and nobody can say what changed",
+  "tier": "hard"
+ },
+ {
+  "prompt": "design a research study and build the tooling to measure whether AI pair programming changes defect rates across our 400 engineers",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "Our city transit agency needs a real-time passenger information system: ingest GPS from 1,200 buses, predict arrival times with machine learning, publish GTFS-realtime, power displays at 3,000 stops and a mobile app, and keep working when parts of the network fail. We're starting from nothing, can you architect it and build the core services?",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "I'm writing a birthday card for my coworker who is a backend developer and I want a short nerdy pun about databases or servers to put inside. Nothing mean, just something cute that will make her laugh at the office party on friday. Give me like three options to pick from.",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "how do i exit vim",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "the nightly ETL job silently produced 30% fewer rows since tuesday, no errors anywhere",
+  "tier": "hard"
+ },
+ {
+  "prompt": "Our company wants to replace the third-party identity provider with our own in-house system. That means password and passkey login, MFA, SSO with SAML and OIDC for enterprise customers, SCIM provisioning, account recovery, and migrating 4 million existing users without forcing resets. I need an architecture, a phased plan, and then the implementation.",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "Can you write a migration and model changes to add a soft delete to our Post model in Rails? Add a deleted_at timestamp, a default scope that hides deleted posts, a method to restore, and update the destroy action in the controller to soft delete instead. There are existing request specs you can extend for this behaviour.",
+  "tier": "standard"
+ },
+ {
+  "prompt": "make the orders table sortable",
+  "tier": "standard"
+ },
+ {
+  "prompt": "move the whole platform from aws to gcp",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "reimplement git with CRDT merging",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "capitalize 'payment' in the button label",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "convert this class component to hooks",
+  "tier": "standard"
+ },
+ {
+  "prompt": "build an end to end autonomous drone delivery stack: path planning, obstacle avoidance, fleet management and a regulator friendly audit log",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "So we have a monorepo with about 40 packages and somewhere along the way a transitive dependency started pulling two copies of react into the bundle, which breaks hooks with 'invalid hook call' only in the storybook build, not in the app. pnpm why output is huge and confusing. Can you track down where it comes from and fix it without breaking the other packages?",
+  "tier": "hard"
+ },
+ {
+  "prompt": "design and implement a new version of our trading platform's matching engine. it has to handle 2M orders per second, deterministic replay from the event log, failover to a hot standby with no lost orders, and exchange regulation compliant audit records. existing engine is a 15 year old c++ codebase no one fully understands anymore",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "Our deploy script prints 'Deploying to prodution...' with a typo in production, which is embarrassing when we screen share during the release meeting. It's on line 12 of scripts/deploy.sh. Please fix the spelling of that word and don't change any of the actual commands in the script, just the echo text.",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "hey so the product team wants an 'export to PDF' button on the invoice page. we already render the invoice as html in invoice.tsx. I was thinking we use something like react-pdf or just print css with window.print, whatever is simplest and looks decent. can you implement it and make sure the totals and the logo show up correctly",
+  "tier": "standard"
+ },
+ {
+  "prompt": "write a C compiler in rust",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "there's a file called old_backup_DELETE_ME.txt sitting in the root of the repo that someone committed by accident years ago, it's just a text file with lorem ipsum in it, nothing references it, can you delete it from the working tree so i can commit the removal myself later",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "segfault only on release builds",
+  "tier": "hard"
+ },
+ {
+  "prompt": "take our single tenant saas and make it multi tenant with per customer data isolation, billing, and region pinning",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "add stripe checkout for the single $9 plan, we already have the api keys in env",
+  "tier": "standard"
+ },
+ {
+  "prompt": "our login page needs a 'show password' eye icon toggle, react + tailwind",
+  "tier": "standard"
+ },
+ {
+  "prompt": "Our Vue app has a form for editing a user profile with about 10 fields. Currently each field has its own watcher and the code is a mess. Could you refactor it to use a single reactive form object with a computed 'isDirty' flag and a save button that's disabled until something changes? Keep the existing API call as-is, just clean up the component.",
+  "tier": "standard"
+ },
+ {
+  "prompt": "FATAL: remaining connection slots are reserved for non-replication superuser connections -- happens every few days, pool size looks fine??",
+  "tier": "hard"
+ },
+ {
+  "prompt": "I have a Django model called Article with title, body, and published_at. I need a REST endpoint that lists published articles newest first, with filtering by a tag query param, using DRF. There's already a serializer for Article in serializers.py. Please add the view, the url route and a couple of tests that check filtering and ordering work.",
+  "tier": "standard"
+ },
+ {
+  "prompt": "bump version to 2.3.1",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "I want to reproduce the main results of three recent papers on sparse mixture of experts training, then design and run our own ablations to see whether the routing improvements hold at our scale, and write a technical report. We have a cluster of 64 GPUs for two months. Plan the experiments, build the training code and track everything.",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "the mobile app's offline sync sometimes duplicates notes or resurrects deleted ones after reconnecting",
+  "tier": "hard"
+ },
+ {
+  "prompt": "how many seconds are in a week? need it for a constant",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "my teacher wants the variable names in our python homework to use snake_case instead of camelCase. there are only three of them in the file: totalScore, studentName and maxPoints. can you rename those to snake case everywhere they appear in hw3.py? it's a short file, maybe 20 lines",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "Need a small script for our marketing team: it should read a CSV export from Mailchimp, drop rows where the email bounced, dedupe by email ignoring case, and write a clean CSV with just name and email columns. They'll run it on Windows, so please make it plain Python with no extra packages and include instructions for running it.",
+  "tier": "standard"
+ },
+ {
+  "prompt": "give me the regex for a 5 digit US zip code",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "add a dark mode toggle",
+  "tier": "standard"
+ },
+ {
+  "prompt": "write a bash script that backs up ~/Documents to my external drive every night with rsync, keep the last 7",
+  "tier": "standard"
+ },
+ {
+  "prompt": "design a new consensus protocol",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "i'm a phd student and my thesis is basically: can we automatically repair concurrency bugs in large java codebases using static analysis plus llms. i need help designing the approach, building the tool, assembling a benchmark of real bugs from open source projects, running experiments, and writing up the results for a top conference submission next year",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "convert this callback-heavy node module to async/await",
+  "tier": "standard"
+ },
+ {
+  "prompt": "write a JIT for our DSL",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "rewrite our 2 million line COBOL banking core in java without changing any observable behaviour",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "We want to make our mobile banking app fully offline-capable: users should be able to view balances, queue transfers, and sync safely when back online, with conflict resolution that never double spends, end to end encryption of local data, and auditability for regulators. This touches the app, the API gateway, the ledger and the fraud system.",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "My spreadsheet has a column of full names like 'Smith, John A.' and I need to split them into first name, middle initial and last name columns. Some people don't have a middle initial. Can you write me the Google Sheets formulas or a little Apps Script to do this for about 2000 rows? Either approach is fine.",
+  "tier": "standard"
+ },
+ {
+  "prompt": "Uncaught RangeError: Maximum call stack size exceeded -- only in safari, only when the user has more than ~500 items",
+  "tier": "hard"
+ },
+ {
+  "prompt": "I inherited a legacy PHP app with no tests and the client says that sometimes when two staff members edit the same booking at once, one of the edits just disappears. There's no locking anywhere that I can see. I need to understand all the places bookings get written and come up with a fix that doesn't require rewriting the whole thing.",
+  "tier": "hard"
+ },
+ {
+  "prompt": "what does HTTP 418 mean lol someone put it in our api",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "add csv export to reports page",
+  "tier": "standard"
+ },
+ {
+  "prompt": "split our monolith into microservices",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "write a migration adding users.last_login",
+  "tier": "standard"
+ },
+ {
+  "prompt": "add caching to getProduct with redis, 5 min ttl, invalidate on update",
+  "tier": "standard"
+ },
+ {
+  "prompt": "we need a simple admin page where staff can search customers by email and reset their password, sending them the standard reset email we already have a function for (sendResetEmail). only users with role=admin should see it. stack is next.js app router with next-auth. add the page, the server action and a check for the role please",
+  "tier": "standard"
+ },
+ {
+  "prompt": "customers in australia report their orders show the wrong day on the receipt, but only some of them",
+  "tier": "hard"
+ },
+ {
+  "prompt": "python process RSS grows ~200MB/hour, gc.collect doesnt help, uses numpy and a C extension",
+  "tier": "hard"
+ },
+ {
+  "prompt": "upgrade the project from react 17 to 18 and fix whatever breaks in the tests",
+  "tier": "standard"
+ },
+ {
+  "prompt": "recurring events off by one hour sometimes",
+  "tier": "hard"
+ },
+ {
+  "prompt": "We're seeing a weird thing where our Go service's latency spikes every 2 minutes like clockwork. CPU is low, GC pauses look small in the traces, network seems fine. It started roughly when we moved to the new kubernetes cluster but other services there don't show it. I'd like help forming hypotheses and actually narrowing this down with real measurements.",
+  "tier": "hard"
+ },
+ {
+  "prompt": "two services disagree on account balances and finance wants to know which one is right",
+  "tier": "hard"
+ },
+ {
+  "prompt": "dockerize this flask app",
+  "tier": "standard"
+ },
+ {
+  "prompt": "create a self hosted alternative to datadog: metrics, logs, traces, alerting, dashboards",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "design a programming language for smart contracts where reentrancy bugs are impossible by construction, with compiler",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "whats the difference between let and const in js, one line answer pls",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "our embedded firmware on the stm32 occasionally resets in the field, watchdog reset flag is set, but we can't reproduce on the bench. it only seems to happen on units installed outdoors in winter. we have a uart log buffer that survives reset but it's usually empty. I need help figuring out a strategy to catch this and then fix it",
+  "tier": "hard"
+ },
+ {
+  "prompt": "Build me a robotics software stack for a warehouse picking arm: perception with depth cameras to detect items in bins, grasp planning, motion planning with collision avoidance, a task layer that integrates with our warehouse management system, and a simulation environment so we can test everything before it touches real hardware.",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "i have this go http handler that reads a json body, does some validation and inserts into postgres. right now errors are just returned as plain strings with status 500 for everything. can you make it return proper json errors with 400 for validation problems, 409 for duplicate key, and 500 otherwise, and add table driven tests for those",
+  "tier": "standard"
+ },
+ {
+  "prompt": "I need the hex color code for a nice medium gray, something not too dark and not too light, for the placeholder text in the search box on our website. Just give me one value that looks standard, like what most sites use. It's purely cosmetic so don't overthink it at all please.",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "rewrite the game engine on vulkan",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "Hey, weird one. Our websocket chat server handles 20k connections fine in load tests, but in production it starts dropping messages at around 8k users, and only for users connected to certain pods. Redis pub/sub is in the middle. Metrics look normal-ish. Can you help me reason through where messages could be lost and set up a way to prove it?",
+  "tier": "hard"
+ },
+ {
+  "prompt": "make the heading in index.html say Welcome instead of Hello",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "the readme says to run 'npm instal' with one L in the setup section. new hires keep copy pasting it and getting confused. fix that please, and if the same typo shows up anywhere else in the readme fix it there too, but I doubt it does because it's a pretty short readme file",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "Our compile times on the C++ codebase went from 6 minutes to 25 minutes over the past quarter and nobody did anything obviously wrong. There are around 3000 translation units and heavy template usage. I want to know which headers or changes are responsible and get it back down without a giant refactor that will block everyone's feature work for weeks.",
+  "tier": "hard"
+ },
+ {
+  "prompt": "write a cron job that deletes sessions older than 30 days from the sessions table",
+  "tier": "standard"
+ },
+ {
+  "prompt": "our terraform state seems to be out of sync with what's actually in the aws account — plan wants to recreate the production RDS instance and a couple of security groups, which is obviously terrifying. someone may have changed stuff in the console months ago. help me figure out the safe way to reconcile this without destroying anything",
+  "tier": "hard"
+ },
+ {
+  "prompt": "Is JSON allowed to have trailing commas or no",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "Security asked us to make sure no personal data ends up in our application logs. We have about 60 services in three languages, structured logging in some, printf style in others, and a log shipper that forwards everything to Datadog. I need a plan and an implementation that actually catches emails, phone numbers and tokens without destroying the usefulness of the logs.",
+  "tier": "hard"
+ },
+ {
+  "prompt": "Hi! I'm pretty new to all of this so sorry if it's a silly question. I keep seeing people write 'git status' in tutorials and I was wondering what it actually shows you? Like is it safe to run, or does it change anything in my project? Just want to understand before I try it.",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "I want to build my own version of Kubernetes, simplified but real: a scheduler, a container runtime integration, service discovery, rolling deploys, and a declarative API with a reconciliation loop. Not a toy, something our team of five could actually run our internal workloads on. Help me design it and then build it piece by piece over the coming months.",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "make the navbar collapse into a hamburger menu below 768px",
+  "tier": "standard"
+ },
+ {
+  "prompt": "what year did python 3 come out",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "we switched our message queue from rabbitmq to sqs last month and since then a small number of orders get stuck in 'processing' forever. there's no error, the message just seems to vanish. visibility timeout is 30s and some handlers take longer sometimes. not sure if that's it or if it's our idempotency logic or something else, can you dig in",
+  "tier": "hard"
+ },
+ {
+  "prompt": "whats 2^32",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "add password strength meter to signup",
+  "tier": "standard"
+ },
+ {
+  "prompt": "Can you help me design and build a peer-to-peer encrypted messaging app with forward secrecy, multi-device support, group chats with hundreds of members, offline delivery through relays, and no central server that can read metadata? I'd like a protocol spec, a security analysis of the design, and working clients for desktop and android.",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "so the plan is to replace our whole frontend, which is like 400k lines of angularjs, with react, while the product keeps shipping features every week. we need a strangler approach, shared state between old and new, routing, design system, test strategy, and a way to measure progress. it's going to take the whole team a year, I need you on it with me throughout",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "prove in Coq that our sorting network implementation is correct for all input sizes up to 64",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "My regex based input sanitizer for our comment system is getting bypassed — someone posted a comment that executed script in other users' browsers. I already patched the specific payload but I don't trust the whole approach. Can you look at how comments are stored and rendered across the web and email notification paths and close this properly?",
+  "tier": "hard"
+ },
+ {
+  "prompt": "build a search engine for our 50TB document archive with semantic + keyword ranking and access control",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "write a complete compiler for a subset of typescript that targets webassembly. it should have a proper parser, type checking with structural types and generics, an IR with optimization passes, garbage collection, and a test suite that runs against the official conformance tests for the subset we support. this is a long project, let's go step by step",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "build a web browser engine",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "implement a SQL database from scratch",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "debounce the search input",
+  "tier": "standard"
+ },
+ {
+  "prompt": "set the default timeout in config.yaml from 30 to 60",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "I'm building a bookkeeping feature where users import bank CSVs from 15 different banks. Each bank formats dates, amounts, and debit/credit signs differently, and some are ambiguous (is 01/02 January or February?). If we get this wrong, people's books are silently off. How should I design the parser and detection so mistakes are caught instead of quietly imported?",
+  "tier": "hard"
+ },
+ {
+  "prompt": "can you change the color of the submit button to blue, hex #1e40af",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "deadlock under load, logs attached",
+  "tier": "hard"
+ },
+ {
+  "prompt": "The React Native app's memory climbs steadily when users scroll through the photo feed and eventually Android kills it. We use FlatList with fast-image, and we already set removeClippedSubviews and windowSize. iOS is fine. I've spent two days on this and tried the usual suggestions from github issues. Please help me actually find what's retaining the images.",
+  "tier": "hard"
+ },
+ {
+  "prompt": "in python how do i get the length of a list again",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "deploy the static site to netlify",
+  "tier": "standard"
+ },
+ {
+  "prompt": "add a comment above the main function saying what it does",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "rotate the leaked AWS keys safely",
+  "tier": "hard"
+ },
+ {
+  "prompt": "build got 3x slower, nobody knows why",
+  "tier": "hard"
+ },
+ {
+  "prompt": "translate 'thank you for your payment' into spanish for the receipt email",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "spell check: recieve, seperate, definately",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "run pytest in github actions",
+  "tier": "standard"
+ },
+ {
+  "prompt": "multi-tenant postgres with row level security, some queries are skipping the policy and I can't see how",
+  "tier": "hard"
+ },
+ {
+  "prompt": "what does chmod 755 mean",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "Since we upgraded the ORM from version 4 to 5, some reports run orders of magnitude slower but only for certain customers with big accounts. The generated SQL looks similar at a glance. I'd like to understand what changed in query generation and fix the regression without pinning the old version forever, since we need the security patches.",
+  "tier": "hard"
+ },
+ {
+  "prompt": "Write a Python CLI with argparse that takes a folder of images, resizes each one to max 1600px on the long side keeping aspect ratio, converts them to webp at quality 80 and writes them into an output folder. It should skip files that are already converted and print a summary at the end. Pillow is fine as a dependency.",
+  "tier": "standard"
+ },
+ {
+  "prompt": "update the copyright year in the footer to 2026",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "so our analytics numbers in the dashboard dont match what the finance team gets from the raw warehouse tables, its off by like 3-7% depending on the week and it's not consistent in direction. there's dbt models, a looker layer, and some python preprocessing in airflow. i need to find where the divergence comes from and which number is correct",
+  "tier": "hard"
+ },
+ {
+  "prompt": "rename the 'password' label on the login form to 'Password' with a capital P",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "sort alphabetically: pear, apple, fig",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "design and build a multiplayer game server that supports 10k concurrent players with rollback netcode and anti-cheat",
+  "tier": "extreme"
+ },
+ {
+  "prompt": "tests pass locally, fail randomly in CI",
+  "tier": "hard"
+ },
+ {
+  "prompt": "quick one, the docs page has a broken link to the old wiki. the url is https://wiki.oldcorp.io/setup and it should point to https://docs.newcorp.io/setup now. it only appears once in docs/getting-started.md as far as i know. can you swap it out for me please",
+  "tier": "trivial"
+ },
+ {
+  "prompt": "write a cover letter for a junior frontend role using my resume below, keep it under 300 words",
+  "tier": "standard"
+ }
+]

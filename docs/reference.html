@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical reference | T3AutoRouter</title>
+<meta name="description" content="CLI, files, hooks and environment variables.">
+<meta property="og:title" content="Technical reference | T3AutoRouter">
+<meta property="og:description" content="CLI, files, hooks and environment variables.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3AutoRouter</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a class="cta" href="how-it-works.html">How it works</a>
+  <a href="https://github.com/ezrover/T3AutoRouter">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="customize.html">Customize</a><h2>Reference</h2><a href="reference.html" aria-current="page">Technical reference</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="outcomes.html">Outcome study</a><a href="training.html">Training a router</a><a href="specs.html">Specs</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="harnessify.html">The harness builder</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="technical-reference">Technical reference</h1>
+<h2 id="command-line">Command line</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Installed CLI</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>t3-router --router-engine start</code></td>
+<td>Warm up local inference once. Concurrent starts share one
+launch.</td>
+</tr>
+<tr>
+<td><code>t3-router --router-engine status</code></td>
+<td>Report the active selection and local readiness without starting
+inference.</td>
+</tr>
+<tr>
+<td><code>t3-router --router-engine stop</code></td>
+<td>Release the managed local process for the selected cache and port,
+even in external mode.</td>
+</tr>
+<tr>
+<td><code>t3-router --router-engine local</code></td>
+<td>Select local inference. The next automatic request starts or reuses
+it.</td>
+</tr>
+<tr>
+<td><code>t3-router --router-engine URL MODEL_ID</code></td>
+<td>Check and save a loopback embeddings endpoint.</td>
+</tr>
+<tr>
+<td><code>t3-router --router-check [--json] "task"</code></td>
+<td>Preview a decision without creating a T3 thread. Add
+<code>--json</code> for structured output.</td>
+</tr>
+<tr>
+<td><code>t3-router --router-acp</code> /
+<code>t3-router-acp</code></td>
+<td>Run the native Local ACP JSON-RPC server over stdio for T3 Code's
+ACP Registry (Local command) provider.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The source script also supports the following options.</p>
+<pre><code>python3 harness/skill/t3-router/t3route.py [--project DIR] [--dry-run] PROMPT</code></pre>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PROMPT</code></td>
+<td>The task, or <code>-</code> to read it from standard input.</td>
+</tr>
+<tr>
+<td><code>--project DIR</code></td>
+<td>Project the thread starts in (default: current folder).</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td>Show the choice without starting a T3 thread. Automatic routing may
+start the local model server.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="decision-order">Decision order</h2>
+<ol type="1">
+<li>A leading T3 Code notice line is removed.</li>
+<li>An override (<code>!name [effort]</code>) wins.</li>
+<li>The hybrid scores the embedding and log character count. Above 6,000
+characters it embeds the first 4,000 and last 2,000 while retaining the
+full length.</li>
+<li>If the classifier cannot run, the tier is
+<code>standard</code>.</li>
+<li>For a short request to explain or look up one thing, the router can
+lower <code>hard</code> or <code>extreme</code> to
+<code>standard</code>. This check skips requests with risk words and
+leaves lower tiers alone.</li>
+<li>A risk word raises the tier to at least <code>hard</code>.</li>
+</ol>
+<h2 id="hooks">Hooks</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Hook</th>
+<th>File</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UserPromptSubmit</code></td>
+<td><code>harness/hooks/route.py</code></td>
+<td>Routes, starts the thread and blocks the message with the report.
+Timeout 120 seconds.</td>
+</tr>
+<tr>
+<td><code>PreToolUse</code></td>
+<td><code>harness/hooks/deny.py</code></td>
+<td>Denies every tool.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="environment-variables">Environment variables</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T3_ROUTER_CACHE</code></td>
+<td><code>~/.cache/t3-router</code></td>
+<td>Model, fitted weights, server log and per-chat state.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_LOG_DIR</code></td>
+<td><code>&lt;cache&gt;/logs</code></td>
+<td>Daily activity logs, one <code>YYYY-MM-DD.jsonl</code> per day: each
+prompt, the router's reasoning, each <code>t3</code> call, the started
+thread, its final messages and outcome. They hold your prompts, so keep
+them out of any repository.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_LOG</code></td>
+<td>on</td>
+<td>Set to <code>off</code> to stop writing the daily log.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_LOG_DAYS</code></td>
+<td><code>90</code></td>
+<td>Days of logs <code>t3route.py --collect</code> keeps.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_PORT</code></td>
+<td><code>8770</code> bundled, <code>8767</code> for 0.6B,
+<code>8768</code> for 4B</td>
+<td>Local port for <code>llama-server</code>.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_MODEL</code></td>
+<td><code>0.6B</code></td>
+<td><code>4B</code> selects the legacy tier model.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_POLICY</code></td>
+<td><code>hybrid</code></td>
+<td><code>tiers</code> uses the example classifier with local
+inference.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_CODEX_MODEL</code></td>
+<td>unset</td>
+<td>Enable the GPT slot using this Codex model ID.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_LIVE_CAPABILITIES</code></td>
+<td>unset</td>
+<td>Set to <code>1</code> to query live T3 Code providers via
+<code>acp-mcp-call</code> outside ACP mode (ACP mode queries them
+automatically).</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_USE_T3_LIMITS</code></td>
+<td>unset</td>
+<td>Set to <code>1</code> (or set <code>"use_t3_limits": true</code> in
+<code>routes.json</code>) to read cached subscription limits from
+<code>t3 usage limits</code>.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_ALLOW_ANY_MODE</code></td>
+<td>unset</td>
+<td>Set to <code>1</code> to allow the ACP server to route from threads
+that are not in Full access.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_SELF_PROVIDER_ID</code></td>
+<td>unset</td>
+<td>Explicit provider instance ID for the router itself to exclude from
+live capability discovery.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_EMBED_URL</code></td>
+<td>saved engine</td>
+<td>Full loopback embeddings URL or <code>local</code>.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_EMBED_MODEL</code></td>
+<td>unset</td>
+<td>Model ID for the URL override.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_EMBED_KEY</code></td>
+<td>unset</td>
+<td>Optional bearer token for the external server.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_MODEL_FILE</code></td>
+<td>unset</td>
+<td>Path to your own GGUF embedding model. It gets its own port (8769)
+and its own fitted head. A server on that port running a different file
+is reported, never reused.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_POOLING</code></td>
+<td><code>last</code></td>
+<td>Pooling for that model: <code>last</code>, <code>mean</code> or
+<code>cls</code>.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_SERVER</code></td>
+<td>bundled, else <code>llama-server</code> on PATH</td>
+<td>Full path of the <code>llama-server</code> to start.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_STARTUP_LIMIT</code></td>
+<td><code>300</code></td>
+<td>Seconds a newly started server may take to answer before its helper
+ends it.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_HEALTH_INTERVAL</code></td>
+<td><code>5</code></td>
+<td>Seconds between the helper's health checks. Three missed checks in a
+row end the server.</td>
+</tr>
+<tr>
+<td><code>T3_ROUTER_T3</code></td>
+<td><code>t3</code></td>
+<td>The T3 command to run.</td>
+</tr>
+<tr>
+<td><code>AGENT_HARNESS_HOME</code></td>
+<td><code>~/.agent-harness</code></td>
+<td>Where the built file unpacks.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="model">Model</h2>
+<p><code>Qwen3-Embedding-0.6B-Q8_0.gguf</code> or
+<code>Qwen3-Embedding-4B-Q8_0.gguf</code> from <a
+href="https://huggingface.co/collections/Qwen/qwen3-embedding">Qwen on
+Hugging Face</a>, served on <code>127.0.0.1</code> only. Its log is
+<code>llama-server.log</code> in the cache folder.</p>
+<h2 id="repository-layout">Repository layout</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>harness/</code></td>
+<td>Instructions, skill and hooks that make up the router.</td>
+</tr>
+<tr>
+<td><code>vendor/harnessify/</code></td>
+<td>The builder that packs them into one file.</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>Unit tests for routing and the hook.</td>
+</tr>
+<tr>
+<td><code>evals/</code></td>
+<td>Scoring scripts and holdout prompts. <code>evals/outcomes/</code>
+holds the outcome study: tasks, runner, results.</td>
+</tr>
+<tr>
+<td><code>bench/</code></td>
+<td>Model comparison scripts and saved results.</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>This site, and the design notes.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The scripts in <code>bench/</code> ran from a scratch folder with
+downloaded models beside them. To rerun one, put the models it names in
+<code>bench/</code>.</p>
+</article>
+    <div class="pager"><a href="customize.html"><small>Previous</small>Customize</a><a class="next" href="models.html"><small>Next</small>Models and hardware</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="reference.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#command-line">Command line</a><a href="#decision-order">Decision order</a><a href="#hooks">Hooks</a><a href="#environment-variables">Environment variables</a><a href="#model">Model</a><a href="#repository-layout">Repository layout</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+line_total in billing.py uses floats and gives wrong cents, e.g. line_total("1.005", 1, "0") comes out as 1.0 instead of 1.01. Make it return a Decimal rounded half-up to 2 places. The signature stays line_total(unit_price: str, qty: int, tax_rate_percent: str); tax is applied to the whole line (unit_price * qty) and rounded once at the end.

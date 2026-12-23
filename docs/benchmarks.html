@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run the benchmarks | T3AutoRouter</title>
+<meta name="description" content="Repeat the model tests and analyse the results.">
+<meta property="og:title" content="Run the benchmarks | T3AutoRouter">
+<meta property="og:description" content="Repeat the model tests and analyse the results.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3AutoRouter</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a class="cta" href="how-it-works.html">How it works</a>
+  <a href="https://github.com/ezrover/T3AutoRouter">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="customize.html">Customize</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="outcomes.html">Outcome study</a><a href="training.html">Training a router</a><a href="specs.html">Specs</a><a href="benchmarks.html" aria-current="page">Run the benchmarks</a><a href="design.html">Design notes</a><a href="harnessify.html">The harness builder</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="run-the-benchmarks-on-your-computer">Run the benchmarks on your
+computer</h1>
+<p>This kit answers one question: on your hardware, does another
+embedding model or device classify prompts better or faster than the
+default? It changes nothing in the router.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>Python 3.9 or newer, <code>git</code> and <code>curl</code></li>
+<li><code>llama-server</code> from <a
+href="https://github.com/ggml-org/llama.cpp/releases">llama.cpp</a></li>
+<li>Free disk and memory for the models you pick</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Model (Q8)</th>
+<th>Download</th>
+<th>Memory used, measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.6B (default without a large GPU)</td>
+<td>0.6 GB</td>
+<td>1.4 GB on CPU</td>
+</tr>
+<tr>
+<td>4B</td>
+<td>4.3 GB</td>
+<td>5 GB on CPU, 8.6 GB on a GPU</td>
+</tr>
+<tr>
+<td>8B</td>
+<td>8.0 GB</td>
+<td>8 GB on CPU, 14 GB on a GPU</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="get-llama-server">Get llama-server</h2>
+<ul>
+<li><strong>macOS:</strong> <code>brew install llama.cpp</code></li>
+<li><strong>Windows and Linux:</strong> download a zip from the <a
+href="https://github.com/ggml-org/llama.cpp/releases">releases page</a>.
+The <code>vulkan</code> build runs on AMD, Intel and NVIDIA GPUs and
+also on the CPU. Pick a release at least a week old, and compare the
+file's SHA-256 with the digest GitHub shows next to it
+(<code>Get-FileHash file.zip</code> on Windows,
+<code>sha256sum file.zip</code> on Linux).</li>
+</ul>
+<h2 id="run-it">Run it</h2>
+<pre class="sh"><code>git clone https://github.com/ezrover/T3AutoRouter &amp;&amp; cd T3AutoRouter
+python3 evals/local/bench.py --label my-pc --public</code></pre>
+<p>On Windows use <code>python</code>, and point at the server you
+unzipped:</p>
+<pre class="powershell"><code>python evals/local/bench.py --label my-pc --public --server C:\path\to\llama-server.exe</code></pre>
+<p>By default this scores 0.6B and 4B, each on the CPU and the GPU. With
+<code>--public</code> it also checks each model once on public datasets,
+on the last device listed. Expect about half an hour for the default run
+on a fast laptop. Add <code>--models 0.6B 4B 8B</code> to include 8B, or
+<code>--devices cpu</code> to skip the GPU. The script downloads the
+official <a href="https://huggingface.co/Qwen">Qwen</a> files, checks
+their SHA-256, and starts its own server on <code>127.0.0.1:8791</code>.
+Models and logs go to <code>~/.cache/t3-router-bench</code>; delete that
+folder to reclaim the space.</p>
+<p>Name <code>--label</code> after the hardware, for example
+<code>m3-max-64gb</code>. Do not use your name or your computer's
+name.</p>
+<p>Each run keeps its own logs and fitted weights under
+<code>--work/cache</code>. If you request only a GPU and the server
+lists none, the benchmark stops before downloading any models.</p>
+<h2 id="analyse-your-results">Analyse your results</h2>
+<pre class="sh"><code>python3 evals/local/compare.py</code></pre>
+<p>prints every saved run, ours included. Read the columns in this
+order:</p>
+<ol type="1">
+<li><strong>Too low</strong> is the costly mistake: a <code>hard</code>
+or <code>extreme</code> prompt sent to a smaller model. A model that
+gains exact answers but sends more prompts too low is not an
+upgrade.</li>
+<li><strong>Exact</strong> is the share of 200 prompts given the
+labelled tier.</li>
+<li><strong>Median and p95 ms</strong> are what you wait before a thread
+starts.</li>
+<li><strong>RAM and GPU MB</strong> are held for as long as the server
+runs. GPU memory is recorded on Windows only.</li>
+</ol>
+<p>Then check whether a difference is more than chance:</p>
+<pre class="sh"><code>python3 evals/local/compare.py evals/local/results/my-pc/0.6B-cpu.json evals/local/results/my-pc/4B-gpu.json</code></pre>
+<p>The comparison lists every prompt that only one run got right and
+reports a p-value from an exact McNemar test. A p-value above 0.05
+leaves the difference uncertain.</p>
+<p>New runs save a checksum of <code>holdout.json</code>. The comparison
+stops if the file has changed. Older runs have no checksum, so the
+script warns that it can check only the row count and labels. Confirm
+that both runs used the same prompts in the same order before relying on
+the comparison.</p>
+<p>Before you trust a winner:</p>
+<ul>
+<li>You chose it by looking at this score, so the score flatters it a
+little. The <code>--public</code> numbers in each JSON file are a
+separate check: <code>overall</code> is agreement with a public
+strong-or-small dataset.</li>
+<li>Do not edit <code>evals/holdout.json</code> or tune
+<code>examples.json</code> against it.</li>
+<li>The labels come from one model and no person checked them. See <a
+href="accuracy.html">accuracy</a>.</li>
+</ul>
+<h2 id="our-results">Our results</h2>
+<p>One computer: Ryzen 9 7940HS, Radeon 780M, 64 GB (16 GB set aside for
+the GPU), Windows 11, llama.cpp b13023. The raw files are in <a
+href="https://github.com/ezrover/T3AutoRouter/tree/main/evals/local/results">results</a>.</p>
+<p><code>compare.py</code> shows the table. In short, 4B on the GPU beat
+the default on both the 200 prompts and the public set, and took about
+twice as long per prompt as the default on the CPU. 8B was no better
+than 4B. The llama.cpp ROCm build listed no device on this GPU, so use
+Vulkan.</p>
+<h2 id="use-a-model-that-won">Use a model that won</h2>
+<p>Set <code>T3_ROUTER_MODEL</code> to <code>0.6B</code> or
+<code>4B</code> where T3 Code starts the router. The router already
+picks 4B on a Vulkan GPU with 10 GB free.</p>
+<h2 id="share-your-results">Share your results</h2>
+<p>Open a pull request that adds your
+<code>evals/local/results/&lt;label&gt;/</code> folder. The files hold
+your CPU, GPU, RAM size, operating system and scores, and no user or
+computer name. Read them before you send them. Turn on the privacy check
+first:</p>
+<pre class="sh"><code>node scripts/privacy/privacy-gate.mjs --install-hooks</code></pre>
+<h2 id="if-something-fails">If something fails</h2>
+<ul>
+<li><strong>llama-server failed:</strong> read the
+<code>server.log</code> named in the message. Too little GPU memory is
+the usual cause; try a smaller model or <code>--devices cpu</code>.</li>
+<li><strong>Port already in use:</strong> pass
+<code>--port 8899</code>.</li>
+<li><strong>The public benchmark stops at agentlans.</strong> Install
+the <code>zstd</code> command and rerun the benchmark. A failed public
+check stops the run before it saves that result.</li>
+</ul>
+</article>
+    <div class="pager"><a href="specs.html"><small>Previous</small>Specs</a><a class="next" href="design.html"><small>Next</small>Design notes</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="benchmarks.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#what-you-need">What you need</a><a href="#get-llama-server">Get llama-server</a><a href="#run-it">Run it</a><a href="#analyse-your-results">Analyse your results</a><a href="#our-results">Our results</a><a href="#use-a-model-that-won">Use a model that won</a><a href="#share-your-results">Share your results</a><a href="#if-something-fails">If something fails</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

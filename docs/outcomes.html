@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outcome study | T3AutoRouter</title>
+<meta name="description" content="Twelve settings run on 54 graded tasks.">
+<meta property="og:title" content="Outcome study | T3AutoRouter">
+<meta property="og:description" content="Twelve settings run on 54 graded tasks.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3AutoRouter</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a class="cta" href="how-it-works.html">How it works</a>
+  <a href="https://github.com/ezrover/T3AutoRouter">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="customize.html">Customize</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="outcomes.html" aria-current="page">Outcome study</a><a href="training.html">Training a router</a><a href="specs.html">Specs</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="harnessify.html">The harness builder</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="which-model-and-effort-is-enough">Which model and effort is
+enough?</h1>
+<p>The router's tiers are opinions. This study measures outcomes: each
+task is run on each model and effort through T3 Code, and a hidden test
+says whether the result is right.</p>
+<pre class="sh"><code>python3 evals/outcomes/grid.py 3            # all settings, all tasks, three threads at a time (resumable)
+python3 evals/outcomes/grid.py 2 haiku-low,opus-medium a01_median
+python3 evals/outcomes/analyze.py           # the table below, from results.jsonl</code></pre>
+<p>It needs the <code>t3</code> command and a running T3 Code with the
+Claude, Codex and Antigravity providers signed in. Each run gets its own
+throwaway project, so a thread cannot see another run's files, and the
+project and its thread are deleted as soon as the result is graded. A
+run of the full grid takes several hours; the shell tool may stop it at
+a time limit, and rerunning the same command continues where it
+stopped.</p>
+<h2 id="what-is-here">What is here</h2>
+<ul>
+<li><code>tasks/&lt;id&gt;/</code>: <code>prompt.md</code> (the message
+sent), <code>files/</code> (starter project),
+<code>hidden_test.py</code> (grader, copied in only after the thread
+ends), <code>ref/</code> (a correct solution, proving the task is
+solvable). <code>tasks/manifest_*.json</code> gives each task's tier as
+its author judged it.</li>
+<li>72 tasks: 36 small and fully specified (batches a to c), 20
+multi-file bug and feature tasks (d, e), 10 harder tasks with rules in
+docstrings that cheap models often miss (f), and 6 large tasks of 4 or 5
+independent parts (g).
+<code>python3 evals/outcomes/check_tasks.py</code> proves each starter
+fails its hidden tests and each reference passes them. The hidden tests
+are in this repository, so this is a development set, not a sealed
+test.</li>
+<li><code>results.jsonl</code>: one row per run (task, setting, pass,
+seconds, exit status). Rows with <code>infra: true</code> are launch
+failures or timeouts and are not counted.</li>
+<li><code>analyze.py</code> leaves out <code>b08_invoice_money</code>
+and <code>e01_item_paging</code>: their prompts contradict or
+under-specify their tests (b08 expects <code>ValueError</code> for
+<code>1e2</code> and <code>1.</code>, which the prompt never defines;
+e01 says <code>{}</code> returns all items and also that
+<code>limit</code> defaults to 20).</li>
+</ul>
+<h2 id="result">Result</h2>
+<p>12 settings on 54 valid tasks, 647 of 648 cells graded
+(<code>a12_mini_regex</code> on <code>fable-high</code> timed out twice
+at 25 minutes).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Pass</th>
+<th>Mean seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gemini-high</td>
+<td>54/54</td>
+<td>208</td>
+</tr>
+<tr>
+<td>gemini-medium</td>
+<td>54/54</td>
+<td>125</td>
+</tr>
+<tr>
+<td>fable-high</td>
+<td>53/53</td>
+<td>156</td>
+</tr>
+<tr>
+<td>astra-high</td>
+<td>53/54</td>
+<td>103</td>
+</tr>
+<tr>
+<td>astra-medium</td>
+<td>53/54</td>
+<td>62</td>
+</tr>
+<tr>
+<td>opus-high</td>
+<td>53/54</td>
+<td>89</td>
+</tr>
+<tr>
+<td>opus-medium</td>
+<td>53/54</td>
+<td>50</td>
+</tr>
+<tr>
+<td>sonnet-high</td>
+<td>53/54</td>
+<td>65</td>
+</tr>
+<tr>
+<td>sonnet-medium</td>
+<td>53/54</td>
+<td>42</td>
+</tr>
+<tr>
+<td>haiku-low</td>
+<td>52/54</td>
+<td>46</td>
+</tr>
+<tr>
+<td>sol-medium</td>
+<td>52/54</td>
+<td>76</td>
+</tr>
+<tr>
+<td>haiku-medium</td>
+<td>51/54</td>
+<td>82</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The author-assigned tiers did not predict need.
+<code>haiku-low</code> passed all 9 trivial and all 14 extreme
+tasks.</li>
+<li>Only five tasks were failed by any setting:
+<code>a10_expr_eval</code> (1 setting), <code>c05_user_cache</code> (1),
+<code>c08_query_builder</code> (2), <code>c09_user_migration</code> (4),
+<code>d06_slug_registry</code> (5). c09 is borderline (it uses
+<code>None</code> emails the spec does not mention); d06 is valid, since
+the <code>registry.py</code> docstring fixes the expected value.</li>
+<li>Higher effort bought time, not passes: <code>opus-high</code> took
+89 s against 50 s for <code>opus-medium</code> with the same score;
+<code>gemini-high</code> took 208 s for the same score as
+<code>gemini-medium</code>.</li>
+</ul>
+<h2 id="choose-the-model-before-effort">Choose the model before
+effort</h2>
+<p>Run <code>python3 evals/outcomes/model_first.py</code> for paired
+outcomes. Pass a scratch directory as the first argument to fetch and
+verify the two external datasets. A rescue means the alternative passed
+a task the first setting failed. A loss means the reverse. These were
+independent attempts. Missing and infrastructure results never count as
+failures.</p>
+<p>On 54 tasks Sonnet and Astra each gained one and lost one when
+substituted for the other at medium. High effort rescued neither
+failure. The migration grader has an ambiguous case, so this is weak
+evidence for predicting a switch. Fable medium has since been run on 68
+tasks (below).</p>
+<p>The ten original cases in <code>scenarios.json</code> exercise task
+scope, model eligibility, exclusion, provider overrides and effort. They
+use fixed classifier outputs to isolate policy. They adapt ideas from <a
+href="https://openrouter.ai/docs/guides/routing/routers/auto-router">OpenRouter</a>
+and <a
+href="https://huggingface.co/katanemo/Arch-Router-1.5B">Arch-Router</a>.
+Reports of unexpected provider switches motivate explicit pins. Keep
+repeat attempts separate and check usage coverage before drawing cost
+conclusions.</p>
+<ul>
+<li><a
+href="https://github.com/lm-sys/RouteLLM/blob/0b64fdafe049e596a3f5657c219329f24af24198/routellm/evals/gsm8k/gsm8k_responses.csv">RouteLLM
+GSM8K</a> supplies 1,319 paired outcomes. Switching from Mixtral to
+GPT-4 rescued 383 and lost 95.</li>
+<li><a
+href="https://github.com/NVIDIA-NeMo/Switchyard/blob/298889963e29d8324c69d220c4b8da6513bcff4d/benchmark/deepswe-v11-composite-results.json">Switchyard
+DeepSWE</a> reports 240/339 composite passes and 243/339 baseline passes
+across three repeats. Only 331 baseline attempts have priced usage.
+Neither dataset measures T3 models on this project.</li>
+</ul>
+<p>After <code>distill.sh qwen_capture</code>, run
+<code>bash distill/distill.sh model_loop</code> in the same workspace.
+Five theme-grouped folds predict the tier. Among fully measured Claude
+models at medium, prefer fewer failures on the five nearest training
+tasks and break ties with the tier choice. Opus stands in for unmeasured
+Fable only in this experiment. The report separately counts actual
+configured routes with available outcomes. Stop at the first tie or
+decline in tasks solved.</p>
+<p>On 53 paired tasks both the original and edited Qwen solved 52.
+Majority, length, shuffled labels and uniform targets solved 52, 52, 51
+and 50 respectively. On 171 development prompts the corresponding tier
+counts were 126, 127, 52, 44, 38 and 38. The edit did not earn
+promotion.</p>
+<h2 id="real-repository-tasks">Real repository tasks</h2>
+<p>The <a
+href="https://huggingface.co/datasets/Lance1573/CodeRouterBench">CodeRouterBench
+OOD set</a> supplies public tasks and recorded grades. The earlier
+difficulty check used aggregate failures. This development experiment
+asks which solver succeeds on each task. It uses Claude Sonnet 4.6,
+Claude Opus 4.6 and GPT-5.4, the three models with the most graded
+results. It cannot establish the best effort or model for current T3
+providers.</p>
+<p>Set <code>DISTILL_WORK</code> to a fresh scratch directory and
+<code>AGENTS_HOME</code> to the shared agent tools directory. The
+capture step uses a Colab GPU. Run the following stages in order.</p>
+<pre class="sh"><code>bash distill/distill.sh repositories
+bash distill/distill.sh wsp-selftest
+bash distill/distill.sh qwen_capture
+colab sessions
+bash distill/distill.sh repository_loop</code></pre>
+<p>The importer checks both source hashes and drops 24 of 176 tasks
+missing a grade. The remaining 152 include 49 FeatureBench tasks, 14
+LongCLI exercises, one SWE-CI task and 88 older issues. The models split
+on 70 tasks, all passed 55 and all failed 27. Five folds separate 25
+repository or course groups. Django supplies 74 tasks, so the report
+also averages success rates across groups with equal weight.</p>
+<p>Qwen3-Embedding-0.6B sees up to 1,024 tokens including the
+instruction. A ridge head predicts relative solver success from training
+folds. The first intervention edits the final MLP projection using
+differences in solver outcomes. Each fold reloads its own sparse edit
+and verifies rollback. A tie or loss in total solves ends the
+search.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Development method</th>
+<th style="text-align: right;">Solved out of 152</th>
+<th style="text-align: right;">Equal group weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original Qwen</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">90.7%</td>
+</tr>
+<tr>
+<td>Outcome edit</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">90.7%</td>
+</tr>
+<tr>
+<td>Most successful training solver</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">63.9%</td>
+</tr>
+<tr>
+<td>Log prompt length</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">86.7%</td>
+</tr>
+<tr>
+<td>Shuffled targets</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">66.7%</td>
+</tr>
+<tr>
+<td>Uniform targets, first model on ties</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">64.8%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The best fixed solver passed 107. Perfect selection could reach 125.
+The edit changed 11 choices and lost Django issue 11490. Its paired 95%
+group bootstrap interval spans −1.08 to 0 percentage points. Keep the
+original weights. Prompt length won on raw count, and its advantage over
+Qwen remains uncertain.</p>
+<h3 id="combining-prompt-length-and-embeddings">Combining prompt length
+and embeddings</h3>
+<p>Run <code>bash distill/distill.sh repository_loop --length</code>
+against the same capture. The head gets one extra feature, the natural
+logarithm of one plus the full prompt’s character count. Each fold
+centers features using its training rows. The first edit still uses the
+relative solver outcomes.</p>
+<p>The combination solved 121/152 before editing and 119 after. The loop
+stopped at that decline. Embeddings alone solved 118, length alone 120,
+training majority 90, shuffled targets 93 and uniform targets 107. All
+three additional solves over embeddings came from Django. Compared with
+length alone the combination gained four and lost three. Its paired 95%
+group bootstrap interval against length spans −1.66 to +5.06 percentage
+points. This is a development result on historical solvers. Production
+routing remains unchanged.</p>
+<h3 id="task-characteristics-and-solver-strengths">Task characteristics
+and solver strengths</h3>
+<p>Run <code>bash distill/distill.sh repository_loop --profiles</code>
+with the same capture. Ten prompt signals cover debugging, features,
+tests, persistence, APIs, concurrency, numerical work, compatibility,
+code samples and constraints. Each training fold estimates how these
+traits change each solver’s relative success, with a ridge penalty of
+10. Qwen and log length predict the remaining differences. The first
+weight edit targets those residuals. The next tests selective centering
+from the original weights.</p>
+<p>The profile baseline solved 120 tasks. The first edit solved 121 by
+recovering one LongCLI task. The next solved 120, ending the search. The
+best edit tied the previous hybrid, gaining two and losing two Django
+issues. Embeddings alone solved 118, length 120, training majority 90,
+shuffled targets 91 and uniform targets 107. Keep the simpler hybrid as
+the reference. The reports under <code>evals/results/routing</code>
+include all predictions, fold coefficients, intervals and edit
+hashes.</p>
+<h2 id="swarm-gate">Swarm gate</h2>
+<p><code>python3 evals/outcomes/swarm_gate.py</code> scores the swarm's
+acceptance gate with no model: for each decomposable task (g01-g06) it
+must accept the reference and reject every variant with one module
+reverted. Last run: 33 cases, 0 false accepts, 0 false rejects. It
+measures the gate, not whether a swarm pays; that needs coupled tasks
+whose parts share an interface, which this grid does not have.</p>
+<h2 id="repository-check-for-any-routing-change">Repository check for
+any routing change</h2>
+<p><code>python3 evals/outcomes/repositories.py WORK</code> builds the
+152 repository tasks once;
+<code>python3 evals/outcomes/repository_policy.py WORK</code> replays
+the router's decision on them against the recorded Sonnet 4.6 and Opus
+4.6 grades. <code>python3 evals/outcomes/costs.py --shipped</code> does
+the same on the 70 grid tasks with the setting the router really picks.
+Read both: the grid is saturated and cannot show a repository
+regression. On the repository tasks the head alone solves 110,
+always-Opus 107 and always-Sonnet 75. The four-tier policy as the
+default solves 65, with 18 tasks sent to ungraded Haiku. The head's
+Opus-minus-Sonnet gap does not rank tasks: under grouped folds Opus's
+real advantage is 0.18, 0.24 and 0.22 across the gap's lower, middle and
+upper thirds, so a cost threshold on the gap has nothing to stand
+on.</p>
+<h2 id="packaged-default">Packaged default</h2>
+<p>The selected run is <code>history[0]</code> in
+<code>evals/results/routing/hybrid.json</code>. The first edit in
+<code>profiles.json</code> tied it, with five different fold-specific
+patches. The simpler model needs no patches. After the repository
+capture, <code>bash distill/distill.sh export-router</code> checks every
+fold choice against the tracked report and writes
+<code>hybrid.json</code> in the experiment workspace. The packaged copy
+in <code>harness/skill/t3-router</code> is a full-data refit. It uses
+the original 1,024 Qwen values plus log character count and a ridge
+penalty of 0.3.</p>
+<p>The original candidates were Claude Sonnet 4.6, Claude Opus 4.6 and
+GPT-5.4. T3 maps the first two to the standard and hard routes. The
+third requires an explicit <code>T3_ROUTER_CODEX_MODEL</code>. Automatic
+routing also respects risk, scope and availability. The 121/125 figure
+is conditional on at least one historical solver succeeding. Across all
+tasks that was 121/152. Production accuracy for current providers is
+unknown.</p>
+<p>Run <code>python3 evals/outcomes/runtime.py "$DISTILL_WORK"</code>
+with the original 53-task development workspace from
+<code>distill.sh data</code>. This checks both policies against saved
+solver grades, using cached Q8 vectors or embedding missing prompts
+locally. Both passed 34 of 35 paired tasks. The old tier policy selected
+ungraded Fable Medium for 18 others. The hybrid passed 52 of all 53.
+Results are in <code>evals/results/routing/runtime.json</code>.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Tasks are small, self-contained and fully specified, and every
+grader is a test the prompt describes. They say nothing about vague,
+repository-scale work, where the router's real difficulty lies (see <a
+href="accuracy.html">accuracy</a>).</li>
+<li>One run per cell. A 1-in-54 difference is noise.</li>
+<li>The CLI does not report tokens or cost, so only wall time is
+recorded.</li>
+<li>Tasks were written by Claude models. Real prompts differ.</li>
+</ul>
+<h2 id="does-a-stronger-setting-rescue-a-failure">Does a stronger
+setting rescue a failure?</h2>
+<p><code>python3 evals/outcomes/rescue.py</code> counts, for each pair
+of settings, the tasks the first failed and the second passed (rescues)
+and the reverse (harms). On the 70 tasks: haiku-low to sonnet-medium 5
+rescues, 1 harm; sonnet-medium to opus-medium 1 and 3; sonnet-medium to
+fable-medium 1 and 1 (68 tasks); raising effort on sonnet or opus 0 and
+0 (54 tasks). Failures follow the task (<code>c09</code>,
+<code>d06</code>, <code>f07</code>), not the tier, so escalating on
+failure would mostly pay twice. Moving up from the cheapest model helps;
+moving up past Sonnet does not, on these tasks.</p>
+<h2
+id="what-does-each-setting-cost-and-where-does-the-router-overpay">What
+does each setting cost, and where does the router overpay?</h2>
+<p><code>python3 evals/outcomes/usage_cost.py</code> reads the token
+usage in each Claude run's transcript (and Codex rollouts, when present)
+and prices it with <code>prices.json</code> (OpenRouter list prices read
+2026-12-18). <code>python3 evals/outcomes/costs.py</code> uses those
+dollars where they exist and price times seconds elsewhere, in units of
+one sonnet-medium run, and adds the failure rate times
+<code>failure_cost_runs</code> (5) from <code>routes.json</code>.</p>
+<p>Re-run on one machine on 2026-12-18. The 52 original tasks that every
+setting finished (all passed):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Pass</th>
+<th>Mean $ per task</th>
+<th>Mean seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sonnet-medium</td>
+<td>52/52</td>
+<td>0.20</td>
+<td>30</td>
+</tr>
+<tr>
+<td>opus-medium</td>
+<td>52/52</td>
+<td>0.47</td>
+<td>73</td>
+</tr>
+<tr>
+<td>plan-opus (plan mode)</td>
+<td>52/52</td>
+<td>0.48</td>
+<td>69</td>
+</tr>
+<tr>
+<td>fable-medium</td>
+<td>52/52</td>
+<td>0.94</td>
+<td>152</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 16 new tasks (10 harder <code>f</code>, 6 decomposable
+<code>g</code>), where models finally differ:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Pass</th>
+<th>Mean $ per task</th>
+<th>Failed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>haiku-low</td>
+<td>13/16</td>
+<td>0.03</td>
+<td>f05, f07, g02</td>
+</tr>
+<tr>
+<td>haiku-medium (g only)</td>
+<td>6/6</td>
+<td>0.03</td>
+<td>none</td>
+</tr>
+<tr>
+<td>sonnet-medium</td>
+<td>16/16</td>
+<td>0.24</td>
+<td>none</td>
+</tr>
+<tr>
+<td>opus-medium</td>
+<td>14/16</td>
+<td>0.54</td>
+<td>f02, f07</td>
+</tr>
+<tr>
+<td>fable-medium</td>
+<td>15/16</td>
+<td>1.15</td>
+<td>f07</td>
+</tr>
+<tr>
+<td>plan-opus (g only)</td>
+<td>6/6</td>
+<td>0.57</td>
+<td>none</td>
+</tr>
+<tr>
+<td>plan-sonnet (g only)</td>
+<td>6/6</td>
+<td>0.23</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p>Findings:</p>
+<ul>
+<li>A stronger setting is not a better one. Over all 70 tasks Sonnet at
+medium passes 69, Opus 67 and Fable 67 of 68. Going from Haiku low up to
+Sonnet rescues five tasks and harms one. Going from Sonnet up to Opus
+rescues one and harms three (<code>d06</code>, <code>f02</code>,
+<code>f07</code>); up to Fable, one and one. Opus costs about 2.4 and
+Fable about 4.8 Sonnet runs, so the extra money buys no pass rate
+here.</li>
+<li>Plan mode does not pay. It solved nearly every task itself (it
+delegated on 2 of 64 runs), so it cost what its planner costs: Opus
+alone $0.48 to $0.57, Sonnet $0.23. Haiku at medium solved the six
+decomposable tasks for $0.03 each.</li>
+<li>Every thread carries about 53,000 tokens of fixed cache-write
+overhead (about $0.54 on Fable), which dominates trivial tasks.</li>
+<li>Price times seconds overstated Fable at medium about three times,
+because it generates slowly. Gemini leaves no token counts in its logs,
+so it cannot be priced from tokens; Astra and Sol are priced from Codex
+logs once the quota returns.</li>
+<li>These tasks are self-contained and small. The default head's
+repository evidence (R8, 152 repository tasks) favours Opus over Sonnet,
+so the router lets Sonnet compete only for the extreme tier, not for
+hard.</li>
+</ul>
+</article>
+    <div class="pager"><a href="accuracy.html"><small>Previous</small>Accuracy</a><a class="next" href="training.html"><small>Next</small>Training a router</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="outcomes.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#what-is-here">What is here</a><a href="#result">Result</a><a href="#choose-the-model-before-effort">Choose the model before
+effort</a><a href="#real-repository-tasks">Real repository tasks</a><a href="#swarm-gate">Swarm gate</a><a href="#repository-check-for-any-routing-change">Repository check for
+any routing change</a><a href="#packaged-default">Packaged default</a><a href="#limits">Limits</a><a href="#does-a-stronger-setting-rescue-a-failure">Does a stronger
+setting rescue a failure?</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

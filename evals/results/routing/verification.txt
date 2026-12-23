@@ -1,0 +1,5 @@
+original {'correct': 126, 'severe': 4, 'interval': [0.665, 0.802]}
+original_ridge01 {'correct': 127, 'severe': 4, 'interval': [0.676, 0.804]}
+domain {'correct': 127, 'severe': 2, 'interval': [0.672, 0.806]}
+domain_ridge01 {'correct': 128, 'severe': 2, 'interval': [0.679, 0.81]}
+matching full-model predictions, passes: 31

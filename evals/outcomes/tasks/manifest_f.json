@@ -1,0 +1,12 @@
+{
+  "f01_ledger_split": "hard",
+  "f02_access_rules": "extreme",
+  "f03_cron_next": "hard",
+  "f04_patch_apply": "hard",
+  "f05_keyset_pages": "hard",
+  "f06_workflow_engine": "extreme",
+  "f07_text_layout": "hard",
+  "f08_build_planner": "extreme",
+  "f09_weighted_cache": "extreme",
+  "f10_query_codec": "hard"
+}

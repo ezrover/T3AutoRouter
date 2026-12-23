@@ -1,0 +1,2 @@
+{"b08_invoice_money": "prompt does not define the ValueError cases the test checks (1e2, 1.)",
+ "e01_item_paging": "prompt says {} returns all items and also that limit defaults to 20; the test expects 20"}

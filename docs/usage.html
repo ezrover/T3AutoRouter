@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using it | T3AutoRouter</title>
+<meta name="description" content="Sending tasks and overriding the choice.">
+<meta property="og:title" content="Using it | T3AutoRouter">
+<meta property="og:description" content="Sending tasks and overriding the choice.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3AutoRouter</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a class="cta" href="how-it-works.html">How it works</a>
+  <a href="https://github.com/ezrover/T3AutoRouter">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html" aria-current="page">Using it</a><a href="customize.html">Customize</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="outcomes.html">Outcome study</a><a href="training.html">Training a router</a><a href="specs.html">Specs</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="harnessify.html">The harness builder</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="using-the-router">Using the router</h1>
+<h2 id="send-a-task">Send a task</h2>
+<p>In a <code>T3 Router</code> chat with Full access, type the task as
+you would anywhere. The router starts a thread in the same project and
+shows a notice with the thread id, the model, the effort and why.</p>
+<p>No model answers in the router chat itself. Continue the work in the
+new thread.</p>
+<h2 id="keep-one-engine-running">Keep one engine running</h2>
+<p>The first automatic task starts the local embedding engine. Later
+tasks reuse the loaded model across terminals and T3 Code chats. You can
+also warm it up before sending a task. Run these in a terminal.</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Command</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>t3-router --router-engine start</code></td>
+<td>Starts the local engine or reports that it is already running.</td>
+</tr>
+<tr>
+<td><code>t3-router --router-engine status</code></td>
+<td>Checks the current selection without starting a server or opening a
+thread.</td>
+</tr>
+<tr>
+<td><code>t3-router --router-engine stop</code></td>
+<td>Stops only the router-managed local engine on this port. A second
+stop does nothing.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Closing a chat or terminal leaves the engine running. There is no
+idle timeout. After a stop, crash or reboot, the next automatic task
+starts it again. An explicit model override skips the engine.</p>
+<p>Switching to an external endpoint leaves any warm local engine alone.
+You can still use <code>stop</code> to free its memory. In external
+mode, <code>start</code> and <code>status</code> report the selection.
+Use <code>t3-router --router-check "Fix the failing test"</code> to test
+the actual endpoint. Manage LM Studio, Ollama and other independently
+started servers in their own applications.</p>
+<h2 id="override-the-choice">Override the choice</h2>
+<p>Put one of these at the start of the message, optionally followed by
+an effort (<code>low</code>, <code>medium</code>, <code>high</code>,
+<code>xhigh</code>, <code>max</code>). Without an effort,
+<code>medium</code> is used.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Override</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>!haiku</code></td>
+<td>Haiku 5.5</td>
+</tr>
+<tr>
+<td><code>!sonnet</code></td>
+<td>Sonnet 5.5</td>
+</tr>
+<tr>
+<td><code>!opus</code></td>
+<td>Opus 5.5</td>
+</tr>
+<tr>
+<td><code>!fable</code></td>
+<td>Fable 5.2</td>
+</tr>
+<tr>
+<td><code>!codex</code> / <code>!astra</code></td>
+<td>GPT-6.3 Astra (Codex)</td>
+</tr>
+<tr>
+<td><code>!gemini</code></td>
+<td>Gemini 4 Neon (efforts up to <code>xhigh</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>!opus xhigh
+Find why nightly exports sometimes contain duplicate rows.</code></pre>
+<h2 id="start-another-thread">Start another thread</h2>
+<p>One router chat starts one thread. To start another, put
+<code>!new</code> on its own line or follow it with a space and the
+task. You can combine it with an override.</p>
+<pre><code>!new !sonnet low
+Add a test for an empty export.</code></pre>
+<p>If two messages arrive together, the router handles one and asks you
+to check the sidebar for the other. If T3 times out or returns no thread
+ID, check the sidebar before retrying with <code>!new</code>. The thread
+may already exist.</p>
+<h2 id="when-does-the-router-refuse-a-task">When does the router refuse
+a task?</h2>
+<ul>
+<li>The chat is not in Full access. <code>t3 thread start</code> has no
+permission option and uses the project's default mode, so the router
+refuses anything lower.</li>
+<li>The message held no task.</li>
+<li>The router has no session ID to track which chat started the
+thread.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<p>Attachments are not passed on. Automatic routing picks Claude models
+only. Both the router chat and the new thread appear in the sidebar.</p>
+</article>
+    <div class="pager"><a href="install.html"><small>Previous</small>Install</a><a class="next" href="customize.html"><small>Next</small>Customize</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="usage.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#send-a-task">Send a task</a><a href="#keep-one-engine-running">Keep one engine running</a><a href="#override-the-choice">Override the choice</a><a href="#start-another-thread">Start another thread</a><a href="#when-does-the-router-refuse-a-task">When does the router refuse
+a task?</a><a href="#limits">Limits</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Implement `initials(name)` in `names.py`. It should return the uppercase first letters of each whitespace-separated word, so `initials("ada lovelace")` is `"AL"` and `initials("  grace   brewster hopper ")` is `"GBH"`. An empty or blank string gives `""`.
