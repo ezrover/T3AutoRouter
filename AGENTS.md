@@ -14,7 +14,7 @@ Agent-facing. `SPECS.md` lists what the router must do and what has been verifie
 
 ## Change code
 
-- After any change: `python3 -B -m unittest discover -s tests`, then `bash build.sh` if `harness/` changed, then `python3 docs/_src/build.py` if docs changed.
+- While working, run only the test files the change touches (`python3 -B -m unittest tests/test_<name>.py`). Once, after every task is finished, one independent review is done and its fixes are rechecked (owner, 2026-12-25): `QA_FULL_RUN="final run, all tasks reviewed" python3 -B -m unittest discover -s tests`, then `bash build.sh` if `harness/` changed, then `python3 docs/_src/build.py` if docs changed.
 - Routing and quota behaviour lives in `harness/skill/t3-router/t3route.py`. Keep the risk-word floor and the `!` overrides in code; a learned model may raise a tier, never lower it below the floor. Tier changes go in `TIER_RULES`, with the risk floor last. Within a decision, ask about quota only through its one `quota_checker()`.
 - The embedding engine (model files, ports, locks, start and stop) lives in `engine.py`, the only owner of `CACHE`. Patch `engine.X` in tests; `t3route` does not re-export it.
 - The privacy gate must pass before any commit: `node scripts/privacy/privacy-gate.mjs --staged`. Use `example.com` for fixture emails and placeholders for paths.
